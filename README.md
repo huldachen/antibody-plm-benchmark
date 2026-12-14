@@ -434,7 +434,8 @@ experiments/   25  drivers — e1* zero-shot · e2* few-shot + leakage · e4* st
 structures/     3  AntiFold fixed-backbone scoring on the 1N8Z crystal
 training/      15  LoRA fine-tuning, the leak-check / baseline comparison, a contract
                    test, and checkpoints/ (run config + logs only, never weights)
-scripts/        1  merge_fitness.py — restore stripped measured values
+scripts/        2  merge_fitness.py — restore stripped measured values;
+                   strip_kydab_sequences.py — key KyDab rows by hash
 data/           4  download + process Mason / Absci / KyDab (raw data not shipped)
 results/       57  computed scores + derived metrics, grouped by dataset
 figures/        8  F1–F5, their two generators, and a caption index

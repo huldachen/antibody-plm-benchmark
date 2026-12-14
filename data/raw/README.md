@@ -27,9 +27,34 @@ README).
   (your file must contain `HCDR3` and `Kd_nM`).
 
 ## KyDab — multi-target natural-repertoire antibodies
-- Source: KyDab (Zhou et al.); https://kydab.naturalantibody.com/
-- Access: download per the resource's terms; treat measured `KD` as source data.
+- Source: KyDab, the Kymouse Antibody Database, developed by Kymab Limited
+  (Babraham Research Campus, Cambridge) with funding from the Gates Foundation;
+  https://kydab.naturalantibody.com/
+- Access: accept the platform's Terms and Conditions and download your own copy.
+  **KyDab is not CC-BY**, whatever its preprint states. The Terms are a binding
+  agreement with Kymab: the licence covers downloading one copy (§4.2) and
+  forbids disclosing the Data to third parties (§4.5, §5.2). Publishing results
+  derived from it *is* permitted without restriction (§7.1), provided the source
+  is indicated (§7.2) — which is what this section does.
+- **Neither sequences nor affinities ship here.** Measured `KD` is source data,
+  and so are the antibody sequences themselves: a verbatim heavy chain is not
+  "Derivative Work" under §1.1(i), since the Data is trivially recoverable from
+  it. Public KyDab artifacts therefore carry `kydab_seq_key` in place of
+  `heavy_seq` / `heavy_cdr3`.
+- Rejoin your own copy with:
+
+      import hashlib
+      key = hashlib.sha256(heavy_seq.encode()).hexdigest()[:12]
+
+  `kydab_seq_key` in `results/kydab/*.csv` is that key, so every published row
+  maps back to a sequence you downloaded yourself. `kydab_*_finetune_oof.csv`
+  and `kydab_pool_parity.csv` key on the CDR-H3 rather than the heavy chain,
+  hashed the same way.
 - Restore: `python scripts/merge_fitness.py kydab --raw /path/to/kydab.csv`.
+  Sequences are stripped from the public tree by
+  `python scripts/strip_kydab_sequences.py --public <github tree>`, which runs
+  before promotion; `lab_notebook/tools/check_public_safety.py` fails the commit
+  if any slip through.
 
 ## What ships in this repo
 - `results/*.csv` — our computed scores + derived metrics (no source affinities).
