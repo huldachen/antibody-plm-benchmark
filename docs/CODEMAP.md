@@ -189,7 +189,35 @@ These produce committed artifacts and were previously misfiled under *Libraries*
 | `models/antiberty_scorer.py` | `run_benchmark.py` | AntiBERTy (OAS-trained) masked-marginal scorer, same mask-and-sum approach. |
 | `models/__init__.py` | — | Package marker (empty). |
 
-## 12. Data & figures
+## 12. Paired-comparison artifacts
+
+These back the fine-tuning arm's central claim — that a LoRA-tuned ESM-2 and a
+one-hot logistic regression cannot be told apart — and are read by the repository's
+standard-error guard, which lives in the unpublished `lab_notebook/tools/`. A
+reader of the public tree would otherwise find four CSVs with nothing pointing at
+them.
+
+| File | Contains |
+|---|---|
+| `absci_finetune_delong.csv`, `absci_finetune_delong_distance.csv` | Paired DeLong comparisons on Absci, random and distance-aware splits: delta, its standard error, z and p for each model pair. The `se_delta` column is the quoted 0.011–0.027 range. |
+| `mason_finetune_delong.csv`, `mason_finetune_delong_distance.csv` | The same on Mason, where the larger n gives the 0.004–0.008 range. |
+| `kydab_eval_pooled_strictpH72.csv`, `kydab_eval_per_antigen_strictpH72.csv`, `kydab_eval_null_strictpH72.csv` | The strict-pH sensitivity variants written by `kydab_eval.py --out-suffix _strictpH72`; identical analysis restricted to pH 7.2 measurements. |
+
+## 13. Superseded artifacts, kept as the record ⊘
+
+Seven committed CSVs are referenced by no script, doc or guard. They are kept
+rather than deleted — this repository's convention is that a superseded result
+stays as the record — but a reader should know they are not load-bearing.
+
+| File | Superseded by | Why it stayed |
+|---|---|---|
+| `absci_e2f_distance_d1.csv`, `absci_e2f_distance_d1_summary.csv`, `absci_e2f_distance_d2.csv`, `absci_e2f_distance_d2_summary.csv` | `absci_e2g_dist_stratified[_fullcdr].csv` | e2f split at a single linkage distance; e2g bins the whole range and reports per-bin intervals, which is what the distance claim now rests on. |
+| `absci_finetune_baselines.csv`, `absci_finetune_baselines_distance.csv`, `mason_finetune_baselines_distance.csv` | `*_finetune_delong[_distance].csv` | The baseline tables predate the paired DeLong comparison. Unpaired per-model numbers cannot test a difference between two models scored on the same split, which is the whole point of the fine-tuning arm. |
+
+Everything else under `results/` is produced by a script in this map and read by
+at least one script, document or guard.
+
+## 14. Data & figures
 
 | Script | Role |
 |---|---|
@@ -199,7 +227,7 @@ These produce committed artifacts and were previously misfiled under *Libraries*
 | `figures/make_figures.py` ▶ | Render F1–F4 from the committed CSVs into `figures/`. |
 | `figures/make_figure5_label_definition.py` ▶ | Render F5 (README hero) from `absci_mason_mechanism.csv` — the controlled label-definition sweep with bootstrap CIs and the paired DeLong p. |
 
-## 13. Committed figures
+## 15. Committed figures
 
 | File | What it shows | Script |
 |---|---|---|
@@ -208,7 +236,7 @@ These produce committed artifacts and were previously misfiled under *Libraries*
 | `F3_structure_counting.png` | Fixed-backbone IF reduces to counting: raw ρ → partial ρ controlling for mutation count (AntiFold +0.135 → ≈0). | `make_figures.py` |
 | `F4_correlation_vs_discovery.png` | The advantage that generalizes (global ρ) is not the one that discovers (near-AUROC ≈ counting). | `make_figures.py` |
 
-## 14. Configuration & documentation
+## 16. Configuration & documentation
 
 | File | Purpose |
 |---|---|

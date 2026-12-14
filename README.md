@@ -56,7 +56,7 @@ checking routine.
 ## Key results
 
 Both come from `results/`, and both are re-derived from their artifacts on every
-commit by `lab_notebook/tools/check_numbers.py`.
+commit by the repository's number guard, which re-derives each one from the CSV and row recorded in [`docs/numbers.json`](docs/numbers.json). The guards themselves run from a private working tree and are described in [`docs/CODEMAP.md`](docs/CODEMAP.md) §3.
 
 **1 — The positive-set definition reverses the ranking.** Same dataset, same
 scores on disk, same metric. Only the definition of a positive changes.
@@ -115,43 +115,58 @@ the code, not committed.
 
 ## Repository layout
 
-49 Python files, 43 committed result tables, 5 figures. Every script and
-module is documented in `docs/CODEMAP.md`, with its inputs, outputs and role.
+Grouped by what you would touch, not by how many files are in each place.
 
 ```
-run_benchmark.py          score every model over a dataset -> results/<ds>/<ds>_all_scored.csv
-reevaluate.py             recompute the metric suite from those scores (no model re-run)
-environment.yml           analysis env (numpy/scipy/sklearn/torch/transformers)
-environment_antifold.yml  structure env — isolated, its pins conflict with the above
-pyproject.toml            installable harness — packages evaluation/ only
-LICENSE                   MIT (code and computed outputs only)
-CITATION.cff              cite the archived release, not the branch
+antibody-plm-benchmark/
+│
+├── evaluation/              THE HARNESS — pip install -e . and import from here
+│   ├── improver_metrics.py    beat-parent tiers, budget-matched P@K / Recall@K
+│   ├── metrics.py             Spearman · AUROC · AUPRC · partial_spearman
+│   ├── delong.py              paired DeLong for two correlated AUCs
+│   ├── cdr.py                 CDR-H3 validation, the two mutation-count bases
+│   ├── lowN_protocol.py       low-label-budget splits, learning curves
+│   ├── stratify.py            IMGT position classes (exported, off-study-path)
+│   └── paths.py               results-path resolution (internal)
+│
+├── scripts/                 ENTRY POINTS
+│   ├── make_report.py         regenerate REPORT.md from results/  ← start here
+│   ├── merge_fitness.py       restore measured values you downloaded yourself
+│   └── strip_kydab_sequences.py  key KyDab rows by hash before promotion
+│
+├── results/                 THE DURABLE ARTIFACT — computed columns only
+│   ├── absci/                 HER2 SPR combinatorial CDR-H3 library
+│   ├── mason/                 trastuzumab FACS binder/non-binder library
+│   └── kydab/                 four-antigen natural-repertoire panel
+│
+├── docs/                    DOCUMENTATION
+│   ├── USING_THE_HARNESS.md   how to run it on your own model  ← start here
+│   ├── CODEMAP.md             every file, tool first then study
+│   ├── numbers.json           each published number → its artifact and row
+│   ├── corrections.md         everything this project got wrong, unabridged
+│   ├── GLOSSARY.md            terms, and the traps behind them
+│   └── validation_checklist.md  one skeptical question per robustness check
+│
+├── experiments/             THE STUDY — e1* zero-shot · e2* few-shot + leakage
+│                              e4* structure · e5*/e6 fine-tuning · kydab_*
+├── training/                LoRA fine-tuning and leak checks (needs a GPU)
+├── structures/              AntiFold on the 1N8Z crystal (isolated env)
+├── models/                  zero-shot scorers: BLOSUM62, ESM-2, AbLang, AntiBERTy
+├── figures/                 F1–F5 and their generators
+└── data/                    download + process scripts, provenance.json
+                               raw datasets are NOT shipped — see data/raw/README.md
 
-models/         5  zero-shot scorers: BLOSUM62, ESM-2, AbLang, AntiBERTy
-evaluation/     9  metric libraries — improver retrieval, low-N protocol, DeLong,
-                   partial Spearman, IMGT stratification, results-path resolver,
-                   CDR utilities (two mutation-count bases, CDR-H3 validation)
-experiments/   26  drivers — e1* zero-shot · e2* few-shot + leakage · e4* structure,
-                   e5b collapse sensitivity, kydab_eval + its audits, embeddings
-structures/     3  AntiFold fixed-backbone scoring on the 1N8Z crystal
-training/      15  LoRA fine-tuning, the leak-check / baseline comparison, a contract
-                   test, and checkpoints/ (run config + logs only, never weights)
-scripts/        3  merge_fitness.py — restore stripped measured values;
-                   strip_kydab_sequences.py — key KyDab rows by hash;
-                   make_report.py — regenerate the full results report
-data/           5  download + process Mason / Absci / KyDab (raw data not shipped),
-                   provenance.json — what may be republished per dataset
-results/       58  computed scores + derived metrics, grouped by dataset
-figures/        8  F1–F5, their two generators, and a caption index
-docs/           6  CODEMAP.md (every script) · validation_checklist.md (every claim)
-                   numbers.json (every quoted number → its artifact)
-                   corrections.md (every number this project got wrong)
-                   USING_THE_HARNESS.md (how to run it on your own model)
+run_benchmark.py             score a dataset with every zero-shot model
+reevaluate.py                recompute the metric suite on committed scores
+pyproject.toml               packages evaluation/ only
+environment.yml              analysis env · environment_antifold.yml  structure env
+CITATION.cff                 cite the archived release, not the branch
+LICENSE                      MIT — code and computed outputs
 ```
 
-The `e1/e2/e4` prefixes are experiment IDs: they tie each script to the result
-table it writes (`absci_e2g_dist_stratified.csv`) and to the figure it feeds, so a
-number can be traced back to the code that produced it in one step.
+File counts are deliberately not listed here. They went stale on four separate
+promotions in one day and tell a reader nothing they want to know; `docs/CODEMAP.md`
+names every file and what it writes.
 
 ## Status
 
