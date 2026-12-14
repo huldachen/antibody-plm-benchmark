@@ -132,9 +132,28 @@ def load_dataframe(dataset: str, task: Task,
         df = pd.read_csv(MASON_CSV)
     elif dataset == "kydab":
         df = pd.read_csv(KYDAB_CSV)
-        # Same filters as experiments/kydab_eval.py, so the fine-tuned model and
-        # the published zero-shot scores describe the same rows. Two records
-        # report KD exactly 0, which makes neg_log_Kd infinite.
+        # NOT the same filters as experiments/kydab_eval.py, despite what this
+        # comment claimed until 2026-12-14. load_kydab additionally drops
+        # non-canonical residues in heavy_seq (AbLang/AntiBERTy reject X and *),
+        # heavy_seq longer than 158 (AbLang position-embedding limit), and
+        # neg_log_Kd >= 30; and it dedups by (project, heavy_seq) keeping each
+        # antibody's best Kd, where this dedups by heavy_cdr3 averaging every
+        # raw assay row. Consequence, measured by experiments/kydab_pool_parity.py:
+        # the fine-tune trains on 9 typhi-01 and 1 pertussis CDR-H3 that are
+        # never scored, and 6.0% of typhi-01 / 18.2% of pertussis labels differ
+        # from the ones e6 evaluates against (max 0.301 / 0.906 log units).
+        # Small, and the dropped antibodies are not affinity-biased -- median
+        # neg_log_Kd 9.02 against 9.02 for the kept population.
+        #
+        # Deliberately NOT aligned here: the committed OOF scores were produced
+        # under this pool, so changing it silently desynchronises them from the
+        # artifact. Aligning the filters requires rerunning finetune_cv on GPU.
+        # The malaria panels are the real landmine if that ever happens -- every
+        # one of their labels differs, by up to 2.57 log units, because each
+        # antibody is assayed against six CSP constructs spanning ~5 orders of
+        # magnitude. Neither malaria panel is fine-tuned today.
+        #
+        # Two records report KD exactly 0, which makes neg_log_Kd infinite.
         df = df.dropna(subset=["heavy_cdr3", spec.label_col, "project"])
         df = df[np.isfinite(df[spec.label_col])]
         if antigen is not None:

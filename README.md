@@ -215,6 +215,20 @@ four comparisons above by construction** — which is itself worth stating:
   predicting for, so each antigen is fitted separately. Only typhi-01 (374 unique
   sequences) and pertussis (258) are large enough to train on at all.
 
+The 374 trained on and the 365 scored are **not the same pool**, which went
+unrecorded until 2026-12-14. `training/dataloader.py` does not apply three
+filters `kydab_eval.py` does — non-canonical residues in the heavy chain, the
+158-residue AbLang position-embedding limit, and Kd below 1e-30 M — so nine
+typhi-01 antibodies (six carrying `X` or `*`, three 159–183 residues long) and
+one pertussis antibody were trained on and never scored. They are not
+affinity-biased: median neg_log_Kd 9.02, against 9.02 for the evaluated
+population. The loaders also aggregate replicate assays differently, so 6.0% of
+typhi-01 and 18.2% of pertussis labels differ from the ones they are scored
+against, by at most 0.301 and 0.906 log units. Too small to move a ρ of +0.175,
+and the direction is attenuating rather than flattering, but it is a real
+mismatch; `experiments/kydab_pool_parity.py` measures it, and aligning the two
+loaders needs a GPU rerun of `finetune_cv`.
+
 #### Zero-shot, all four antigens
 
 Ranking with a pseudo-log-likelihood needs no training, so the zero-shot test
@@ -414,14 +428,14 @@ LICENSE                   MIT (code and computed outputs only)
 models/         5  zero-shot scorers: BLOSUM62, ESM-2, AbLang, AntiBERTy
 evaluation/     7  metric libraries — improver retrieval, low-N protocol, DeLong,
                    partial Spearman, IMGT stratification, results-path resolver
-experiments/   24  drivers — e1* zero-shot · e2* few-shot + leakage · e4* structure,
+experiments/   25  drivers — e1* zero-shot · e2* few-shot + leakage · e4* structure,
                    plus kydab_eval + its zero-shot audit and extract_embeddings
 structures/     3  AntiFold fixed-backbone scoring on the 1N8Z crystal
 training/      15  LoRA fine-tuning, the leak-check / baseline comparison, a contract
                    test, and checkpoints/ (run config + logs only, never weights)
 scripts/        1  merge_fitness.py — restore stripped measured values
 data/           4  download + process Mason / Absci / KyDab (raw data not shipped)
-results/       56  computed scores + derived metrics, grouped by dataset
+results/       57  computed scores + derived metrics, grouped by dataset
 figures/        8  F1–F5, their two generators, and a caption index
 docs/           3  CODEMAP.md (every script) · validation_checklist.md (every claim)
 ```
