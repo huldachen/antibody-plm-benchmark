@@ -154,7 +154,7 @@ Same shape as Mason: LoRA beats mutation count (p = 9.6×10⁻⁹ / 7.3×10⁻�
 both one-hot models (p = 0.51 / 0.16 vs LR, p = 0.76 / 0.42 vs MLP). *Absci is the
 weaker of the two tests and is not independent confirmation of everything Mason
 shows:* its test set is 124 variants against Mason's 3,640, so standard errors are
-0.013–0.027 rather than 0.004–0.008. Mason's clearest result — the MLP beating
+0.011–0.027 rather than 0.004–0.008. Mason's clearest result — the MLP beating
 LoRA by 0.024 at p = 1.4×10⁻⁹ — **would be undetectable at this n**.
 
 ### Does fine-tuning fix the anti-prediction of improvers?
@@ -167,21 +167,29 @@ putting all 42 near-improvers and all 5 strict improvers in play at once.
 
 | scorer | near-improver AUROC (n = 42) | strict (n = 5) |
 |---|---|---|
-| ESM-2 + LoRA, cross-fitted | 0.901 [0.849–0.939] | 0.905 [0.815–0.969] |
-| LR on one-hot, cross-fitted (same folds) | 0.901 [0.873–0.926] | 0.887 [0.799–0.961] |
-| mutation count | 0.724 [0.649–0.794] | 0.686 [0.457–0.905] |
-| ESM-2 zero-shot | 0.510 [0.430–0.594] | 0.313 [0.192–0.454] |
-| AbLang zero-shot | 0.451 [0.369–0.533] | 0.266 [0.135–0.417] |
+| ESM-2 + LoRA, cross-fitted | 0.900 [0.851–0.938] | 0.904 [0.815–0.970] |
+| LR on one-hot, cross-fitted (same folds) | 0.898 [0.873–0.925] | 0.885 [0.796–0.959] |
+| mutation count | 0.727 [0.651–0.797] | 0.689 [0.470–0.904] |
+| ESM-2 zero-shot | 0.515 [0.435–0.593] | 0.317 [0.198–0.452] |
+| AbLang zero-shot | 0.453 [0.372–0.538] | 0.269 [0.147–0.415] |
 
 **Yes — and the PLM contributes nothing to the fix.** Supervision removes the
-anti-prediction outright: AbLang's 0.451, below chance, becomes 0.901. But the
+anti-prediction outright: AbLang's 0.453, below chance, becomes 0.900. But the
 fine-tuned 650M-parameter model and a logistic regression on 260 one-hot features
-are indistinguishable — **Δ = −0.0001, p = 0.995** (paired DeLong, identical
-folds) — while both beat mutation count (Δ = +0.177, p = 6.8×10⁻⁷).
+are indistinguishable — **Δ = +0.0015, p = 0.932** (paired DeLong, identical
+folds) — while both beat mutation count (Δ = +0.173, p = 1.1×10⁻⁶).
 
 What fixes improver ranking is **labels, not the pretrained representation**. The
 strict tier agrees in direction, but n = 5 and the intervals overlap heavily; it
 carries no claim on its own.
+
+The pool here is **1,238 unique CDR-H3**, not 1,266 variants: every scorer in
+this comparison reads CDR-H3 and nothing else, and 17 CDR-H3s recur across 43
+Absci rows (differing only in HCDR1/HCDR2). Scoring one prediction up to seven
+times against labels the model cannot distinguish is not a fair test of it, so
+the pool is collapsed to one row per CDR-H3 first — the same treatment the KyDab
+arm gives its replicates. All 5 strict and all 42 near improvers survive the
+collapse; none of them sits on a recurring CDR-H3.
 
 Artifacts: `results/absci/absci_finetune_improver.csv` and `..._finetune_oof.csv`,
 via `training/finetune_cv.py` + `experiments/e5_finetune_improver.py`.
