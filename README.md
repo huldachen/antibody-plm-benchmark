@@ -386,5 +386,10 @@ Full log in `docs/validation_checklist.md`.
 
 ## License
 
-Code and computed outputs: MIT. Third-party datasets and model weights are not
-covered and not redistributed.
+Code and computed outputs: **MIT** — see `LICENSE`.
+
+The grant stops there. It does not cover the third-party datasets this work is
+evaluated against (Absci HER2 SPR, Mason 2021, KyDab) or the model weights
+(ESM-2, AbLang, AntiBERTy, AntiFold). None of their measured values are
+redistributed here; `data/raw/README.md` names each source and how to restore
+the measurements locally.

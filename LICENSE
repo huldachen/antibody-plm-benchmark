@@ -19,8 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-Note on data: this license covers the code and the authors' computed outputs in
-this repository. It does not grant rights to third-party datasets (Absci HER2,
-Mason 2021, KyDab) or model weights (ESM-2, AbLang, AntiBERTy, AntiFold), whose
-measured values are not redistributed here — see data/raw/README.md.
