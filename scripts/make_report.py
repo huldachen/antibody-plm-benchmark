@@ -186,6 +186,16 @@ def main() -> int:
               if read_csv("absci/absci_e5b_collapse_sensitivity.csv") else []),
         "absci/absci_e5b_collapse_sensitivity.csv"))
 
+    # The correction log, moved off the landing page but not abbreviated.
+    corr = os.path.join(PROJECT_ROOT, "docs", "corrections.md")
+    if os.path.exists(corr):
+        text = io.open(corr, encoding="utf-8").read()
+        body_only = text.split("## Log", 1)[-1] if "## Log" in text else text
+        parts.append(section(
+            "Corrections",
+            "Every number this project has had to correct, and why. Inlined from "
+            "`docs/corrections.md`.\n" + body_only))
+
     # Which claims resolve to which artifact.
     reg_path = os.path.join(PROJECT_ROOT, "docs", "numbers.json")
     if os.path.exists(reg_path):

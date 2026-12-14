@@ -60,7 +60,9 @@
       "row_set": "1,238 unique CDR-H3, collapsed",
       "basis": "CDR-H3 only",
       "note": "Existed only in stdout until 2026-12-14 while a talk quoted it.",
-      "cited_in": []
+      "cited_in": [
+        "README.md"
+      ]
     },
     "e5.lora_vs_onehot.p": {
       "artifact": "results/absci/absci_finetune_improver.csv",
@@ -212,10 +214,10 @@
       "row_set": "42 near-improvers of 420 binders",
       "basis": "CDR-H3 only",
       "cited_in": [
-        "README.md",
         "paper/results.md",
         "paper/abstract_intro.md"
-      ]
+      ],
+      "note": "Moved off the README 2026-12-14 when it was cut to key results; now generated into REPORT.md from this artifact by scripts/make_report.py, which is stronger verification than a substring check."
     },
     "e1c.mason.mutcount_auroc": {
       "artifact": "results/absci/absci_mason_mechanism.csv",
@@ -229,10 +231,10 @@
       "row_set": "154 binders of a 500-variant subsample",
       "basis": "Mason 10-position CDR-H3",
       "cited_in": [
-        "README.md",
         "paper/results.md",
         "paper/abstract_intro.md"
-      ]
+      ],
+      "note": "Moved off the README 2026-12-14 when it was cut to key results; now generated into REPORT.md from this artifact by scripts/make_report.py, which is stronger verification than a substring check."
     },
     "e1c.mason.esm2_auroc": {
       "artifact": "results/absci/absci_mason_mechanism.csv",
@@ -246,10 +248,10 @@
       "row_set": "154 binders of a 500-variant subsample",
       "basis": "Mason 10-position CDR-H3",
       "cited_in": [
-        "README.md",
         "paper/results.md",
         "paper/abstract_intro.md"
-      ]
+      ],
+      "note": "Moved off the README 2026-12-14 when it was cut to key results; now generated into REPORT.md from this artifact by scripts/make_report.py, which is stronger verification than a substring check."
     },
     "e4b.antifold.raw_rho": {
       "artifact": "results/absci/absci_e4b_fullcdr.csv",
@@ -325,9 +327,8 @@
       "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
       "row_set": "20 seeds, Hamming-1 bin",
       "basis": "full-CDR",
-      "note": "Pairs with rho_d5 as a before/after under distance-aware splitting, NOT as a comparison against the counter.",
+      "note": "Pairs with rho_d5 as a before/after under distance-aware splitting, NOT as a comparison against the counter. Moved off the README 2026-12-14 when it was cut to key results; now generated into REPORT.md from this artifact by scripts/make_report.py, which is stronger verification than a substring check.",
       "cited_in": [
-        "README.md",
         "paper/results.md"
       ]
     },
@@ -345,9 +346,9 @@
       "row_set": "20 seeds, Hamming >=5 bin",
       "basis": "full-CDR",
       "cited_in": [
-        "README.md",
         "paper/results.md"
-      ]
+      ],
+      "note": "Moved off the README 2026-12-14 when it was cut to key results; now generated into REPORT.md from this artifact by scripts/make_report.py, which is stronger verification than a substring check."
     },
     "e2g.mutcount.rho_d5": {
       "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
@@ -376,6 +377,7 @@
     "Derive `display` from `fmt` automatically so rounding is never hand-typed.",
     "alt_display exists because prose rounds differently per file (the paper writes rho = -0.71 where the README writes -0.708). Each alternative is re-derived at its own precision, so it cannot smuggle a wrong value.",
     "The citation check is substring-based: it proves `display` occurs somewhere in a cited file, not that a given sentence is correct. 0.900 occurs three times in README.md. Anchoring each citation to a line or a table cell would close this, at the cost of brittleness against reflowing.",
-    "Registry v1 reads a single cell. Aggregations (the 26% leakage figure is a count over absci_e2e_leakage_fullcdr.csv) and combinations (the 0.39 correlation gap is Ridge minus MutCount) cannot be expressed, so they are pinned only through their input cells. Either add a `derive` expression, or have the producing scripts emit the aggregate as its own row -- the second is cheaper and keeps the guard dumb."
+    "Registry v1 reads a single cell. Aggregations (the 26% leakage figure is a count over absci_e2e_leakage_fullcdr.csv) and combinations (the 0.39 correlation gap is Ridge minus MutCount) cannot be expressed, so they are pinned only through their input cells. Either add a `derive` expression, or have the producing scripts emit the aggregate as its own row -- the second is cheaper and keeps the guard dumb.",
+    "cited_in cannot cover REPORT.md, which is gitignored and regenerated. Numbers that live only in the generated report are verified by derivation (the report is built from the artifact) but not by citation. That is the right trade, and it means cited_in shrinks as the README shrinks."
   ]
 }
