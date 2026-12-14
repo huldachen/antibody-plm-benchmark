@@ -17,6 +17,8 @@ IMGT CDR definitions (heavy chain):
   Framework: everything else in positions 1-128
 """
 
+from __future__ import annotations
+
 # IMGT CDR boundaries (heavy chain)
 IMGT_CDR_H = {
     "CDR1": (27, 38),
@@ -32,7 +34,7 @@ IMGT_CDR_L = {
 }
 
 
-def classify_imgt_position(pos, chain="H"):
+def classify_imgt_position(pos: int, chain: str = "H") -> str:
     """
     Classify an IMGT-numbered position as CDR or Framework.
 
@@ -65,7 +67,7 @@ def classify_imgt_position(pos, chain="H"):
         return "FR4"
 
 
-def label_mason_positions():
+def label_mason_positions() -> dict:
     """
     Label positions for Mason CDR-H3 dataset.
 
@@ -80,7 +82,8 @@ def label_mason_positions():
     return "CDR3"
 
 
-def annotate_with_anarci(sequence, scheme="imgt", chain_type="H"):
+def annotate_with_anarci(sequence: str, scheme: str = "imgt",
+                         chain_type: str = "H") -> dict:
     """
     Annotate a full antibody variable domain sequence using ANARCI.
 
@@ -130,7 +133,8 @@ def annotate_with_anarci(sequence, scheme="imgt", chain_type="H"):
     return annotated
 
 
-def get_mutation_regions(wt_seq, mut_seq, wt_annotation):
+def get_mutation_regions(wt_seq: str, mut_seq: str,
+                         wt_annotation: dict) -> list:
     """
     Determine which CDR/FR regions each mutation falls in.
 

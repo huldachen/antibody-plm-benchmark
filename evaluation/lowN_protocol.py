@@ -32,7 +32,8 @@ from evaluation.improver_metrics import improver_retrieval_at_k
 Scorer = Callable[[np.ndarray, np.ndarray, int], np.ndarray]
 
 
-def stratified_split(n: int, n_train: int, strata: Sequence[int], seed: int):
+def stratified_split(n: int, n_train: int, strata: Sequence[int],
+                     seed: int) -> tuple:
     """
     One stratified train/test split: `n_train` labeled variants, rest held out.
 
@@ -54,7 +55,7 @@ def evaluate_test_scores(scores_test: np.ndarray,
                          parent_fitness: float,
                          strict_mask_test: np.ndarray,
                          near_mask_test: np.ndarray,
-                         ks=(30, 100)) -> Dict[str, float]:
+                         ks: Sequence[int] = (30, 100)) -> Dict[str, float]:
     """
     Retrieval metrics on one held-out test set, for both positive tiers.
 
@@ -135,7 +136,7 @@ def run_learning_curve(scorers: Dict[str, Scorer],
 def fixed_eval_split(strata: Sequence[int],
                      force_eval_mask: Sequence[bool],
                      eval_frac: float,
-                     seed: int):
+                     seed: int) -> tuple:
     """
     One FIXED evaluation split (E2b robustness protocol; DEC-009).
 

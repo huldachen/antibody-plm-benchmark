@@ -21,6 +21,8 @@ Sun & Xu (2014) IEEE Signal Processing Letters 21:1389.
 
 from __future__ import annotations
 
+from typing import Sequence
+
 import numpy as np
 from scipy import stats
 
@@ -78,7 +80,8 @@ def _fast_delong(scores_pos_first: np.ndarray, n_pos: int):
     return aucs, np.atleast_2d(cov)
 
 
-def delong_test(y_true, score_a, score_b) -> dict:
+def delong_test(y_true: Sequence[int], score_a: Sequence[float],
+                score_b: Sequence[float]) -> dict:
     """Paired DeLong test of AUC(a) vs AUC(b) on the same samples.
 
     Parameters

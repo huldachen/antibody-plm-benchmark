@@ -6,13 +6,18 @@ Primary metric: Spearman ρ between model score and measured fitness.
 Secondary metrics: AUC-ROC (for binary classification), calibration.
 """
 
+from __future__ import annotations
+
+from typing import Iterable, Sequence
+
 import numpy as np
 import pandas as pd
 from scipy import stats
 from sklearn.metrics import roc_auc_score, average_precision_score, f1_score
 
 
-def spearman_correlation(predicted, observed):
+def spearman_correlation(predicted: Sequence[float],
+                         observed: Sequence[float]) -> dict:
     """
     Compute Spearman rank correlation between predicted and observed fitness.
 
@@ -45,7 +50,8 @@ def spearman_correlation(predicted, observed):
     return {"rho": rho, "pvalue": pval, "n": len(pred)}
 
 
-def auc_roc(predicted_score, binary_label):
+def auc_roc(predicted_score: Sequence[float],
+            binary_label: Sequence[int]) -> float:
     """
     Compute AUC-ROC for binary classification (binder vs non-binder).
 
@@ -74,7 +80,8 @@ def auc_roc(predicted_score, binary_label):
     return roc_auc_score(labels, pred)
 
 
-def auprc(predicted_score, binary_label):
+def auprc(predicted_score: Sequence[float],
+          binary_label: Sequence[int]) -> float:
     """
     Area under the Precision-Recall curve (= average precision).
 
@@ -94,7 +101,8 @@ def auprc(predicted_score, binary_label):
     return average_precision_score(labels, pred)
 
 
-def best_f1(predicted_score, binary_label):
+def best_f1(predicted_score: Sequence[float],
+            binary_label: Sequence[int]) -> dict:
     """
     Best F1 over all thresholds, with the corresponding positive rate.
 
@@ -137,7 +145,8 @@ def best_f1(predicted_score, binary_label):
     }
 
 
-def partial_spearman(x, y, z):
+def partial_spearman(x: Sequence[float], y: Sequence[float],
+                     z: Sequence[float]) -> tuple[float, float]:
     """Spearman correlation of x and y, controlling for z.
 
     Computed as the Pearson correlation of the residuals left after regressing
@@ -170,7 +179,8 @@ def partial_spearman(x, y, z):
     return stats.pearsonr(resid(rx, rz), resid(ry, rz))
 
 
-def kendall_tau(predicted, observed):
+def kendall_tau(predicted: Sequence[float],
+                observed: Sequence[float]) -> dict:
     """
     Kendall's tau-b rank correlation (handles ties).
 
@@ -192,8 +202,10 @@ def kendall_tau(predicted, observed):
     return {"tau": tau, "pvalue": pval, "n": len(pred)}
 
 
-def precision_at_k(predicted_score, binary_label, k,
-                   n_tiebreaks=20, random_state=42):
+def precision_at_k(predicted_score: Sequence[float],
+                   binary_label: Sequence[int],
+                   k: int,
+                   n_tiebreaks: int = 20, random_state: int = 42) -> dict:
     """
     Precision@K with explicit tie handling.
 
@@ -259,8 +271,11 @@ def precision_at_k(predicted_score, binary_label, k,
     }
 
 
-def precision_at_k_beat_reference(predicted_score, fitness, reference_fitness,
-                                  k, n_tiebreaks=20, random_state=42):
+def precision_at_k_beat_reference(predicted_score: Sequence[float],
+                                  fitness: Sequence[float],
+                                  reference_fitness: float,
+                                  k: int, n_tiebreaks: int = 20,
+                                  random_state: int = 42) -> dict:
     """
     Precision@K where a "positive" is a variant whose measured fitness
     exceeds a reference (e.g., the parental antibody's fitness).
@@ -275,8 +290,10 @@ def precision_at_k_beat_reference(predicted_score, fitness, reference_fitness,
                           random_state=random_state)
 
 
-def evaluate_model(df, score_col, fitness_col="LogEnrichment",
-                   label_col="AgClass"):
+def evaluate_model(df: "pd.DataFrame",
+                   score_col: str,
+                   fitness_col: str = "LogEnrichment",
+                   label_col: str = "AgClass") -> dict:
     """
     Run full evaluation suite for a single model on a dataset.
 
@@ -327,8 +344,11 @@ def evaluate_model(df, score_col, fitness_col="LogEnrichment",
     return results
 
 
-def evaluate_stratified(df, score_col, position_col="PositionType",
-                        fitness_col="LogEnrichment", label_col="AgClass"):
+def evaluate_stratified(df: "pd.DataFrame",
+                        score_col: str,
+                        position_col: str = "PositionType",
+                        fitness_col: str = "LogEnrichment",
+                        label_col: str = "AgClass") -> dict:
     """
     Evaluate model stratified by position type (CDR vs Framework).
 

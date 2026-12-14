@@ -3,46 +3,60 @@
 **An evaluation harness for antibody variant-fitness claims — and the study that
 produced it.**
 
-Three 2026 benchmarks reach different conclusions about the same model class.
-They are not in error; they measure different quantities. Whether a ranking is
-scored against binders or against variants that **beat the parent**, whether
-held-out variants are near-duplicates of training ones, and whether a score is
-credited for correlating with the number of mutations it carries — each choice
-changes which model looks best, and each is usually implicit.
+Three 2026 benchmarks reach different conclusions about the same class of
+antibody models. They are not in error; they measure different things. Whether a
+ranking is scored against binders or against variants that **beat the parent**,
+whether held-out variants are near-duplicates of training ones, and whether a
+score is credited for tracking the number of mutations it carries — each choice
+changes which model looks best, and each is usually left implicit.
 
-This repository makes those choices explicit and checkable.
+This repository makes those choices explicit, and checks them.
+
+## Start here
+
+**→ I want to evaluate my own model.** Read
+**[docs/USING_THE_HARNESS.md](docs/USING_THE_HARNESS.md)**. It covers install,
+the data shape expected, a runnable example, and the four choices the harness
+makes you state — positive set, budget, control variable, split. Then:
 
 ```bash
-pip install -e .          # the harness: evaluation/ only, no model weights needed
-python scripts/make_report.py   # regenerate the complete results report
+pip install -e .        # evaluation/ only — no model weights, no GPU
 ```
 
-> **The full results are generated, not written.** `scripts/make_report.py` reads
-> the committed CSVs in `results/` and emits `REPORT.md` — every table, every
-> stratification, every sensitivity check, and the full correction log. It needs
-> no raw data, model weights, GPU or scorer dependencies. This README shows only
-> the key results; everything else is one command away, derived from the same
-> artifacts the maintainer sees.
+**→ I want to see what the study found.** The key results are below; the complete
+record regenerates in one command:
 
-## What the harness provides
+```bash
+python scripts/make_report.py     # writes REPORT.md: every table, interval, caveat
+```
+
+The report is built from the committed CSVs in `results/`, so a clean clone
+reproduces exactly what the maintainer sees. No raw data, model weights, GPU or
+scorer dependencies required.
+
+**→ I want to see how it is kept honest.** Seven pre-commit guards re-derive every
+quoted number from its artifact and pin every dataset to its redistribution
+terms. `docs/numbers.json` maps each published number to the CSV and row it came
+from; `docs/corrections.md` is the unabridged log of everything this project got
+wrong and fixed.
+
+## What you can do with this repository
 
 | | |
 |---|---|
-| **Tiers, separated** | binder retrieval and beat-parent improver retrieval are different tasks and are never merged |
-| **Budget-matched precision@K** | reported alongside global correlation, at a K a synthesis round can afford |
-| **Distance-aware splits** | with near-duplicate leakage quantified, not assumed away |
-| **Mutation-count control** | `partial_spearman`, because a raw correlation with affinity can be an edit-distance artifact |
-| **Paired DeLong** | for two correlated AUROCs on the same rows |
-| **Claim guards** | seven pre-commit checks pinning every quoted number to its artifact and every dataset to its redistribution terms |
+| **Evaluate your own scores** | separate binder retrieval from beat-parent improver retrieval, report budget-matched precision@K, control for mutation count, compare two correlated AUROCs with a paired DeLong test |
+| **Audit a published claim** | re-derive any number here from its artifact, or check whether a correlation survives the mutation-count control |
+| **Reproduce the study** | regenerate the full report from committed results, or re-run the models from source data (see Reproducing, below) |
+| **Lift the integrity tooling** | the number registry and the provenance guard are standard-library only and project-agnostic |
 
-It contains no models and claims no new finding about them. Every phenomenon it
-checks for has been reported elsewhere; see `paper/note/applications_note.md`
-(private tree) for the citations.
+The harness contains no models and claims no new finding about them. Every
+phenomenon it checks for has been reported elsewhere; it exists to make the
+checking routine.
 
 ## Key results
 
-Two results carry the rest. Both come from `results/`, and both are re-derived
-from their artifacts on every commit by `lab_notebook/tools/check_numbers.py`.
+Both come from `results/`, and both are re-derived from their artifacts on every
+commit by `lab_notebook/tools/check_numbers.py`.
 
 **1 — The positive-set definition reverses the ranking.** Same dataset, same
 scores on disk, same metric. Only the definition of a positive changes.
@@ -53,12 +67,12 @@ scores on disk, same metric. Only the definition of a positive changes.
 | AbLang | 0.565 [0.531–0.599] | 0.449 [0.373–0.529] |
 
 The counter holds — its intervals overlap, so the claim is that it does not
-degrade. Every PLM falls; AbLang lands at or below chance. Not a claim that one
-model is better: both numbers for each scorer are correct. A claim about what a
-reported AUROC means.
+degrade. Every protein language model falls; AbLang lands at or below chance.
+This is not a claim that one model is better: both numbers for each scorer are
+correct. It is a claim about what a reported AUROC means.
 
-**2 — Supervision fixes improver ranking; the pretrained model contributes
-none of it.** Cross-fitted on 1,238 unique CDR-H3, near-improver tier:
+**2 — Supervision fixes improver ranking; the pretrained model contributes none
+of it.** Cross-fitted on 1,238 unique CDR-H3, near-improver tier:
 
 | scorer | near-improver AUROC |
 |---|---|
@@ -70,14 +84,13 @@ LoRA vs one-hot: **Δ = +0.0015, se = 0.017, p = 0.932** (paired DeLong, identic
 folds). Against mutation count: Δ = +0.173, p = 1.1×10⁻⁶.
 
 **And a published structural correlation does not survive its own control.**
-AntiFold on the trastuzumab–HER2 crystal correlates with affinity at ρ = +0.135
-(p = 0.0056) — and at partial ρ = −0.074 (p = 0.13, n.s.) once full-CDR mutation
-count is controlled, on a basis where the score itself tracks mutation count at
-ρ = −0.708.
+AntiFold on the trastuzumab–HER2 crystal correlates with measured affinity at
+ρ = +0.135 (p = 0.0056) — and at partial ρ = −0.074 (p = 0.13, n.s.) once
+full-CDR mutation count is controlled, on a basis where the score itself tracks
+mutation count at ρ = −0.708.
 
 Everything else — the zero-shot arms, the distance-stratified analysis, the KyDab
-generalisation check, the pool-parity audit, and every interval and caveat — is in
-the generated report.
+generalisation check and the pool-parity audit — is in the generated report.
 
 ## Reproducing this
 
@@ -88,9 +101,8 @@ pip install -e .
 python scripts/make_report.py
 ```
 
-The report is built from committed computed columns, so it runs on a clean clone.
-Re-running the models themselves additionally needs the source datasets (below)
-and, for the fine-tuning arm, a GPU.
+That runs on a clean clone. Re-running the models themselves additionally needs
+the source datasets (below) and, for the fine-tuning arm, a GPU.
 
 ### Data — not redistributed
 
@@ -131,9 +143,10 @@ data/           5  download + process Mason / Absci / KyDab (raw data not shippe
                    provenance.json — what may be republished per dataset
 results/       58  computed scores + derived metrics, grouped by dataset
 figures/        8  F1–F5, their two generators, and a caption index
-docs/           5  CODEMAP.md (every script) · validation_checklist.md (every claim)
+docs/           6  CODEMAP.md (every script) · validation_checklist.md (every claim)
                    numbers.json (every quoted number → its artifact)
                    corrections.md (every number this project got wrong)
+                   USING_THE_HARNESS.md (how to run it on your own model)
 ```
 
 The `e1/e2/e4` prefixes are experiment IDs: they tie each script to the result
@@ -142,9 +155,7 @@ number can be traced back to the code that produced it in one step.
 
 ## Status
 
-**Paused as a research project, 2026-12-14.** A full-text literature audit on 2026-12-14 found that three of this project's four novelty claims had been published elsewhere — two of them by papers already in its own reference list. The results stand; the claim to priority does not. Work continues on the harness and guards, which nothing scooped, and the open research questions below are recorded rather than queued.
-
-See `docs/corrections.md` for what has been corrected, and the generated report for the complete record.
+**Paused as a research project, 2026-12-14.** A full-text literature audit found that three of this project's four novelty claims had been published elsewhere — two of them by papers already in its own reference list. The results stand; the claim to priority does not. Work continues on the harness and the guards, which nothing scooped.
 
 ## Limitations
 
