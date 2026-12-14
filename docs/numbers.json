@@ -1,0 +1,381 @@
+{
+  "_comment": [
+    "Registry of load-bearing numbers: where each one comes from, not what it is.",
+    "",
+    "This file deliberately stores POINTERS, never values. The CSVs in results/",
+    "remain the single source of truth; check_numbers.py re-derives each number",
+    "from its artifact and fails if it no longer rounds to the `display` string",
+    "that prose is allowed to use. Storing the value here would make this a",
+    "fourth copy of every number, which is more drift surface, not less.",
+    "",
+    "Written 2026-12-14 after five separate failures in one session that were all",
+    "the same missing abstraction: p = 0.995 left stale in three places; three",
+    "different ratios all written '1.4x' or '1.5x'; a standard error quoted in a",
+    "talk that existed only in stdout; two mutation-count bases quoted against",
+    "each other; and 374 trained-on versus 365 evaluated.",
+    "",
+    "Hence the required fields. `basis` and `row_set` exist because a number",
+    "without them cannot be reconciled with its neighbours, and `cited_in` exists",
+    "so a silent edit to prose is a failing commit rather than a discovery months",
+    "later.",
+    "",
+    "NARROW BY DESIGN. ~20 entries covering the abstract, section 4.1, section",
+    "4.3 and the v1.0.0 tag. The guard reports unregistered numbers as a notice,",
+    "not a failure -- a guard that blocks on 180 unregistered values the morning",
+    "after it is built gets switched off. Growth path in growth_path below."
+  ],
+  "numbers": {
+    "e5.lora_vs_onehot.delta": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "LoRA vs LR one-hot (cross-fitted)",
+        "tier": "near_delong"
+      },
+      "column": "auroc",
+      "display": "+0.0015",
+      "fmt": "+.4f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "note": "On near_delong rows `auroc` holds a DIFFERENCE, not an AUROC.",
+      "cited_in": [
+        "README.md"
+      ],
+      "superseded": {
+        "display": "-0.0001",
+        "until": "2026-11-17",
+        "why": "1,255-row fan-out before the collapse"
+      }
+    },
+    "e5.lora_vs_onehot.se": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "LoRA vs LR one-hot (cross-fitted)",
+        "tier": "near_delong"
+      },
+      "column": "se_delta",
+      "display": "0.017",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "note": "Existed only in stdout until 2026-12-14 while a talk quoted it.",
+      "cited_in": []
+    },
+    "e5.lora_vs_onehot.p": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "LoRA vs LR one-hot (cross-fitted)",
+        "tier": "near_delong"
+      },
+      "column": "mw_p_enrich",
+      "display": "0.932",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "cited_in": [
+        "README.md"
+      ],
+      "superseded": {
+        "display": "0.995",
+        "until": "2026-11-17",
+        "why": "1,255-row fan-out before the collapse"
+      }
+    },
+    "e5.lora.near_auroc": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "ESM-2 LoRA (cross-fitted)",
+        "tier": "near"
+      },
+      "column": "auroc",
+      "display": "0.900",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.onehot.near_auroc": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "LR one-hot (cross-fitted)",
+        "tier": "near"
+      },
+      "column": "auroc",
+      "display": "0.898",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.mutcount.near_auroc": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "MutCount",
+        "tier": "near"
+      },
+      "column": "auroc",
+      "display": "0.727",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e1c.mutcount.binders_auroc": {
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "select": {
+        "condition": "Absci binders"
+      },
+      "column": "mutcount_auroc",
+      "display": "0.634",
+      "fmt": ".3f",
+      "script": "experiments/e1c_label_definition.py",
+      "row_set": "420 binders of 1,266 variants",
+      "basis": "CDR-H3 only",
+      "cited_in": [
+        "README.md",
+        "paper/results.md",
+        "paper/abstract_intro.md"
+      ]
+    },
+    "e1c.mutcount.near_auroc": {
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "select": {
+        "condition": "Absci near-improvers"
+      },
+      "column": "mutcount_auroc",
+      "display": "0.723",
+      "fmt": ".3f",
+      "script": "experiments/e1c_label_definition.py",
+      "row_set": "42 near-improvers of 420 binders",
+      "basis": "CDR-H3 only",
+      "note": "Intervals overlap with the binder tier; the claim is non-degradation, not a rise.",
+      "cited_in": [
+        "README.md",
+        "paper/results.md",
+        "paper/abstract_intro.md"
+      ]
+    },
+    "e1c.ablang.binders_auroc": {
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "select": {
+        "condition": "Absci binders"
+      },
+      "column": "AbLang_auroc",
+      "display": "0.565",
+      "fmt": ".3f",
+      "script": "experiments/e1c_label_definition.py",
+      "row_set": "420 binders of 1,266 variants",
+      "basis": "CDR-H3 only",
+      "cited_in": [
+        "README.md",
+        "paper/results.md",
+        "paper/abstract_intro.md"
+      ]
+    },
+    "e1c.ablang.near_auroc": {
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "select": {
+        "condition": "Absci near-improvers"
+      },
+      "column": "AbLang_auroc",
+      "display": "0.449",
+      "fmt": ".3f",
+      "script": "experiments/e1c_label_definition.py",
+      "row_set": "42 near-improvers of 420 binders",
+      "basis": "CDR-H3 only",
+      "cited_in": [
+        "README.md",
+        "paper/results.md",
+        "paper/abstract_intro.md"
+      ]
+    },
+    "e1c.ablang_vs_mut.near_delta": {
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "select": {
+        "condition": "Absci near-improvers"
+      },
+      "column": "AbLang_vs_mut_delta",
+      "display": "0.274",
+      "fmt": ".3f",
+      "script": "experiments/e1c_label_definition.py",
+      "row_set": "42 near-improvers of 420 binders",
+      "basis": "CDR-H3 only",
+      "cited_in": [
+        "README.md",
+        "paper/results.md",
+        "paper/abstract_intro.md"
+      ]
+    },
+    "e1c.mason.mutcount_auroc": {
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "select": {
+        "condition": "Mason binders"
+      },
+      "column": "mutcount_auroc",
+      "display": "0.750",
+      "fmt": ".3f",
+      "script": "experiments/e1c_label_definition.py",
+      "row_set": "154 binders of a 500-variant subsample",
+      "basis": "Mason 10-position CDR-H3",
+      "cited_in": [
+        "README.md",
+        "paper/results.md",
+        "paper/abstract_intro.md"
+      ]
+    },
+    "e1c.mason.esm2_auroc": {
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "select": {
+        "condition": "Mason binders"
+      },
+      "column": "ESM-2_auroc",
+      "display": "0.523",
+      "fmt": ".3f",
+      "script": "experiments/e1c_label_definition.py",
+      "row_set": "154 binders of a 500-variant subsample",
+      "basis": "Mason 10-position CDR-H3",
+      "cited_in": [
+        "README.md",
+        "paper/results.md",
+        "paper/abstract_intro.md"
+      ]
+    },
+    "e4b.antifold.raw_rho": {
+      "artifact": "results/absci/absci_e4b_fullcdr.csv",
+      "select": {
+        "section": "partial_corr",
+        "metric": "antifold_fullcdr_raw_rho"
+      },
+      "column": "value",
+      "display": "+0.135",
+      "fmt": "+.3f",
+      "script": "experiments/e4b_fullcdr_eval.py",
+      "row_set": "420 binders",
+      "basis": "full-CDR (29 varying positions)",
+      "cited_in": [
+        "README.md",
+        "paper/results.md",
+        "paper/abstract_intro.md"
+      ]
+    },
+    "e4b.antifold.partial_rho_fullcdr": {
+      "artifact": "results/absci/absci_e4b_fullcdr.csv",
+      "select": {
+        "section": "partial_corr",
+        "metric": "antifold_fullcdr_partial_rho_ctrl_fullCDR"
+      },
+      "column": "value",
+      "display": "-0.074",
+      "fmt": "+.3f",
+      "script": "experiments/e4b_fullcdr_eval.py",
+      "row_set": "420 binders",
+      "basis": "full-CDR, controlling full-CDR mutation count",
+      "note": "Do NOT quote beside a control-correlation from the CDR-H3 basis; they cannot be reconciled through the partial-correlation identity.",
+      "cited_in": [
+        "README.md",
+        "paper/results.md",
+        "paper/abstract_intro.md"
+      ]
+    },
+    "e4b.antifold.rho_vs_mutcount": {
+      "artifact": "results/absci/absci_e4b_fullcdr.csv",
+      "select": {
+        "section": "partial_corr",
+        "metric": "antifold_fullcdr_rho_vs_fullCDR_mutcount"
+      },
+      "column": "value",
+      "display": "-0.708",
+      "fmt": "+.3f",
+      "script": "experiments/e4b_fullcdr_eval.py",
+      "row_set": "420 binders",
+      "basis": "full-CDR mutation count",
+      "note": "The CDR-H3-basis counterpart is -0.725. Two correct numbers for different quantities.",
+      "cited_in": [
+        "README.md",
+        "paper/results.md"
+      ],
+      "alt_display": [
+        {
+          "display": "-0.71",
+          "fmt": "+.2f"
+        }
+      ]
+    },
+    "e2g.ridge.rho_d1": {
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "select": {
+        "method": "Ridge(compact)",
+        "metric": "spearman_rho",
+        "dist_bin": "1"
+      },
+      "column": "mean",
+      "display": "0.68",
+      "fmt": ".2f",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
+      "row_set": "20 seeds, Hamming-1 bin",
+      "basis": "full-CDR",
+      "note": "Pairs with rho_d5 as a before/after under distance-aware splitting, NOT as a comparison against the counter.",
+      "cited_in": [
+        "README.md",
+        "paper/results.md"
+      ]
+    },
+    "e2g.ridge.rho_d5": {
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "select": {
+        "method": "Ridge(compact)",
+        "metric": "spearman_rho",
+        "dist_bin": ">=5"
+      },
+      "column": "mean",
+      "display": "0.46",
+      "fmt": ".2f",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
+      "row_set": "20 seeds, Hamming >=5 bin",
+      "basis": "full-CDR",
+      "cited_in": [
+        "README.md",
+        "paper/results.md"
+      ]
+    },
+    "e2g.mutcount.rho_d5": {
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "select": {
+        "method": "MutCount",
+        "metric": "spearman_rho",
+        "dist_bin": ">=5"
+      },
+      "column": "mean",
+      "display": "0.079",
+      "fmt": ".3f",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
+      "row_set": "20 seeds, Hamming >=5 bin",
+      "basis": "full-CDR",
+      "note": "Pins one input of the 0.39 correlation gap in discussion 5.6; the gap itself is a difference of two cells and is not expressible in this registry (see growth_path).",
+      "cited_in": [
+        "paper/discussion.md"
+      ]
+    }
+  },
+  "growth_path": [
+    "Subsume check_se_ranges.py and check_kydab_parity.py: each is this idea hard-coded for one sentence. Both currently pass, so they are left alone until the registry has proven itself; folding them in takes the guard count from six to five while covering more.",
+    "Register the KyDab arm (LoRA +0.175 vs ridge 3-mer +0.348 on typhi-01, n=365) once that section is promoted out of Future Work.",
+    "Register figure and talk numbers, which is where p = 0.995 survived longest. Those live outside the repo, so cited_in cannot reach them; the registry can at best print them for manual sweep.",
+    "Turn the unregistered-number notice into a failure, once coverage is high enough that the list is short.",
+    "Derive `display` from `fmt` automatically so rounding is never hand-typed.",
+    "alt_display exists because prose rounds differently per file (the paper writes rho = -0.71 where the README writes -0.708). Each alternative is re-derived at its own precision, so it cannot smuggle a wrong value.",
+    "The citation check is substring-based: it proves `display` occurs somewhere in a cited file, not that a given sentence is correct. 0.900 occurs three times in README.md. Anchoring each citation to a line or a table cell would close this, at the cost of brittleness against reflowing.",
+    "Registry v1 reads a single cell. Aggregations (the 26% leakage figure is a count over absci_e2e_leakage_fullcdr.csv) and combinations (the 0.39 correlation gap is Ridge minus MutCount) cannot be expressed, so they are pinned only through their input cells. Either add a `derive` expression, or have the producing scripts emit the aggregate as its own row -- the second is cheaper and keeps the guard dumb."
+  ]
+}

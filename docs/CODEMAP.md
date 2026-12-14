@@ -8,7 +8,10 @@ from scratch**, and a few are **superseded but kept as the record**. Every file
 below is either imported by the code, produces a committed `results/*.csv`, or is
 documented here as intentionally off-path.
 
-**Legend** — ▶ default path · ✓ robustness check · ⟲ regenerate-from-scratch
+**Legend** — ▶ default path · ✓ robustness check · ⟲ regenerate-from-scratch ·
+🔒 pre-commit guard, lives in `lab_notebook/tools/` which is **not promoted to
+the public tree**; listed here because it is part of how the numbers are kept
+honest, not because it ships
 (needs model weights / GPU) · ⊘ superseded, kept as record · 📦 library (imported).
 
 ## Pipeline at a glance
@@ -92,6 +95,7 @@ considered and why one was taken. The ones referenced from published code are:
 | `experiments/kydab_pool_parity.py` ▶ | Do the fine-tune and its evaluation describe the same antibodies? Attributes every train-only CDR-H3 to the `load_kydab` filter that removed it, and measures label disagreement between the two loaders. | `kydab_pool_parity.csv` |
 | `lab_notebook/tools/check_kydab_parity.py` 🔒 | Pre-commit guard: pins the README's KyDab pool-parity paragraph to `kydab_pool_parity.csv`. Prose-to-artifact only; loader drift still needs a deliberate rerun. | — |
 | `lab_notebook/tools/check_data_provenance.py` 🔒 | Pre-commit guard: every `results/<dataset>/` must have an entry in `data/provenance.json` declaring whether its sequences and measurements may be republished, and must comply. | — |
+| `lab_notebook/tools/check_numbers.py` 🔒 | Pre-commit guard: re-derives every number in `docs/numbers.json` from its artifact and verifies it still appears in each file that cites it. Stores pointers, never values. | — |
 | `reevaluate.py` ✓ | Recompute the v2 metric suite on the committed scored CSVs (no model re-run). | `absci_v2_metrics.csv`, `mason_v2_metrics.csv`, `absci_improver_ranks.csv` |
 | `experiments/extract_embeddings.py` ⟲ | Cache mean-pooled PLM embeddings (ESM-2 1280-d, AbLang 768-d) consumed by `e2d_embeddings.py`. Requires GPU. | `*.npy` (gitignored) |
 

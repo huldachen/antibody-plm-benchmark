@@ -53,3 +53,4 @@ env/
 .venv/
 venv/
 .conda/
+REPORT.md

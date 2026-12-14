@@ -1,0 +1,61 @@
+# Packaging for the evaluation harness (DEC-013).
+#
+# NOTE ON THE NAME: `abeval` is provisional. `antibody-plm-benchmark` describes
+# what this repository was -- a benchmark of other people's models -- not what
+# the installable thing does, which is check evaluation claims. The distribution
+# name is an open question in paper/note/applications_note.md and should be
+# settled before any release to an index.
+#
+# Only `evaluation/` is packaged. experiments/, training/, structures/ and
+# figures/ are the study that used the harness, not the harness.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abeval"
+version = "0.1.0.dev0"
+description = "Leakage- and budget-aware evaluation of antibody variant-fitness and improver-retrieval claims"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "huldachen" }]
+keywords = [
+    "antibody",
+    "protein language model",
+    "affinity maturation",
+    "evaluation",
+    "benchmark",
+    "data leakage",
+    "CDR-H3",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+# Scoring antibody PLMs is NOT required to use the harness. The harness consumes
+# scores; it does not produce them. These extras exist only for reproducing this
+# repository's own study.
+scorers = ["torch>=2.0", "transformers>=4.36", "fair-esm", "ablang", "antiberty"]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Repository = "https://github.com/huldachen/antibody-plm-benchmark"
+
+[tool.setuptools]
+packages = ["evaluation"]
+
+[tool.setuptools.package-data]
+evaluation = ["py.typed"]

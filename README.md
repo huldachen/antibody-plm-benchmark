@@ -423,25 +423,28 @@ run_benchmark.py          score every model over a dataset -> results/<ds>/<ds>_
 reevaluate.py             recompute the metric suite from those scores (no model re-run)
 environment.yml           analysis env (numpy/scipy/sklearn/torch/transformers)
 environment_antifold.yml  structure env — isolated, its pins conflict with the above
+pyproject.toml            installable harness (evaluation/ only; see DEC-013)
 LICENSE                   MIT (code and computed outputs only)
 CITATION.cff              cite the archived release, not the branch
 
 models/         5  zero-shot scorers: BLOSUM62, ESM-2, AbLang, AntiBERTy
-evaluation/     8  metric libraries — improver retrieval, low-N protocol, DeLong,
+evaluation/     9  metric libraries — improver retrieval, low-N protocol, DeLong,
                    partial Spearman, IMGT stratification, results-path resolver,
                    CDR utilities (two mutation-count bases, CDR-H3 validation)
-experiments/   25  drivers — e1* zero-shot · e2* few-shot + leakage · e4* structure,
-                   plus kydab_eval + its zero-shot audit and extract_embeddings
+experiments/   26  drivers — e1* zero-shot · e2* few-shot + leakage · e4* structure,
+                   e5b collapse sensitivity, kydab_eval + its audits, embeddings
 structures/     3  AntiFold fixed-backbone scoring on the 1N8Z crystal
 training/      15  LoRA fine-tuning, the leak-check / baseline comparison, a contract
                    test, and checkpoints/ (run config + logs only, never weights)
-scripts/        2  merge_fitness.py — restore stripped measured values;
-                   strip_kydab_sequences.py — key KyDab rows by hash
+scripts/        3  merge_fitness.py — restore stripped measured values;
+                   strip_kydab_sequences.py — key KyDab rows by hash;
+                   make_report.py — regenerate the full results report
 data/           5  download + process Mason / Absci / KyDab (raw data not shipped),
                    provenance.json — what may be republished per dataset
-results/       57  computed scores + derived metrics, grouped by dataset
+results/       58  computed scores + derived metrics, grouped by dataset
 figures/        8  F1–F5, their two generators, and a caption index
-docs/           3  CODEMAP.md (every script) · validation_checklist.md (every claim)
+docs/           4  CODEMAP.md (every script) · validation_checklist.md (every claim)
+                   numbers.json (every quoted number → its artifact)
 ```
 
 The `e1/e2/e4` prefixes are experiment IDs: they tie each script to the result
