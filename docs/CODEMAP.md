@@ -1,12 +1,9 @@
 # Code map
 
-What every script and module is for, what it produces, and when you'd run it.
-This benchmark accreted through a v2 → v4 arc, so not every file sits on the
-default reproduction path: some are **robustness checks** (each answers one
-skeptical question — see `validation_checklist.md`), some **regenerate inputs
-from scratch**, and a few are **superseded but kept as the record**. Every file
-below is either imported by the code, produces a committed `results/*.csv`, or is
-documented here as intentionally off-path.
+This repository is **an evaluation harness plus the study that produced it**.
+The two have different readers, so they are separated here: §1–§3 are the tool,
+§4 onward is the study. If you came to evaluate your own model you want §1 and
+`USING_THE_HARNESS.md`, and nothing below §3.
 
 **Legend** — ▶ default path · ✓ robustness check · ⟲ regenerate-from-scratch ·
 🔒 pre-commit guard, lives in `lab_notebook/tools/` which is **not promoted to
@@ -14,7 +11,61 @@ the public tree**; listed here because it is part of how the numbers are kept
 honest, not because it ships
 (needs model weights / GPU) · ⊘ superseded, kept as record · 📦 library (imported).
 
-## Pipeline at a glance
+---
+
+# Part I — the tool
+
+## 1. The harness — `evaluation/` 📦
+
+Installable (`pip install -e .`), no model weights or GPU required. These are the
+names `from evaluation import ...` gives you; see
+[`USING_THE_HARNESS.md`](USING_THE_HARNESS.md) for how to use them and which
+choices they make you state.
+
+| Module | Public API | What it is for |
+|---|---|---|
+| `improver_metrics.py` | `improver_mask`, `near_improver_mask`, `improver_retrieval_at_k`, `beat_parent_enrichment`, `evaluate_improver_retrieval`, `random_baseline_metrics` | The distinction the harness exists to enforce: beat-parent improver retrieval as a task separate from binder classification. Tie-corrected (midrank) enrichment, budget-matched P@K / Recall@K, fold-improvement. |
+| `metrics.py` | `spearman_correlation`, `partial_spearman`, `auc_roc`, `auprc`, `best_f1`, `kendall_tau`, `precision_at_k`, `precision_at_k_beat_reference` | General metric suite, plus `partial_spearman` — the statistic behind every "does the signal survive controlling for mutation count?" claim. |
+| `delong.py` | `delong_test` | Paired DeLong for two **correlated** ROC AUCs on the same rows. Per-model bootstrap CIs do not test a difference between two models scored on one split; this does. Returns delta, its standard error, z and p. |
+| `cdr.py` | `validate_cdrh3`, `validate_cdrh3_frame`, `hamming`, `full_cdr_mutation_count`, `hcdr3_mutation_count`, `collapse_to_hcdr3`, `assert_row_aligned` | CDR-H3 validation and the two mutation-count bases. Also the guards this project needed after being bitten: positional joins that silently fan out, and replicate collapses that are only valid when every compared scorer reads CDR-H3 alone. |
+| `lowN_protocol.py` | `stratified_split`, `fixed_eval_split`, `run_learning_curve`, `run_learning_curve_fixed` | Low-label-budget protocol: stratified and fixed-test splits, learning-curve runners, summaries with intervals. |
+| `stratify.py` | `classify_imgt_position`, `get_mutation_regions` | IMGT CDR-vs-framework position assignment. Exported but **off the current study path** — Mason and Absci vary only within CDRs, so stratification there is trivial; kept for extending to framework-mutation datasets. |
+| `paths.py` | `result_path` | Repository plumbing, deliberately **not** re-exported from the package: resolves a result filename to `results/<dataset>/<name>.csv`. |
+
+## 2. Running it — entry points
+
+| File | What it does | Writes |
+|---|---|---|
+| `scripts/make_report.py` ▶ | Regenerates the complete results report from the committed CSVs. No raw data, weights, GPU or scorer dependencies. | `REPORT.md` (gitignored) |
+| `scripts/merge_fitness.py` ▶ | Restores the source authors' measured values into the committed scored CSVs, for anyone who has downloaded the raw datasets themselves. | updates `results/*_all_scored.csv` |
+| `scripts/strip_kydab_sequences.py` ▶ | Replaces KyDab sequences with a SHA-256 join key before promotion; Kymab's terms permit publishing derived results, not the sequences. | rewrites public `results/kydab/*.csv` |
+| `pyproject.toml` | Packages `evaluation/` only. The study code is not part of the distribution. | — |
+
+## 3. Keeping it honest — the guards 🔒
+
+Seven pre-commit checks. They are **not packaged** and five of seven hardcode
+dataset names, so treat them as patterns rather than dependencies; the two marked
+*portable* are project-agnostic and standard-library only.
+
+| Guard | Enforces | Portable |
+|---|---|---|
+| `check_numbers.py` | Every registered number re-derives from its artifact and still appears wherever it is cited. Reads `numbers.json`, which stores selectors rather than values. | yes |
+| `check_data_provenance.py` | Every dataset declares whether its sequences and measurements may be republished; an undeclared `results/` directory fails the commit. | yes |
+| `check_public_safety.py` | No source measurements, no KyDab sequences, no absolute paths, no identity leaks in the public tree. | no |
+| `check_markdown_claims.py` | Numeric consistency across markdown, public/private claim parity, layout counts, and no dangling path references. | no |
+| `check_script_imports.py` | Runnable scripts set `sys.path` before first-party imports, and every first-party import names a module the tree actually contains. | no |
+| `check_se_ranges.py` | One prose range is the artifact's own. | no |
+| `check_kydab_parity.py` | The KyDab pool-parity paragraph is the artifact's own. | no |
+
+---
+
+# Part II — the study that used the harness
+
+Not every file sits on the default reproduction path: some are robustness checks
+(each answering one skeptical question — see `validation_checklist.md`), some
+regenerate inputs from scratch, and a few are superseded but kept as the record.
+
+## 4. Pipeline at a glance
 
 ```
 download_*.py ─▶ (raw)         run_benchmark.py ⟲ ─▶ results/*_all_scored.csv  (model scores; committed)
@@ -28,7 +79,7 @@ scripts/merge_fitness.py ▶ restores measured values into the committed scored 
 
 ---
 
-## Design decisions (`DEC-NNN`)
+## 5. Design decisions (`DEC-NNN`)
 
 Code comments cite short decision IDs. The decisions live in the project's dated
 design log, which is not published; each entry records a choice, the alternatives
@@ -45,8 +96,7 @@ considered and why one was taken. The ones referenced from published code are:
 | DEC-011 | Structure and fine-tuning tools get isolated conda envs. Mixing conda and pip numeric stacks ships two OpenMP runtimes and aborts the process; the documented workaround warns of silently incorrect results, so it is refused rather than used. |
 | DEC-012 | Release hygiene for this repository: computed columns only in `results/`, every published number backed by a committed artifact, no absolute paths, no third-party measured values. |
 
-
-## Zero-shot enrichment — Q1 (`experiments/e1*`)
+## 6. Zero-shot enrichment — Q1 (`experiments/e1*`)
 
 | Script | Role | Output |
 |---|---|---|
@@ -61,7 +111,7 @@ considered and why one was taken. The ones referenced from published code are:
 | `experiments/e1_tie_sensitivity.py` ✓ | Tie-consistent (midrank) vs stable-sort enrichment p-values. Diagnostic that moved strict-tier p from 0.028 → 0.075. | `absci_e1_tie_sensitivity.csv` |
 | `experiments/e1_antirank_figure.py` ⊘ | Early E1 anti-ranking figure; superseded by F2 in `make_figures.py`. Kept as the analysis record. | `figures/figE1_improver_antirank.png` |
 
-## Low-N supervision & leakage — Q3 (`experiments/e2*`)
+## 7. Low-N supervision & leakage — Q3 (`experiments/e2*`)
 
 | Script | Role | Output |
 |---|---|---|
@@ -75,7 +125,7 @@ considered and why one was taken. The ones referenced from published code are:
 | `experiments/e2h_cutoff_sensitivity.py` ✓ | Near-tier cutoff (5/10/20%) + censoring-floor sensitivity. | `absci_sensitivity.csv` |
 | `experiments/e2i_fullcdr_recheck.py` ✓ | Full-CDR (vs CDR-H3-only) re-run of leakage/curve — the foundational correction that moved leakage from 39.1%→26.3%. | `absci_fullcdr_recheck.csv` |
 
-## Structure arm — Q2 (`structures/`, `experiments/e4*`)
+## 8. Structure arm — Q2 (`structures/`, `experiments/e4*`)
 
 | Script | Role | Output |
 |---|---|---|
@@ -86,7 +136,7 @@ considered and why one was taken. The ones referenced from published code are:
 | `experiments/e4_partial_correlation.py` ⊘ | Partial-ρ controlling mutation count, CDR-H3 basis. Superseded by e4b (full-CDR). | `absci_e4_partial_corr.csv` |
 | `experiments/e4b_fullcdr_eval.py` ▶ | Full-CDR partial-ρ + tier-3 CI + leakage-inflation factor (the reported values). | `absci_e4b_fullcdr.csv` |
 
-## Generalization (KyDab) & re-evaluation
+## 9. Generalization (KyDab) & re-evaluation
 
 | Script | Role | Output |
 |---|---|---|
@@ -99,7 +149,7 @@ considered and why one was taken. The ones referenced from published code are:
 | `reevaluate.py` ✓ | Recompute the v2 metric suite on the committed scored CSVs (no model re-run). | `absci_v2_metrics.csv`, `mason_v2_metrics.csv`, `absci_improver_ranks.csv` |
 | `experiments/extract_embeddings.py` ⟲ | Cache mean-pooled PLM embeddings (ESM-2 1280-d, AbLang 768-d) consumed by `e2d_embeddings.py`. Requires GPU. | `*.npy` (gitignored) |
 
-## Fine-tuning — preliminary, extends Q3 (`training/`)
+## 10. Fine-tuning — extends Q3 (`training/`)
 
 | Script | Role | Output |
 |---|---|---|
@@ -112,7 +162,34 @@ considered and why one was taken. The ones referenced from published code are:
 cannot be read apart from the caveat that qualifies it — this is a random
 stratified split, an upper bound, not a distance-aware result.*
 
-## Data & figures
+These produce committed artifacts and were previously misfiled under *Libraries*:
+
+| File | What it does | Writes |
+|---|---|---|
+| `training/finetune_cv.py` ⟲ | K-fold cross-fitted LoRA: every variant scored by a model that never saw it. Needed because one held-out Absci split holds 2 strict and 7 near improvers. `--antigen` restricts KyDab to one project. | `<ds>_finetune_oof.csv` |
+| `experiments/e5_finetune_improver.py` ▶ | Improver retrieval on the cross-fitted scores, against a one-hot logistic regression fitted on the SAME folds. Pool collapsed to one row per CDR-H3 first — every scorer here reads CDR-H3 only, so a recurring CDR-H3 is one input. | `absci_finetune_improver.csv` |
+| `experiments/e5b_collapse_sensitivity.py` ▶ | Sensitivity check for that collapse: applies it to the finding-0 metrics and reports the shift. | `absci_e5b_collapse_sensitivity.csv` |
+| `experiments/e6_kydab_finetune.py` ▶ | KyDab per-antigen affinity ranking: cross-fitted LoRA vs a 3-mer ridge on the same folds, paired-bootstrap difference. | `kydab_finetune_eval.csv` |
+
+## 11. Shared study code 📦
+
+| Module | Used by | Purpose |
+|---|---|---|
+| `experiments/absci_fewshot_common.py` | e1/e2/e4 (11×) | Shared Absci loader, feature builders (one-hot/compact/delta), censored targets, scorer factories (Ridge, GP, C1-Rank, embedding). |
+| `evaluation/improver_metrics.py` | 13× | Improver / near-improver masks, tie-corrected enrichment (midrank MW), P@K / Recall@K, fold-improvement. |
+| `evaluation/lowN_protocol.py` | 9× | Stratified splits, fixed-test splits, learning-curve runners, summaries with CIs. |
+| `evaluation/metrics.py` | 16× | v2 metric suite (Spearman, Kendall, AUROC, AUPRC, P@K, best F1). |
+| `evaluation/paths.py` | 29× | Resolves a result filename to its grouped location (`results/<dataset>/<name>.csv`), falling back to the legacy flat path if the grouped one is absent. Single source of truth for the results layout, so regrouping does not touch 29 call sites. |
+| `evaluation/metrics.py` → `partial_spearman` | 3× | Spearman of x and y controlling for z, as Pearson on rank-residuals — the statistic behind every "does the signal survive controlling for mutation count?" claim. Was three copies in three scripts until 2026-10-27. |
+| `evaluation/delong.py` | 2× | Paired DeLong test for two **correlated** ROC AUCs (fast midrank algorithm). Per-model bootstrap CIs do not test a difference between two models scored on the same split; this does. Returns delta, its standard error, z and p. |
+| `evaluation/stratify.py` ⊘ | — (none) | IMGT/ANARCI CDR-vs-framework position assignment. **Not on the current path** — the Mason/Absci datasets vary only within CDRs, so stratification is trivial; retained for extending the benchmark to framework-mutation datasets. |
+| `models/blosum.py` | `run_benchmark.py` | BLOSUM62 parental-anchored substitution scorer (sum of BLOSUM62 scores at mutated positions vs WT). |
+| `models/esm2.py` | `run_benchmark.py` | ESM-2 (650M) masked-marginal scorer — masks each mutated position in full-VH context, sums log-odds vs WT. |
+| `models/ablang_scorer.py` | `run_benchmark.py` | AbLang heavy-chain masked-marginal scorer, same mask-and-sum approach. |
+| `models/antiberty_scorer.py` | `run_benchmark.py` | AntiBERTy (OAS-trained) masked-marginal scorer, same mask-and-sum approach. |
+| `models/__init__.py` | — | Package marker (empty). |
+
+## 12. Data & figures
 
 | Script | Role |
 |---|---|
@@ -122,30 +199,7 @@ stratified split, an upper bound, not a distance-aware result.*
 | `figures/make_figures.py` ▶ | Render F1–F4 from the committed CSVs into `figures/`. |
 | `figures/make_figure5_label_definition.py` ▶ | Render F5 (README hero) from `absci_mason_mechanism.csv` — the controlled label-definition sweep with bootstrap CIs and the paired DeLong p. |
 
-## Libraries (imported, no standalone output) 📦
-
-| Module | Used by | Purpose |
-|---|---|---|
-| `experiments/absci_fewshot_common.py` | e1/e2/e4 (11×) | Shared Absci loader, feature builders (one-hot/compact/delta), censored targets, scorer factories (Ridge, GP, C1-Rank, embedding). |
-| `evaluation/improver_metrics.py` | 13× | Improver / near-improver masks, tie-corrected enrichment (midrank MW), P@K / Recall@K, fold-improvement. |
-| `evaluation/lowN_protocol.py` | 9× | Stratified splits, fixed-test splits, learning-curve runners, summaries with CIs. |
-| `evaluation/metrics.py` | 16× | v2 metric suite (Spearman, Kendall, AUROC, AUPRC, P@K, best F1). |
-| `training/finetune_cv.py` ⟲ | K-fold cross-fitted LoRA: every variant scored by a model that never saw it. Needed because one held-out Absci split holds 2 strict and 7 near improvers. `--antigen` restricts KyDab to one project. | `<ds>_finetune_oof.csv` |
-| `experiments/e5_finetune_improver.py` ▶ | Improver retrieval on the cross-fitted scores, against a one-hot logistic regression fitted on the SAME folds. Pool collapsed to one row per CDR-H3 first — every scorer here reads CDR-H3 only, so a recurring CDR-H3 is one input. | `absci_finetune_improver.csv` |
-| `experiments/e5b_collapse_sensitivity.py` ▶ | Sensitivity check for that collapse: applies it to the finding-0 metrics and reports the shift. | `absci_e5b_collapse_sensitivity.csv` |
-| `experiments/e6_kydab_finetune.py` ▶ | KyDab per-antigen affinity ranking: cross-fitted LoRA vs a 3-mer ridge on the same folds, paired-bootstrap difference. | `kydab_finetune_eval.csv` |
-| `evaluation/paths.py` | 29× | Resolves a result filename to its grouped location (`results/<dataset>/<name>.csv`), falling back to the legacy flat path if the grouped one is absent. Single source of truth for the results layout, so regrouping does not touch 29 call sites. |
-| `evaluation/metrics.py` → `partial_spearman` | 3× | Spearman of x and y controlling for z, as Pearson on rank-residuals — the statistic behind every "does the signal survive controlling for mutation count?" claim. Was three copies in three scripts until 2026-10-27. |
-| `evaluation/delong.py` | 2× | Paired DeLong test for two **correlated** ROC AUCs (fast midrank algorithm). Per-model bootstrap CIs do not test a difference between two models scored on the same split; this does. Returns delta, its standard error, z and p. |
-| `evaluation/stratify.py` ⊘ | — (none) | IMGT/ANARCI CDR-vs-framework position assignment. **Not on the current path** — the Mason/Absci datasets vary only within CDRs, so stratification is trivial; retained for extending the benchmark to framework-mutation datasets. |
-| `models/blosum.py` | `run_benchmark.py` | BLOSUM62 parental-anchored substitution scorer (sum of BLOSUM62 scores at mutated positions vs WT). |
-| `models/esm2.py` | `run_benchmark.py` | ESM-2 (650M) masked-marginal scorer — masks each mutated position in full-VH context, sums log-odds vs WT. |
-| `models/ablang_scorer.py` | `run_benchmark.py` | AbLang heavy-chain masked-marginal scorer, same mask-and-sum approach. |
-| `models/antiberty_scorer.py` | `run_benchmark.py` | AntiBERTy (OAS-trained) masked-marginal scorer, same mask-and-sum approach. |
-| `evaluation/__init__.py` | — | Package marker (empty). |
-| `models/__init__.py` | — | Package marker (empty). |
-
-## Committed figures
+## 13. Committed figures
 
 | File | What it shows | Script |
 |---|---|---|
@@ -154,7 +208,7 @@ stratified split, an upper bound, not a distance-aware result.*
 | `F3_structure_counting.png` | Fixed-backbone IF reduces to counting: raw ρ → partial ρ controlling for mutation count (AntiFold +0.135 → ≈0). | `make_figures.py` |
 | `F4_correlation_vs_discovery.png` | The advantage that generalizes (global ρ) is not the one that discovers (near-AUROC ≈ counting). | `make_figures.py` |
 
-## Configuration & documentation
+## 14. Configuration & documentation
 
 | File | Purpose |
 |---|---|
@@ -167,43 +221,3 @@ stratified split, an upper bound, not a distance-aware result.*
 | `docs/validation_checklist.md` | Full robustness / self-audit log (A1–E3). Names every skeptical check, the question it fixed, the outcome, and the committed artifact. |
 | `data/raw/README.md` | Access instructions for the three source datasets (Mason, Absci, KyDab) and what ships in `results/`. |
 | `figures/README.md` | Figure-level captions mapping each PNG to the result it visualises. |
-
-## Committed results (quick reference)
-
-39 CSVs in `results/`. Each script's output is named in the tables above; the
-full listing for grep:
-
-**Scored tables (model outputs):**
-`absci_all_scored.csv`, `mason_all_scored.csv`, `kydab_scores.csv`,
-`absci_antifold_crystal.csv`, `absci_antifold_fullcdr.csv`
-
-**Q1 zero-shot metrics:**
-`absci_improver_metrics.csv`, `absci_near_improver_metrics.csv`,
-`mason_binder_retrieval.csv`, `absci_mason_mechanism.csv`,
-`absci_e1d_provenance.csv`, `absci_e1_tie_sensitivity.csv`
-
-**Q3 supervised / leakage metrics:**
-`absci_e2_lowN.csv`, `absci_e2_lowN_summary.csv`,
-`absci_e2b_fixed.csv`, `absci_e2b_fixed_summary.csv`,
-`absci_e2c_groupc.csv`, `absci_e2c_groupc_summary.csv`,
-`absci_e2d_emb.csv`, `absci_e2d_emb_summary.csv`,
-`absci_e2e_leakage.csv`,
-`absci_e2f_distance_d1.csv`, `absci_e2f_distance_d1_summary.csv`,
-`absci_e2f_distance_d2.csv`, `absci_e2f_distance_d2_summary.csv`,
-`absci_e2g_dist_stratified.csv`, `absci_fullcdr_recheck.csv`,
-`absci_sensitivity.csv`
-
-**Q2 structure metrics:**
-`absci_e4_crystal_metrics.csv`, `absci_e4_partial_corr.csv`,
-`absci_e4b_fullcdr.csv`
-
-**Generalization / legacy:**
-`kydab_eval_pooled.csv`, `kydab_eval_per_antigen.csv`, `kydab_eval_null.csv`,
-`kydab_eval_pooled_strictpH72.csv`, `kydab_eval_per_antigen_strictpH72.csv`,
-`kydab_eval_null_strictpH72.csv`,
-`kydab_zeroshot_audit.csv`, `kydab_pool_parity.csv`,
-`absci_v2_metrics.csv`, `mason_v2_metrics.csv`, `absci_improver_ranks.csv`
-
-*The single module with no current caller (`stratify.py`) is flagged here rather
-than deleted: it is working infrastructure for a documented future case, not dead
-code from a refactor.*
