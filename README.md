@@ -215,6 +215,78 @@ four comparisons above by construction** — which is itself worth stating:
   predicting for, so each antigen is fitted separately. Only typhi-01 (374 unique
   sequences) and pertussis (258) are large enough to train on at all.
 
+#### Zero-shot, all four antigens
+
+Ranking with a pseudo-log-likelihood needs no training, so the zero-shot test
+runs on all four panels — including the two malaria ones too small to fit
+anything. Seven scorers × four antigens, Spearman ρ against neg_log_Kd,
+Benjamini–Hochberg across all 28 tests:
+
+| scorer | malaria-csp-01 (n = 22) | malaria-csp-02 (n = 20) | pertussis (n = 359) | typhi-01 (n = 436) |
+|---|---:|---:|---:|---:|
+| CDR-H3 length | **−0.614** | +0.340 | −0.031 | −0.006 |
+| VH length | **−0.614** | +0.181 | −0.012 | +0.001 |
+| ESM-2 (PLL) | +0.073 | +0.164 | +0.011 | **+0.138** |
+| AbLang (PLL) | **−0.588** | +0.304 | +0.004 | **−0.198** |
+| AntiBERTy (PLL) | −0.240 | +0.186 | −0.048 | **−0.134** |
+| AbLang-2 (PLL) | +0.231 | +0.083 | +0.004 | −0.005 |
+| random control | +0.133 | +0.077 | −0.014 | +0.021 |
+
+Bold = survives FDR at q < 0.05. **Six rows survive, and they are five findings,
+three of which the benchmark's own threshold calls too small to matter.**
+
+**The two length rows are one variable.** They return identical ρ, p and CI on
+malaria-csp-01 because VH length there *is* CDR-H3 length plus 107 — one
+distinct value of the gap across all 22 antibodies, ρ = +1.000. The framework is
+near-constant in the other panels too (ρ = 0.944–0.972). Counting both as
+survivors double-counts one result, and the 28 tests are not 28 independent
+tests, so the correction is mis-specified rather than merely conservative.
+
+**The three typhi-01 survivors are real but small.** All three hold under partial
+Spearman controlling for CDR-H3 length — ESM-2 +0.143, AbLang −0.201, AntiBERTy
+−0.137 — so they are not a length artifact. They are also all below the 0.20
+|ρ| threshold this benchmark declared before running (`SIG_RHO_THRESHOLD` in
+`experiments/kydab_eval.py`), which is why `sig_stat` is True and
+`sig_meaningful` is False on every one of them. They are detectable because
+n = 436, not because they are large. Note also that the three disagree in sign on
+the same 436 rows: the general-purpose model is weakly positive where both
+antibody-specific models are negative.
+
+**The one large PLM effect is not length, and still cannot carry a claim.**
+AbLang's −0.588 on malaria-csp-01 is the only |ρ| > 0.5 a PLM achieves anywhere
+here, and it survives length control almost untouched (−0.587, p = 0.004) even
+though length alone gives −0.614 on those same 22 antibodies. So the confounding
+explanation fails — but n = 22, and the sign is negative: this is
+anti-prediction, the same direction as the Absci improver result. AntiBERTy's
+−0.240 on that panel behaves the other way and collapses to −0.058 (p = 0.80)
+once length is controlled; that one *was* length.
+
+**AbLang-2's germline correction buys nothing here.** |ρ| ≤ 0.231 on all four
+antigens and nothing survives FDR, against a random control at |ρ| ≤ 0.133.
+That is the clean null for Priority C, on the only arm where it was run.
+
+Two notes on the row sets, because they differ from the arms above by design:
+
+- **No collapse to unique CDR-H3 here**, unlike the Absci improver comparison.
+  The PLLs read the whole heavy chain, so the 120 typhi-01 rows that share a
+  CDR-H3 with at least one other row are still distinct inputs — within those 49
+  recurring groups each PLL takes a different value in 49 of 49, and so does
+  neg_log_Kd in 48 of 49. Only `cdrh3_length` is constant within a group, which is one more
+  reason not to read that row as a baseline on equal footing.
+- **ESM-2 on typhi-01 is +0.138 here and +0.101 in the fine-tuning table below.**
+  Both are correct: this table uses all 436 rows, and the fine-tuning comparison
+  is restricted to the 365 unique CDR-H3 the LoRA model was cross-fitted over.
+  The FDR verdict is not robust to that choice — +0.138 survives, +0.101 does
+  not (p = 0.053, uncorrected). It is a boundary case either way, and the same
+  applies to every other row the two tables share — CDR-H3 length is −0.006
+  here and +0.023 there. Rows across the two tables are not comparable.
+
+Artifacts: `results/kydab/kydab_eval_per_antigen.csv` via `experiments/kydab_eval.py`;
+the collinearity and partial correlations via `experiments/kydab_zeroshot_audit.py`
+→ `results/kydab/kydab_zeroshot_audit.csv`.
+
+#### Fine-tuning, on the two antigens large enough to train
+
 What remains well-posed is affinity *ranking within an antigen*. Cross-fitted
 5-fold, against a ridge on 3-mer counts — a supervised comparator on the same
 folds, since k-mers handle variable length and one-hot does not:
@@ -342,14 +414,14 @@ LICENSE                   MIT (code and computed outputs only)
 models/         5  zero-shot scorers: BLOSUM62, ESM-2, AbLang, AntiBERTy
 evaluation/     7  metric libraries — improver retrieval, low-N protocol, DeLong,
                    partial Spearman, IMGT stratification, results-path resolver
-experiments/   23  drivers — e1* zero-shot · e2* few-shot + leakage · e4* structure,
-                   plus kydab_eval (out-of-distribution) and extract_embeddings
+experiments/   24  drivers — e1* zero-shot · e2* few-shot + leakage · e4* structure,
+                   plus kydab_eval + its zero-shot audit and extract_embeddings
 structures/     3  AntiFold fixed-backbone scoring on the 1N8Z crystal
 training/      15  LoRA fine-tuning, the leak-check / baseline comparison, a contract
                    test, and checkpoints/ (run config + logs only, never weights)
 scripts/        1  merge_fitness.py — restore stripped measured values
 data/           4  download + process Mason / Absci / KyDab (raw data not shipped)
-results/       55  computed scores + derived metrics, grouped by dataset
+results/       56  computed scores + derived metrics, grouped by dataset
 figures/        8  F1–F5, their two generators, and a caption index
 docs/           3  CODEMAP.md (every script) · validation_checklist.md (every claim)
 ```

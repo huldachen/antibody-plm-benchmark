@@ -9,6 +9,11 @@ near improvers, so the test has to be cross-fitted — `training/finetune_cv.py`
 writes an out-of-fold LoRA score for every variant, putting all 5 strict and 42
 near improvers in play.
 
+The pool is collapsed to one row per CDR-H3 before scoring. Every scorer in the
+comparison reads HCDR3 and nothing else, so a CDR-H3 that recurs is one input,
+not several; 17 of them recur across 43 Absci rows and were being scored up to
+seven times over against labels that an HCDR3-only model cannot tell apart.
+
 Fairness matters more than usual here. Comparing a *supervised* fine-tune against
 *unsupervised* zero-shot scores would be rigged, so a logistic regression on
 one-hot CDR-H3 is cross-fitted on the SAME folds (read from the OOF file, not
@@ -17,6 +22,13 @@ the floor everything must clear.
 
 Run (plm env): python experiments/e5_finetune_improver.py
 Output: results/absci/absci_finetune_improver.csv, stdout.
+
+The artifact's columns are overloaded by tier. On `near` and `strict` rows,
+`auroc`/`lo`/`hi` are an AUROC and its 95% interval. On `near_delong` rows they
+hold a *difference* of AUROCs: `auroc` is the delta, `lo`/`hi` are empty, and
+`se_delta` carries its standard error -- the number that says whether the delta
+means anything. Without it a reader sees "delta = +0.0015" and no way to learn
+that its own standard error is 0.017, eleven times larger.
 """
 
 from __future__ import annotations
@@ -31,6 +43,7 @@ from sklearn.linear_model import LogisticRegression
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT_ROOT)
 from evaluation.paths import result_path  # noqa: E402
+from evaluation.cdr import collapse_to_hcdr3  # noqa: E402
 from evaluation.delong import delong_test  # noqa: E402
 from evaluation.improver_metrics import (  # noqa: E402
     improver_mask, near_improver_mask, beat_parent_enrichment)
@@ -43,18 +56,26 @@ def main() -> int:
     """Score the cross-fitted fine-tune against cross-fitted and trivial baselines."""
     df = pd.read_csv(result_path("absci_all_scored.csv"))
     oof = pd.read_csv(result_path("absci_finetune_oof.csv"))
-
-    # The fine-tune sees HCDR3 only, so its scores key on HCDR3. Every strict and
-    # near improver varies in HCDR3 alone (0/5 and 0/42 vary outside it), so the
-    # join cannot drop an improver -- checked below rather than assumed.
-    merged = df.merge(oof, on="HCDR3", how="inner")
-    fit = merged["neg_log_Kd"].values
     parent = float(df.loc[df["NumMutations"] == 0, "neg_log_Kd"].iloc[0])
+
+    # Every scorer compared here is a function of HCDR3 alone -- the LoRA input,
+    # the one-hot features, and the three zero-shot columns -- so the unit of
+    # analysis is the unique CDR-H3, not the variant. 17 CDR-H3s recur across 43
+    # Absci rows, one of them 7 times, differing only in HCDR1/HCDR2. A plain
+    # merge on HCDR3 fans the pool out to 1255 rows and scores the same
+    # prediction up to 7 times against different labels; it also gives those
+    # CDR-H3s extra weight when the one-hot baseline is fitted. Collapse first,
+    # then join one-to-one. e6 collapses its replicates the same way.
+    scored = df[df["HCDR3"].isin(set(oof["HCDR3"]))]
+    pool = collapse_to_hcdr3(scored)
+    merged = pool.merge(oof, on="HCDR3", how="inner", validate="one_to_one")
+    fit = merged["neg_log_Kd"].values
     strict, near = improver_mask(fit, parent), near_improver_mask(fit, 0.10)
     full_strict = improver_mask(df["neg_log_Kd"].values, parent)
     full_near = near_improver_mask(df["neg_log_Kd"].values, 0.10)
-    print(f"[join] {len(merged)} of {len(df)} variants carry an out-of-fold score; "
-          f"improvers kept: strict {strict.sum()}/{full_strict.sum()}, "
+    print(f"[pool] {len(df)} variants -> {len(scored)} carry an out-of-fold score "
+          f"-> {len(merged)} unique CDR-H3; improvers kept: "
+          f"strict {strict.sum()}/{full_strict.sum()}, "
           f"near {near.sum()}/{full_near.sum()}")
 
     # Cross-fitted one-hot baseline, on the folds the fine-tune actually used.
@@ -99,7 +120,8 @@ def main() -> int:
                else "*" if d["p"] < 0.05 else "n.s.")
         rows.append({"scorer": f"LoRA vs {other}", "tier": "near_delong",
                      "n_pos": int(near.sum()), "auroc": d["delta"],
-                     "lo": np.nan, "hi": np.nan, "mw_p_enrich": d["p"]})
+                     "lo": np.nan, "hi": np.nan, "mw_p_enrich": d["p"],
+                     "se_delta": d["se_delta"]})
         print(f"   LoRA {d['auc_a']:.3f} vs {other:<26} {d['auc_b']:.3f}  "
               f"delta={d['delta']:+.3f} se={d['se_delta']:.3f} p={d['p']:.3g}  {sig}")
 
