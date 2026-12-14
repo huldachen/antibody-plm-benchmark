@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+title: >-
+  antibody-plm-benchmark: leakage- and budget-aware evaluation of protein
+  language models for antibody affinity maturation
+message: >-
+  If you use this benchmark or its evaluation protocol, please cite this
+  repository. Cite the archived release rather than the default branch: the
+  numbers are regenerated when the protocol changes, and two of them changed
+  during development.
+type: software
+# NOTE: replace with the legal name you publish under before the first
+# preprint. The repository has deliberately carried only the GitHub handle,
+# so this is a decision to make, not an oversight.
+authors:
+  - name: huldachen
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+repository-code: https://github.com/huldachen/antibody-plm-benchmark
+license: MIT
+keywords:
+  - antibody
+  - protein language model
+  - affinity maturation
+  - benchmark
+  - evaluation protocol
+  - data leakage
+  - CDR-H3
+abstract: >-
+  An evaluation protocol and benchmark for antibody variant fitness prediction.
+  Zero-shot protein language models do not beat a parameter-free mutation
+  counter at retrieving affinity improvers, and supervised fine-tuning of
+  ESM-2-650M does not beat a one-hot encoding of the same sequences. The
+  protocol's claims are that the definition of the positive set determines
+  which model wins, that improver retrieval is a task distinct from binder
+  classification, and that a published fixed-backbone inverse-folding
+  correlation does not survive controlling for mutation count. Source
+  measurements are not redistributed; results carry computed columns only.

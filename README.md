@@ -424,6 +424,7 @@ reevaluate.py             recompute the metric suite from those scores (no model
 environment.yml           analysis env (numpy/scipy/sklearn/torch/transformers)
 environment_antifold.yml  structure env — isolated, its pins conflict with the above
 LICENSE                   MIT (code and computed outputs only)
+CITATION.cff              cite the archived release, not the branch
 
 models/         5  zero-shot scorers: BLOSUM62, ESM-2, AbLang, AntiBERTy
 evaluation/     8  metric libraries — improver retrieval, low-N protocol, DeLong,
