@@ -35,6 +35,7 @@ from scipy import stats
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
 sys.path.insert(0, PROJECT_ROOT)
+from evaluation.cdr import validate_cdrh3_frame  # noqa: E402
 from evaluation.paths import result_path  # noqa: E402
 KYDAB_CSV = os.path.join(PROJECT_ROOT, "data", "processed", "kydab_paired_with_affinity.csv")
 SCORES_CACHE = result_path("kydab_scores.csv")
@@ -116,6 +117,15 @@ def load_kydab(strict_typhi: bool = False) -> pd.DataFrame:
     print(f"[load] {n0} raw -> {n1} after Kd filter -> {n_canon} after "
           f"non-canonical-AA drop -> {n_lenok} after length<=158 -> {n2} "
           f"after dedup-by-(project, heavy_seq) [keep best Kd per antibody]")
+    # Enforce CDR-H3 validity directly rather than relying on the heavy_seq
+    # filters above to catch it by side effect, which is how ten malformed
+    # CDR-H3 reached the fine-tune unnoticed. Removes nothing today -- all 837
+    # survivors pass -- so this changes no published number; it stops the next
+    # bad annotation from arriving silently.
+    n_before = len(df)
+    df = validate_cdrh3_frame(df, label="kydab [eval]", drop=True)
+    if len(df) != n_before:
+        print(f"[load] CDR-H3 validation dropped {n_before - len(df)} row(s)")
     print(f"[load] per-antigen counts: "
           f"{df[ANTIGEN_COL].value_counts().to_dict()}")
     return df

@@ -9,6 +9,7 @@ raw CDR-H3 is the v3 starting point rather than the v2 embed-in-VH protocol.
 from __future__ import annotations
 
 import os
+import sys
 from dataclasses import dataclass
 from typing import Literal
 
@@ -30,6 +31,10 @@ except ModuleNotFoundError:
 
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+from evaluation.cdr import validate_cdrh3_frame  # noqa: E402
 MASON_CSV = os.path.join(PROJECT_ROOT, "data", "processed", "mason_cdrh3_enrichment.csv")
 ABSCI_CSV = os.path.join(PROJECT_ROOT, "data", "processed", "absci_her2_spr.csv")
 KYDAB_CSV = os.path.join(PROJECT_ROOT, "data", "processed",
@@ -160,6 +165,12 @@ def load_dataframe(dataset: str, task: Task,
             df = df[df["project"] == antigen]
             if df.empty:
                 raise ValueError(f"no KyDab rows for antigen {antigen!r}")
+        # Report-only, deliberately. Dropping here would change the pool the
+        # committed OOF scores were produced under; see the note above. What it
+        # buys today is that the defect is announced on every run instead of
+        # being discovered a year later by counting rows in two files.
+        df = validate_cdrh3_frame(df, label=f"kydab/{antigen or 'all'} [train]",
+                                  drop=False)
     elif dataset == "absci":
         df = pd.read_csv(ABSCI_CSV)
         df = df[df["SameLength"] == 1].copy()

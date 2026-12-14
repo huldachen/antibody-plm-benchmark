@@ -50,6 +50,8 @@ definition of a positive reverses the verdict.**
 | **AntiFold / inverse folding** | Given a fixed backbone structure, score which sequences fit it. "Fixed-backbone" = the structure is held constant (PDB **1N8Z**, trastuzumab–HER2). |
 | **BLOSUM62** | A substitution matrix from 1992. A deliberately trivial baseline. |
 | **mutation count (MutCount)** | How many mutations a variant carries from the parent, negated so fewer = predicted fitter. **The baseline everything must beat**, and mostly doesn't. |
+| **`NumMutations`** (CSV column) | **HCDR3 only** — Hamming over the 13 CDR-H3 positions, despite the generic name. Absci variants also vary in HCDR1 and HCDR2, so this is *not* the full-CDR count: the two differ on 247 of 1266 rows and correlate at only ρ = 0.749. Recompute the 29-position count with `evaluation.cdr.full_cdr_mutation_count`, never by reusing this column. |
+| **HCDR3 not a key** | HCDR3 does not uniquely identify an Absci variant: 17 values repeat over 43 rows, because variants sharing a CDR-H3 can differ in HCDR1/HCDR2 and carry different Kd. Score files are joined **by row position**, checked with `evaluation.cdr.assert_row_aligned`; a `merge(on="HCDR3")` fans rows out instead of aligning them. |
 | **one-hot** | Each sequence position encoded as 20 binary features. 200 features for Mason, 260 for Absci. The baseline that ties the 650M fine-tune. |
 | **LoRA** | Low-Rank Adaptation — fine-tuning that trains small adapter matrices (7.7 M parameters, 1.17%) instead of all 650 M. |
 | **adapter** | The trained LoRA weights. A few MB, saved instead of the full model. |
@@ -97,3 +99,4 @@ definition of a positive reverses the verdict.**
 | **e1\* / e2\* / e4\* / e5\*** | Experiment IDs: e1 zero-shot, e2 few-shot + leakage, e4 structure, e5 fine-tuned improver retrieval. They tie a script to the result table it writes. |
 | **provenance check** | Restricting an analysis to the variants a model actually scores correctly. This, not the change of control basis, is what demoted the ESM-2 partial correlation — see *What I corrected* in the README for the figures. A glossary defines terms; numbers live in one place. |
 | **censored floor** | Non-binders have no measurable Kd, so they enter regression one log unit below the weakest binder rather than being dropped. |
+| `validate_cdrh3` | Is this string usable as a CDR-H3? Canonical residues, length 5–35, and preceded by Cys104 when the parent chain is available. Deliberately has no downstream anchor: requiring Trp118 rejects 4 real KyDab antibodies whose FR4 reads `GGQGTT`, and requiring FR4's `GQG` rejects 79, because `WGRGTL` alone occurs 50 times. |

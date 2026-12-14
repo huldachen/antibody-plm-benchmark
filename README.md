@@ -426,8 +426,9 @@ environment_antifold.yml  structure env — isolated, its pins conflict with the
 LICENSE                   MIT (code and computed outputs only)
 
 models/         5  zero-shot scorers: BLOSUM62, ESM-2, AbLang, AntiBERTy
-evaluation/     7  metric libraries — improver retrieval, low-N protocol, DeLong,
-                   partial Spearman, IMGT stratification, results-path resolver
+evaluation/     8  metric libraries — improver retrieval, low-N protocol, DeLong,
+                   partial Spearman, IMGT stratification, results-path resolver,
+                   CDR utilities (two mutation-count bases, CDR-H3 validation)
 experiments/   25  drivers — e1* zero-shot · e2* few-shot + leakage · e4* structure,
                    plus kydab_eval + its zero-shot audit and extract_embeddings
 structures/     3  AntiFold fixed-backbone scoring on the 1N8Z crystal

@@ -88,6 +88,9 @@ considered and why one was taken. The ones referenced from published code are:
 | Script | Role | Output |
 |---|---|---|
 | `experiments/kydab_eval.py` ▶ | KyDab per-antigen / pooled / null eval — out-of-distribution generalization check with bootstrap CI, BH-FDR, and Fisher-z pooling. `--out-suffix _strictpH72` writes the strict-pH sensitivity variants. | `kydab_eval_{pooled,per_antigen,null}[_strictpH72].csv`, `kydab_scores.csv` |
+| `experiments/kydab_zeroshot_audit.py` ▶ | Audits that FDR table: are the two length baselines one variable (VH length = CDR-H3 length + a constant), and does any PLM signal survive partial Spearman controlling for CDR-H3 length. | `kydab_zeroshot_audit.csv` |
+| `experiments/kydab_pool_parity.py` ▶ | Do the fine-tune and its evaluation describe the same antibodies? Attributes every train-only CDR-H3 to the `load_kydab` filter that removed it, and measures label disagreement between the two loaders. | `kydab_pool_parity.csv` |
+| `lab_notebook/tools/check_kydab_parity.py` 🔒 | Pre-commit guard: pins the README's KyDab pool-parity paragraph to `kydab_pool_parity.csv`. Prose-to-artifact only; loader drift still needs a deliberate rerun. | — |
 | `reevaluate.py` ✓ | Recompute the v2 metric suite on the committed scored CSVs (no model re-run). | `absci_v2_metrics.csv`, `mason_v2_metrics.csv`, `absci_improver_ranks.csv` |
 | `experiments/extract_embeddings.py` ⟲ | Cache mean-pooled PLM embeddings (ESM-2 1280-d, AbLang 768-d) consumed by `e2d_embeddings.py`. Requires GPU. | `*.npy` (gitignored) |
 
@@ -122,7 +125,8 @@ stratified split, an upper bound, not a distance-aware result.*
 | `evaluation/lowN_protocol.py` | 9× | Stratified splits, fixed-test splits, learning-curve runners, summaries with CIs. |
 | `evaluation/metrics.py` | 16× | v2 metric suite (Spearman, Kendall, AUROC, AUPRC, P@K, best F1). |
 | `training/finetune_cv.py` ⟲ | K-fold cross-fitted LoRA: every variant scored by a model that never saw it. Needed because one held-out Absci split holds 2 strict and 7 near improvers. `--antigen` restricts KyDab to one project. | `<ds>_finetune_oof.csv` |
-| `experiments/e5_finetune_improver.py` ▶ | Improver retrieval on the cross-fitted scores, against a one-hot logistic regression fitted on the SAME folds. | `absci_finetune_improver.csv` |
+| `experiments/e5_finetune_improver.py` ▶ | Improver retrieval on the cross-fitted scores, against a one-hot logistic regression fitted on the SAME folds. Pool collapsed to one row per CDR-H3 first — every scorer here reads CDR-H3 only, so a recurring CDR-H3 is one input. | `absci_finetune_improver.csv` |
+| `experiments/e5b_collapse_sensitivity.py` ▶ | Sensitivity check for that collapse: applies it to the finding-0 metrics and reports the shift. | `absci_e5b_collapse_sensitivity.csv` |
 | `experiments/e6_kydab_finetune.py` ▶ | KyDab per-antigen affinity ranking: cross-fitted LoRA vs a 3-mer ridge on the same folds, paired-bootstrap difference. | `kydab_finetune_eval.csv` |
 | `evaluation/paths.py` | 29× | Resolves a result filename to its grouped location (`results/<dataset>/<name>.csv`), falling back to the legacy flat path if the grouped one is absent. Single source of truth for the results layout, so regrouping does not touch 29 call sites. |
 | `evaluation/metrics.py` → `partial_spearman` | 3× | Spearman of x and y controlling for z, as Pearson on rank-residuals — the statistic behind every "does the signal survive controlling for mutation count?" claim. Was three copies in three scripts until 2026-10-27. |
@@ -191,6 +195,7 @@ full listing for grep:
 `kydab_eval_pooled.csv`, `kydab_eval_per_antigen.csv`, `kydab_eval_null.csv`,
 `kydab_eval_pooled_strictpH72.csv`, `kydab_eval_per_antigen_strictpH72.csv`,
 `kydab_eval_null_strictpH72.csv`,
+`kydab_zeroshot_audit.csv`, `kydab_pool_parity.csv`,
 `absci_v2_metrics.csv`, `mason_v2_metrics.csv`, `absci_improver_ranks.csv`
 
 *The single module with no current caller (`stratify.py`) is flagged here rather

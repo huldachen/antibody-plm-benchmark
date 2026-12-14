@@ -57,6 +57,7 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT_ROOT)
 
 from experiments.kydab_eval import KYDAB_CSV, load_kydab  # noqa: E402
+from evaluation.cdr import validate_cdrh3  # noqa: E402
 from training.dataloader import load_dataframe  # noqa: E402
 
 ANTIGENS = ("malaria-csp-01", "malaria-csp-02", "pertussis", "typhi-01")
@@ -123,7 +124,8 @@ def main() -> int:
                      "n_train": len(train), "n_eval": ev_agg.shape[0],
                      "n_train_only": len(train_only), "n_labels_differ": n_diff,
                      "max_abs_label_diff": max_diff,
-                     "cdrh3": "", "filter": "", "median_affinity": np.nan})
+                     "cdrh3": "", "filter": "", "median_affinity": np.nan,
+                     "cdrh3_verdict": ""})
 
         for cdr3 in train_only:
             src = raw[(raw["project"] == antigen) & (raw["heavy_cdr3"] == cdr3)]
@@ -132,12 +134,19 @@ def main() -> int:
             # named third-party antibodies -- source data, not a derived metric,
             # and check_public_safety.py is right to reject them. The bias
             # question needs a group median, not 10 measurements.
+            # Two different questions, kept apart: `filter` is which load_kydab
+            # filter removed the row (all of them act on the parent chain), and
+            # `cdrh3_verdict` is whether the CDR-H3 itself is defective. They
+            # disagree on two sequences whose CDR-H3 is perfectly good and whose
+            # parent chain carries an X or * elsewhere.
+            verdict = (validate_cdrh3(cdr3, str(src.iloc[0]["heavy_seq"]))
+                       if len(src) else "absent-from-source") or "valid-cdrh3"
             rows.append({"antigen": antigen, "quantity": "train_only_cdrh3",
                          "n_train": np.nan, "n_eval": np.nan,
                          "n_train_only": np.nan, "n_labels_differ": np.nan,
                          "max_abs_label_diff": np.nan,
                          "cdrh3": cdr3, "filter": reason,
-                         "median_affinity": np.nan})
+                         "median_affinity": np.nan, "cdrh3_verdict": verdict})
 
     dropped = [r for r in rows if r["quantity"] == "train_only_cdrh3"]
     print(f"\nTrain-only CDR-H3, by the filter that removed them ({len(dropped)} total):")
@@ -162,7 +171,8 @@ def main() -> int:
             rows.append({"antigen": "ALL", "quantity": f"affinity_median_{label}",
                          "n_train": n, "n_eval": np.nan, "n_train_only": np.nan,
                          "n_labels_differ": np.nan, "max_abs_label_diff": np.nan,
-                         "cdrh3": "", "filter": "", "median_affinity": med})
+                         "cdrh3": "", "filter": "", "median_affinity": med,
+                         "cdrh3_verdict": ""})
 
     out = os.path.join(PROJECT_ROOT, "results", "kydab", "kydab_pool_parity.csv")
     pd.DataFrame(rows).to_csv(out, index=False)
