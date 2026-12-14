@@ -123,10 +123,16 @@ def validate_cdrh3(cdr3: str, parent: str | None = None) -> str:
 
     Examples
     --------
-    >>> validate_cdrh3("<KyDab CDR-H3 redacted>")
+    The example sequences are synthetic -- the canonical alphabet in order, not
+    any dataset's antibody. KyDab's terms do not permit redistributing its
+    sequences, and a docstring is redistribution like any other file.
+
+    >>> validate_cdrh3("ACDEFGHIKLMNPQRSTVWY")
     ''
-    >>> validate_cdrh3("<KyDab CDR-H3 redacted>")
+    >>> validate_cdrh3("ACDEF*HIKLMNPQRSTVWY")
     'non-canonical-residues:*'
+    >>> validate_cdrh3("ACD")
+    'length-3<5'
     """
     if not isinstance(cdr3, str) or not cdr3:
         return "empty"

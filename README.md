@@ -437,7 +437,8 @@ training/      15  LoRA fine-tuning, the leak-check / baseline comparison, a con
                    test, and checkpoints/ (run config + logs only, never weights)
 scripts/        2  merge_fitness.py — restore stripped measured values;
                    strip_kydab_sequences.py — key KyDab rows by hash
-data/           4  download + process Mason / Absci / KyDab (raw data not shipped)
+data/           5  download + process Mason / Absci / KyDab (raw data not shipped),
+                   provenance.json — what may be republished per dataset
 results/       57  computed scores + derived metrics, grouped by dataset
 figures/        8  F1–F5, their two generators, and a caption index
 docs/           3  CODEMAP.md (every script) · validation_checklist.md (every claim)

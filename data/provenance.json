@@ -1,0 +1,75 @@
+{
+  "_comment": [
+    "What every dataset in this repository is allowed to have published about it.",
+    "",
+    "Written 2026-12-14, after the public tree was found to be redistributing 837",
+    "KyDab heavy chains and 1,480 CDR-H3. Nothing caught it, because the only",
+    "data-safety rule in the repo looked for measurement columns. The terms had",
+    "been read once, by a person, months earlier, and the conclusion lived in that",
+    "person's head.",
+    "",
+    "So this file is the conclusion, written down, in a form a guard can check.",
+    "check_data_provenance.py fails the commit when results/<dataset>/ has no",
+    "entry here, which makes 'did anyone read the licence?' a blocking question",
+    "instead of a good intention.",
+    "",
+    "redistribute_sequences / redistribute_measurements are the two questions that",
+    "actually matter, and they have different answers for different datasets. Say",
+    "no when unsure: the cost of a false no is a hash join, the cost of a false yes",
+    "is a licence breach in a public repository.",
+    "",
+    "v1, deliberately minimal. Known gaps are listed in gaps_to_close below."
+  ],
+
+  "datasets": {
+    "absci": {
+      "name": "Absci HER2 SPR affinity-maturation library",
+      "source": "Absci, published dataset accompanying their HER2 antibody work",
+      "terms_type": "published-dataset",
+      "terms_url": "",
+      "redistribute_sequences": true,
+      "redistribute_sequences_why": "The designed CDR library is published in the source paper; the sequences are the publication's own content.",
+      "redistribute_measurements": false,
+      "redistribute_measurements_why": "Measured Kd is the authors' experimental result. Stripped before promotion; restore via scripts/merge_fitness.py.",
+      "results_dir": "results/absci",
+      "restore": "python scripts/merge_fitness.py absci --raw <path>",
+      "terms_read_on": "2026-07-08"
+    },
+    "mason": {
+      "name": "Mason et al. 2021 trastuzumab scFv CDR-H3 FACS library",
+      "source": "Mason et al., Nature Biomedical Engineering (2021)",
+      "terms_type": "published-dataset",
+      "terms_url": "",
+      "redistribute_sequences": true,
+      "redistribute_sequences_why": "Variant sequences are published with the paper.",
+      "redistribute_measurements": false,
+      "redistribute_measurements_why": "AgClass labels, LogEnrichment and read counts are the authors' measurements.",
+      "results_dir": "results/mason",
+      "restore": "python scripts/merge_fitness.py mason --raw <path>",
+      "terms_read_on": "2026-07-08"
+    },
+    "kydab": {
+      "name": "KyDab, the Kymouse Antibody Database",
+      "source": "Kymab Limited, Babraham Research Campus, Cambridge; Gates Foundation funded",
+      "terms_type": "contract",
+      "terms_url": "https://kydab.naturalantibody.com/terms-of-use",
+      "redistribute_sequences": false,
+      "redistribute_sequences_why": "Binding agreement with Kymab, NOT CC-BY whatever the preprint says. Licence covers downloading one copy (4.2); disclosing Data to third parties is forbidden (4.5, 5.2); Data includes sequences (1.1(h)). Publishing derived results is permitted (7.1) because Derivative Work is defined as output the Data cannot be recovered from (1.1(i)) -- a verbatim heavy chain fails that test.",
+      "redistribute_measurements": false,
+      "redistribute_measurements_why": "Measured KD is Data under the same clauses.",
+      "forbidden_public_columns": ["heavy_seq", "heavy_cdr3", "cdrh3"],
+      "results_dir": "results/kydab",
+      "restore": "python scripts/merge_fitness.py kydab --raw <path>; join on kydab_seq_key = sha256(heavy_seq)[:12]",
+      "attribution_required": "Section 7.2 requires public communication of the Data to indicate its source. data/raw/README.md and the public README do this.",
+      "terms_read_on": "2026-12-14"
+    }
+  },
+
+  "gaps_to_close": [
+    "Model weights (ESM-2, AbLang, AbLang-2, AntiBERTy, AntiFold) have their own licences and are not covered by this file. None is redistributed, so nothing is currently at risk, but the entry should exist.",
+    "terms_read_on is a date, not a checksum. If a provider silently changes their terms, nothing here notices.",
+    "The guard checks columns that look like amino acids. It would not catch a sequence stored base64, split across columns, or embedded in prose.",
+    "No entry covers the structures/ arm (PDB 1N8Z). PDB data is public domain, so this is bookkeeping rather than exposure.",
+    "Commit messages and docstrings are not checked -- a docstring example held two KyDab CDR-H3 until 2026-12-14."
+  ]
+}
