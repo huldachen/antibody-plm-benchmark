@@ -63,10 +63,36 @@ def build_split(D, strata, force_mask, d_link, eval_frac, seed=0):
     for c in others:
         if cnt >= int(eval_frac * n):
             break
-        ev.add(c); cnt += (labels == c).sum()
+        ev.add(c)
+        cnt += (labels == c).sum()
     eval_idx = np.sort(np.where(np.isin(labels, list(ev)))[0])
     pool_idx = np.sort(np.where(~np.isin(labels, list(ev)))[0])
     return pool_idx, eval_idx, int(D[np.ix_(eval_idx, pool_idx)].min())
+
+
+def _mean_at(summary: pd.DataFrame, method: str, n: int) -> float:
+    """Mean of one method's metric at one training-set size.
+
+    Takes the summary frame as an argument rather than closing over it. The
+    lambda this replaces read ``s`` from the enclosing loop, which was safe only
+    because every call happened before the next iteration rebound it -- a
+    property no reader should have to verify by hand.
+
+    Parameters
+    ----------
+    summary : pandas.DataFrame
+        Output of :func:`summarize`, carrying ``method``, ``N`` and ``mean``.
+    method : str
+        Method name to select.
+    n : int
+        Training-set size to select.
+
+    Returns
+    -------
+    float
+        The mean value for that method at that size.
+    """
+    return summary[(summary.method == method) & (summary.N == n)]["mean"].iloc[0]
 
 
 def main() -> None:
@@ -103,7 +129,8 @@ def main() -> None:
     tr, te = next(sss.split(np.zeros(n), binder))
     print("F1 — eval->nearest-training distance (% within <=2, exact dups):")
     for name, D in [("HCDR3-only", D_h3), ("full-CDR", D_full)]:
-        Dc = D.copy(); np.fill_diagonal(Dc, L_full + 1)
+        Dc = D.copy()
+        np.fill_diagonal(Dc, L_full + 1)
         mn = Dc[np.ix_(te, tr)].min(axis=1)
         print(f"  {name}: median={np.median(mn):.0f}, frac(d<=2)="
               f"{100*np.mean(mn <= 2):.1f}%, exact(d=0)={int((mn == 0).sum())}")
@@ -123,15 +150,14 @@ def main() -> None:
                                          n_seeds=N_SEEDS)
         for metric in ("strict_Recall@100", "near_P@30"):
             s = summarize(curve, metric)
-            g = lambda m, N: s[(s.method == m) & (s.N == N)]["mean"].iloc[0]
             print(f"  d>={d_link+1} ({metric}): "
-                  f"Ridge N50={g('Ridge(full-CDR)',50):.2f} N100="
-                  f"{g('Ridge(full-CDR)',100):.2f} N500={g('Ridge(full-CDR)',500):.2f}"
-                  f" | Mut={g('MutCount',100):.2f}")
+                  f"Ridge N50={_mean_at(s, 'Ridge(full-CDR)', 50):.2f} N100="
+                  f"{_mean_at(s, 'Ridge(full-CDR)', 100):.2f} N500={_mean_at(s, 'Ridge(full-CDR)', 500):.2f}"
+                  f" | Mut={_mean_at(s, 'MutCount', 100):.2f}")
             for N in (50, 100, 500):
                 rows.append({"check": f"E2f_d{d_link}", "metric": metric, "N": N,
-                             "Ridge": g("Ridge(full-CDR)", N),
-                             "MutCount": g("MutCount", N), "min_dist": mind})
+                             "Ridge": _mean_at(s, "Ridge(full-CDR)", N),
+                             "MutCount": _mean_at(s, "MutCount", N), "min_dist": mind})
 
     # E2g — distance-stratified rho + near-AUROC (full-CDR bins).
     print("\nE2g (full-CDR bins) — Ridge(full-CDR) vs MutCount:")
@@ -185,7 +211,8 @@ def _plot(rho_df, auc_df, order) -> None:
                        yerr=[float(v.iloc[0]) if len(v) else 0 for v in cv],
                        label=m, capsize=3, **st)
         a.axhline(ref, color="0.6", lw=0.8, ls=":")
-        a.set_xticks(x); a.set_xticklabels(order)
+        a.set_xticks(x)
+        a.set_xticklabels(order)
         a.set_xlabel("full-CDR Hamming distance to nearest training variant")
         a.set_title(ttl, fontsize=11, loc="left", weight="bold")
         a.grid(alpha=0.25)
@@ -194,7 +221,8 @@ def _plot(rho_df, auc_df, order) -> None:
     ax[0].legend(frameon=False)
     fig.suptitle("E2i — full-CDR re-check: does the correlation-vs-discovery "
                  "split survive full-sequence features/distance?", weight="bold", y=1.02)
-    fig.tight_layout(); fig.savefig(OUT_PNG, dpi=300, bbox_inches="tight")
+    fig.tight_layout()
+    fig.savefig(OUT_PNG, dpi=300, bbox_inches="tight")
 
 
 if __name__ == "__main__":

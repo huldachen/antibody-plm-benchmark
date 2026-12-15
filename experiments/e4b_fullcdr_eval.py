@@ -26,6 +26,9 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT_ROOT)
 from evaluation.paths import result_path  # noqa: E402
 from evaluation.metrics import partial_spearman  # noqa: E402
+from evaluation.cdr import (  # noqa: E402
+    ABSCI_WT_CDRS, CDR_COLUMNS, assert_row_aligned, full_cdr_mutation_count,
+)
 
 from experiments.absci_fewshot_common import one_hot, ridge_scorer, SCORED_CSV  # noqa: E402
 from evaluation.improver_metrics import (  # noqa: E402
@@ -36,25 +39,31 @@ from evaluation.lowN_protocol import run_learning_curve_fixed, summarize  # noqa
 FULLCDR = result_path("absci_antifold_fullcdr.csv")
 CRYSTAL = result_path("absci_antifold_crystal.csv")
 OUT_CSV = result_path("absci_e4b_fullcdr.csv")
-CDRS = ["HCDR1", "HCDR2", "HCDR3"]
-WT = {"HCDR1": "GFNIKDTY", "HCDR2": "IYPTNGYT", "HCDR3": "SRWGGDGFYAMDY"}
+CDRS = list(CDR_COLUMNS)
+WT = ABSCI_WT_CDRS
 
 
 
 
 def main() -> None:
     df = pd.read_csv(SCORED_CSV)
-    df["antifold_fullcdr"] = pd.read_csv(FULLCDR)["antifold_fullcdr_score"].values
-    df["antifold_crystal"] = pd.read_csv(CRYSTAL)["antifold_crystal_score"].values
+    # Positional joins, deliberately: HCDR3 is not a unique key in this pool
+    # (17 values repeat over 43 rows), so merge(on="HCDR3") fans rows out
+    # instead of aligning them. Both AntiFold files were written in
+    # absci_all_scored order -- asserted, not assumed.
+    af_full, af_cryst = pd.read_csv(FULLCDR), pd.read_csv(CRYSTAL)
+    assert_row_aligned(df, af_full, what="antifold_fullcdr")
+    assert_row_aligned(df, af_cryst, what="antifold_crystal")
+    df["antifold_fullcdr"] = af_full["antifold_fullcdr_score"].values
+    df["antifold_crystal"] = af_cryst["antifold_crystal_score"].values
     fit = df["neg_log_Kd"].values
     parent = float(df.loc[df["NumMutations"] == 0, "neg_log_Kd"].iloc[0])
     strict, near = improver_mask(fit, parent), near_improver_mask(fit, 0.10)
     records = []  # tidy rows -> OUT_CSV (so every reported number has a committed artifact)
 
-    # Full-CDR mutation count = total CDR Hamming from WT.
-    def ham(s, w):
-        return sum(a != b for a, b in zip(str(s), w)) if len(str(s)) == len(w) else 0
-    full_mut = sum(df[c].apply(lambda s: ham(s, WT[c])) for c in CDRS).values.astype(float)
+    # Full-CDR mutation count = total CDR Hamming from WT (29-position basis).
+    # NOT df["NumMutations"], which is HCDR3-only -- see evaluation/cdr.py.
+    full_mut = full_cdr_mutation_count(df)
     df["MutCount_full"] = -full_mut
     h3_full_corr = spearmanr(df['NumMutations'], full_mut)[0]
     records.append({"section": "count_corr", "metric": "spearman_HCDR3_vs_fullCDR_mutcount",
@@ -117,7 +126,8 @@ def main() -> None:
     for c in others:
         if cnt >= int(0.40 * n):
             break
-        ev.add(c); cnt += (labels == c).sum()
+        ev.add(c)
+        cnt += (labels == c).sum()
     eval_idx = np.sort(np.where(np.isin(labels, list(ev)))[0])
     pool_idx = np.sort(np.where(~np.isin(labels, list(ev)))[0])
     binder = (df["Binder"].values == 1).astype(int)

@@ -332,7 +332,8 @@ def distance_split(
         r, c = np.nonzero(ham <= d_link)
         r = r + start
         keep = r < c                      # upper triangle only
-        rows.append(r[keep]); cols.append(c[keep])
+        rows.append(r[keep])
+        cols.append(c[keep])
     rows = np.concatenate(rows) if rows else np.array([], dtype=int)
     cols = np.concatenate(cols) if cols else np.array([], dtype=int)
     g = coo_matrix((np.ones(len(rows), dtype=np.uint8), (rows, cols)), shape=(n, n))
@@ -352,9 +353,11 @@ def distance_split(
     assign, got_test, got_val = {}, 0, 0
     for c in order:
         if got_test + sizes[c] <= want_test:
-            assign[c] = "test"; got_test += sizes[c]
+            assign[c] = "test"
+            got_test += sizes[c]
         elif got_val + sizes[c] <= want_val:
-            assign[c] = "val"; got_val += sizes[c]
+            assign[c] = "val"
+            got_val += sizes[c]
         else:
             assign[c] = "train"
     part = np.array([assign[c] for c in labels])

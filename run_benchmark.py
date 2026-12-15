@@ -149,7 +149,7 @@ def score_esm2(df, cfg):
     t0 = time.time()
     n = len(df)
     scores = []
-    for i, (idx, row) in enumerate(df.iterrows()):
+    for i, (_idx, row) in enumerate(df.iterrows()):
         try:
             score = scorer.score_variant(row[seq_col], wt_cdr_h3=wt_seq)
             scores.append(score)
@@ -186,7 +186,7 @@ def score_ablang(df, cfg):
     n = len(df)
     scores = []
     first_error_shown = False
-    for i, (idx, row) in enumerate(df.iterrows()):
+    for i, (_idx, row) in enumerate(df.iterrows()):
         try:
             score = scorer.score_variant(row[seq_col], wt_cdr_h3=wt_seq)
             scores.append(score)
@@ -226,7 +226,7 @@ def score_antiberty(df, cfg):
     t0 = time.time()
     n = len(df)
     scores = []
-    for i, (idx, row) in enumerate(df.iterrows()):
+    for i, (_idx, row) in enumerate(df.iterrows()):
         try:
             score = scorer.score_variant(row[seq_col], wt_cdr_h3=wt_seq)
             scores.append(score)
@@ -341,7 +341,7 @@ def evaluate_all_models(df, score_cols, cfg):
             if len(subset) < 20:
                 continue
             line = f"{n_mut:>5d}"
-            for model_key, col in score_cols.items():
+            for _model_key, col in score_cols.items():
                 sp = spearman_correlation(subset[col], subset[fitness_col])
                 line += f"  {sp['rho']:>10.4f}"
             line += f"  {len(subset):>6d}"
@@ -378,7 +378,7 @@ def save_results(df, results_df, score_cols, dataset_key, cfg):
     summary_path = os.path.join(RESULTS_DIR, "benchmark_results.csv")
     dataset_label = cfg["name"]
     rows = []
-    for model_key, col in score_cols.items():
+    for model_key, _col in score_cols.items():
         name = MODEL_NAMES.get(model_key, model_key)
         row = results_df[results_df["Model"] == name]
         if len(row) > 0:

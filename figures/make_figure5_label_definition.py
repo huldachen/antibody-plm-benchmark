@@ -61,7 +61,8 @@ def main() -> None:
         axA.fill_between(x, los, his, color=colour, alpha=0.13, lw=0)
     axA.axhline(0.5, color="0.45", ls="--", lw=1.1, zorder=1)
     axA.text(0.02, 0.503, "chance", color="0.4", fontsize=8.5, va="bottom")
-    axA.set_xticks(list(x)); axA.set_xticklabels([SHORT[c] for c in ABSCI], fontsize=9.5)
+    axA.set_xticks(list(x))
+    axA.set_xticklabels([SHORT[c] for c in ABSCI], fontsize=9.5)
     axA.set_ylabel("AUROC (95% CI, stratified bootstrap)", fontsize=10)
     axA.set_xlabel("definition of a positive  —  same variants, same scores",
                    fontsize=10)
@@ -96,8 +97,10 @@ def main() -> None:
                  ms=6 if name == "MutCount" else 5)
         axB.fill_between(xb, los, his, color=colour, alpha=0.13, lw=0)
     axB.axhline(0.5, color="0.45", ls="--", lw=1.1)
-    axB.set_xticks(list(xb)); axB.set_xticklabels(labels, fontsize=9.5)
-    axB.set_xlim(-0.35, 1.35); axB.set_ylim(0.1, 0.95)
+    axB.set_xticks(list(xb))
+    axB.set_xticklabels(labels, fontsize=9.5)
+    axB.set_xlim(-0.35, 1.35)
+    axB.set_ylim(0.1, 0.95)
     axB.set_title("B. …and the sign flips with the task", fontsize=11.5, loc="left",
                   fontweight="bold")
     axB.set_xlabel("retrieval target (dataset differs)", fontsize=10)

@@ -201,13 +201,14 @@ class AntiBERTyScorer:
                        score_col: str = "antiberty_score") -> pd.DataFrame:
         """Score multiple CDR-H3 variants from a DataFrame."""
         scores = []
-        for idx, row in df.iterrows():
+        for _idx, row in df.iterrows():
             try:
                 score = self.score_variant(row[seq_col])
                 scores.append(score)
             except Exception as e:
                 scores.append(np.nan)
-                warnings.warn(f"Failed to score {row[seq_col]}: {e}")
+                warnings.warn(f"Failed to score {row[seq_col]}: {e}",
+                              stacklevel=2)
 
         result = df.copy()
         result[score_col] = scores

@@ -102,7 +102,8 @@ class AbLangScorer:
         if len(self.aa_to_idx) < 20:
             warnings.warn(
                 f"Only found {len(self.aa_to_idx)} AA mappings in AbLang tokenizer. "
-                f"Expected 20. Using fallback order."
+                f"Expected 20. Using fallback order.",
+                stacklevel=2,
             )
             fallback_order = "MRHKDESTNQCGPAVIFYWL"
             self.aa_to_idx = {aa: i for i, aa in enumerate(fallback_order)}
@@ -208,13 +209,14 @@ class AbLangScorer:
                        score_col: str = "ablang_score") -> pd.DataFrame:
         """Score multiple CDR-H3 variants from a DataFrame."""
         scores = []
-        for idx, row in df.iterrows():
+        for _idx, row in df.iterrows():
             try:
                 score = self.score_variant(row[seq_col])
                 scores.append(score)
             except Exception as e:
                 scores.append(np.nan)
-                warnings.warn(f"Failed to score {row[seq_col]}: {e}")
+                warnings.warn(f"Failed to score {row[seq_col]}: {e}",
+                              stacklevel=2)
 
         result = df.copy()
         result[score_col] = scores

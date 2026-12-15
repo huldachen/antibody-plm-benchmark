@@ -73,7 +73,8 @@ def main() -> None:
     for c in others:
         if cnt >= target:
             break
-        eval_ids.add(c); cnt += (labels == c).sum()
+        eval_ids.add(c)
+        cnt += (labels == c).sum()
     eval_idx = np.sort(np.where(np.isin(labels, list(eval_ids)))[0])
     pool_idx = np.sort(np.where(~np.isin(labels, list(eval_ids)))[0])
 

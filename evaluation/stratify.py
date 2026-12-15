@@ -105,11 +105,11 @@ def annotate_with_anarci(sequence: str, scheme: str = "imgt",
     """
     try:
         from anarci import anarci as run_anarci
-    except ImportError:
+    except ImportError as err:
         raise ImportError(
             "ANARCI is required for full-sequence annotation. "
             "Install with: pip install anarci"
-        )
+        ) from err
 
     # Run ANARCI
     results = run_anarci(
@@ -124,7 +124,7 @@ def annotate_with_anarci(sequence: str, scheme: str = "imgt",
     numbering = results[0][0][0]  # First sequence, first domain
 
     annotated = []
-    for (pos, insertion), aa in numbering:
+    for (pos, _insertion), aa in numbering:
         if aa == "-":
             continue
         region = classify_imgt_position(pos, chain=chain_type)

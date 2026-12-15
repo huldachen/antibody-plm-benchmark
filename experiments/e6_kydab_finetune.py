@@ -7,7 +7,7 @@ not mutants of one parent. That breaks the benchmark's usual comparisons on
 purpose, and the breakage is the finding worth stating:
 
   * there is **no parent**, so "mutation count from WT" does not exist and
-    neither does the improver tier (Kd < parent). Findings 1-4 cannot be
+    neither does the improver tier (Kd < parent). Findings 1-3 cannot be
     rerun here;
   * CDR-H3 length **varies** (8-24 residues), so the one-hot baseline that
     carries finding 4 does not apply either;

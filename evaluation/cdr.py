@@ -250,8 +250,11 @@ def full_cdr_mutation_count(
     :func:`hcdr3_mutation_count` to recompute that one from sequence.
     """
     wt = ABSCI_WT_CDRS if wt is None else wt
-    total = sum(df[c].apply(lambda s: hamming(s, wt[c])) for c in CDR_COLUMNS)
-    return np.asarray(total, dtype=float)
+    total = np.zeros(len(df), dtype=float)
+    for col in CDR_COLUMNS:
+        wt_seq = wt[col]
+        total += np.array([hamming(s, wt_seq) for s in df[col]], dtype=float)
+    return total
 
 
 def hcdr3_mutation_count(

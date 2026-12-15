@@ -139,7 +139,8 @@ def _plot(summ, metrics, n_strict, n_near, min_cross) -> None:
             ax.fill_between(sub["N"], sub["lo"], sub["hi"], color=st["color"],
                             alpha=0.12)
         ax.set_xscale("log")
-        ax.set_xticks(list(NS)); ax.set_xticklabels([str(n) for n in NS])
+        ax.set_xticks(list(NS))
+        ax.set_xticklabels([str(n) for n in NS])
         ax.set_xlabel("N labeled variants (log scale)", fontsize=10.5)
         ax.set_ylabel(m, fontsize=10.5)
         ax.set_title(titles[m], fontsize=11.0, loc="left", weight="bold")

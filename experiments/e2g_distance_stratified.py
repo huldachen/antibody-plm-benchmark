@@ -168,7 +168,8 @@ def _plot(A, B, order, out_png) -> None:
             ax.errorbar(x, yv, yerr=cv, label=m, capsize=3, **st)
         if ref is not None:
             ax.axhline(ref, color="0.6", lw=0.8, ls=":")
-        ax.set_xticks(x); ax.set_xticklabels(order)
+        ax.set_xticks(x)
+        ax.set_xticklabels(order)
         ax.set_xlabel("CDR-H3 Hamming distance to nearest training variant",
                       fontsize=10)
         ax.set_ylabel(ylab, fontsize=10.5)

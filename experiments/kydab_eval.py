@@ -548,8 +548,10 @@ def print_pretty(per_antigen: pd.DataFrame, pooled: pd.DataFrame, null_df: pd.Da
           f"{'p':>8s}  {'q_FDR':>8s}  flags")
     for _, r in per_antigen.iterrows():
         flags = []
-        if r.sig_stat: flags.append("stat-sig")
-        if r.sig_meaningful: flags.append("|rho|>0.2")
+        if r.sig_stat:
+            flags.append("stat-sig")
+        if r.sig_meaningful:
+            flags.append("|rho|>0.2")
         print(f"{r.scorer:<16s} {r.antigen:<16s} {int(r.n):>4d}  "
               f"{r.rho:>+7.3f}  [{r.ci_lo:+.3f},{r.ci_hi:+.3f}]  "
               f"{r.p:>8.1e}  {r.q_fdr:>8.1e}  {' '.join(flags)}")

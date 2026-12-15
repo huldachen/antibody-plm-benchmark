@@ -291,7 +291,7 @@ def main() -> int:
         model.train()
         t0 = time.time()
         running, n_seen = 0.0, 0
-        for step, batch in enumerate(train_loader):
+        for _step, batch in enumerate(train_loader):
             labels = batch["labels"].to(device)
             inputs = {k: v.to(device) for k, v in batch.items() if k != "labels"}
             out = model(**inputs, labels=labels)

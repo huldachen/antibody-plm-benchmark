@@ -68,7 +68,7 @@ def main() -> None:
                   f"({first.resname}{first.id[1]} .. {last.resname}{last.id[1]})")
     # Heuristic chain roles.
     print("\nChain-role heuristic (by length):")
-    for cid, (residues, seq) in sorted(chain_seqs.items(),
+    for cid, (residues, _seq) in sorted(chain_seqs.items(),
                                        key=lambda kv: -len(kv[1][0])):
         role = ("HER2 antigen (long)" if len(residues) > 300
                 else "antibody Fab chain (heavy/light ~210-220)")

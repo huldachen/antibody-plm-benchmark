@@ -70,6 +70,9 @@ OUT_DIR = HERE          # overridden by --out-dir in main()
 sys.path.insert(0, PROJECT_ROOT)
 from evaluation.paths import result_path  # noqa: E402
 from evaluation.metrics import partial_spearman  # noqa: E402
+from evaluation.cdr import (  # noqa: E402
+    ABSCI_WT_CDRS, assert_row_aligned, full_cdr_mutation_count,
+)
 
 from experiments.absci_fewshot_common import one_hot, ridge_scorer  # noqa: E402
 from evaluation.improver_metrics import (  # noqa: E402
@@ -79,7 +82,7 @@ from evaluation.improver_metrics import (  # noqa: E402
 SCORED = result_path("absci_all_scored.csv")
 AF_FULL = result_path("absci_antifold_fullcdr.csv")
 CDRS = ["HCDR1", "HCDR2", "HCDR3"]
-WT = {"HCDR1": "GFNIKDTY", "HCDR2": "IYPTNGYT", "HCDR3": "SRWGGDGFYAMDY"}
+WT = ABSCI_WT_CDRS
 ORANGE, BLUE, GREY, GREEN, RED, PURPLE = (
     "#E8820C", "#1F6FB2", "#9AA0A6", "#2E8B57", "#C0392B", "#7B4FB5")
 
@@ -99,7 +102,10 @@ def _save(fig, name: str) -> None:
 
 def _load():
     df = pd.read_csv(SCORED)
-    df["antifold_fullcdr"] = pd.read_csv(AF_FULL)["antifold_fullcdr_score"].values
+    af_full = pd.read_csv(AF_FULL)
+    # Positional join: HCDR3 is not a unique key here (see evaluation/cdr.py).
+    assert_row_aligned(df, af_full, what="antifold_fullcdr")
+    df["antifold_fullcdr"] = af_full["antifold_fullcdr_score"].values
     fit = df["neg_log_Kd"].values
     parent = float(df.loc[df["NumMutations"] == 0, "neg_log_Kd"].iloc[0])
     X_full = np.hstack([one_hot(df[c].values) for c in CDRS])
@@ -107,10 +113,7 @@ def _load():
     # Full-CDR Hamming from WT. F3 controls on BOTH bases, and the two counts are
     # not interchangeable: AntiFold is scored on all 29 varying positions while
     # NumMutations counts only HCDR3's 13.
-    def _ham(seq, wt):
-        seq = str(seq)
-        return sum(a != b for a, b in zip(seq, wt)) if len(seq) == len(wt) else 0
-    df["MutCount_full"] = sum(df[c].apply(lambda v: _ham(v, WT[c])) for c in CDRS)
+    df["MutCount_full"] = full_cdr_mutation_count(df)
     return df, fit, parent, X_full, L_full
 
 
@@ -125,7 +128,8 @@ def fig1_leakage(df, X_full, L_full):
     fig, ax = plt.subplots(figsize=(7.6, 5.0))
     for D_, lab, color, off in [(D_h3, "CDR-H3 only (incomplete)", GREY, -0.19),
                                 (D, "full CDR (correct)", BLUE, 0.19)]:
-        Dc = D_.copy(); np.fill_diagonal(Dc, L_full + 1)
+        Dc = D_.copy()
+        np.fill_diagonal(Dc, L_full + 1)
         mn = Dc[np.ix_(te, tr)].min(axis=1)
         vals, cnts = np.unique(mn[mn <= 9], return_counts=True)
         ax.bar(vals + off, 100 * cnts / len(mn), width=0.38, label=lab,
@@ -164,19 +168,23 @@ def fig2_two_prior(df, fit, parent):
         signed.append(-np.log10(max(p_e, 1e-12)) if p_e <= p_a
                       else np.log10(max(p_a, 1e-12)))
         aurocs.append(roc_auc_score(near.astype(int), s))
-        names.append(nm); colors.append(c)
+        names.append(nm)
+        colors.append(c)
     y = np.arange(len(names))[::-1]
     fig, (a, b) = plt.subplots(1, 2, figsize=(12.5, 4.8))
     a.barh(y, signed, color=colors, alpha=0.85)
     a.axvline(0, color="0.3", lw=1)
     for x in (np.log10(0.05) * -1, np.log10(0.05)):
         a.axvline(x, ls=":", color="0.5", lw=1)
-    a.set_yticks(y); a.set_yticklabels(names, fontsize=10)
+    a.set_yticks(y)
+    a.set_yticklabels(names, fontsize=10)
     a.set_xlabel("signed −log10(MW p)  (right = enriches improvers)", fontsize=10)
     a.set_title("A. Near-improver enrichment", fontsize=11, loc="left", weight="bold")
     b.barh(y, aurocs, color=colors, alpha=0.85)
     b.axvline(0.5, color="0.4", lw=1, ls="--")
-    b.set_yticks(y); b.set_yticklabels([]); b.set_xlim(0.35, 0.85)
+    b.set_yticks(y)
+    b.set_yticklabels([])
+    b.set_xlim(0.35, 0.85)
     b.set_xlabel("near-improver AUROC  (0.5 = chance)", fontsize=10)
     b.set_title("B. Improver retrieval (AUROC)", fontsize=11, loc="left", weight="bold")
     for ax in (a, b):
@@ -214,7 +222,7 @@ def fig3_structure(df):
     y = np.arange(len(scorers))[::-1]
     fig, axes = plt.subplots(1, 2, figsize=(12.4, 4.8), sharey=True)
     for ax, (cname, z, sub) in zip(axes, controls):
-        for yi, (nm, sc) in zip(y, scorers):
+        for yi, (_nm, sc) in zip(y, scorers):
             raw = spearmanr(sc, fitb)[0]
             rho, pval = partial_spearman(sc, fitb, z)
             ax.scatter([raw], [yi], s=90, color=BLUE, zorder=3,
@@ -313,7 +321,8 @@ def fig4_corr_vs_discovery(df, fit, parent, X_full, L_full):
                        yerr=[float(v.iloc[0]) if len(v) else 0 for v in cv],
                        label=m, capsize=3, lw=2.3, **st)
         a.axhline(ref, color="0.6", lw=0.8, ls=":")
-        a.set_xticks(x); a.set_xticklabels(order)
+        a.set_xticks(x)
+        a.set_xticklabels(order)
         a.set_xlabel("CDR Hamming distance to nearest training variant", fontsize=10)
         a.set_ylabel(ylab, fontsize=10.5)
         a.set_title(ttl, fontsize=11, loc="left", weight="bold")
@@ -341,10 +350,14 @@ def main() -> None:
     OUT_DIR = os.path.abspath(args.out_dir)
     os.makedirs(OUT_DIR, exist_ok=True)
     df, fit, parent, X_full, L_full = _load()
-    print("F1 leakage ...");            fig1_leakage(df, X_full, L_full)
-    print("F2 two-prior ...");          fig2_two_prior(df, fit, parent)
-    print("F3 structure=counting ...."); fig3_structure(df)
-    print("F4 correlation vs discovery ..."); fig4_corr_vs_discovery(df, fit, parent, X_full, L_full)
+    print("F1 leakage ...")
+    fig1_leakage(df, X_full, L_full)
+    print("F2 two-prior ...")
+    fig2_two_prior(df, fit, parent)
+    print("F3 structure=counting ....")
+    fig3_structure(df)
+    print("F4 correlation vs discovery ...")
+    fig4_corr_vs_discovery(df, fit, parent, X_full, L_full)
     shown = (os.path.relpath(OUT_DIR, PROJECT_ROOT)
              if OUT_DIR.startswith(PROJECT_ROOT + os.sep) else OUT_DIR)
     print(f"Saved F1-F4 -> {shown}/")

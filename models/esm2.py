@@ -258,7 +258,7 @@ class ESM2Scorer:
         scores = []
         errors = []
 
-        for idx, row in df.iterrows():
+        for _idx, row in df.iterrows():
             try:
                 cdr_seq = row[seq_col]
                 wt_seq = row[wt_col] if wt_col and wt_col in df.columns else WT_CDR_H3
@@ -276,7 +276,8 @@ class ESM2Scorer:
         if any(e is not None for e in errors):
             result_df[f"{score_col}_error"] = errors
             n_errors = sum(1 for e in errors if e is not None)
-            warnings.warn(f"Failed to score {n_errors}/{len(df)} sequences")
+            warnings.warn(f"Failed to score {n_errors}/{len(df)} sequences",
+                          stacklevel=2)
 
         return result_df
 

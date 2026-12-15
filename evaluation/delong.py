@@ -65,7 +65,9 @@ def _fast_delong(scores_pos_first: np.ndarray, n_pos: int):
     k = scores_pos_first.shape[0]
     pos, neg = scores_pos_first[:, :m], scores_pos_first[:, m:]
 
-    tx = np.empty((k, m)); ty = np.empty((k, n)); tz = np.empty((k, m + n))
+    tx = np.empty((k, m))
+    ty = np.empty((k, n))
+    tz = np.empty((k, m + n))
     for r in range(k):
         tx[r] = _midrank(pos[r])
         ty[r] = _midrank(neg[r])

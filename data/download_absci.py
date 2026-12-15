@@ -87,8 +87,8 @@ def process_absci():
 
     spr = pd.read_csv(spr_path)
     print(f"  SPR controls: {len(spr)} total")
-    print(f"  Binders: {(spr['Binder']==True).sum()}")
-    print(f"  Non-binders: {(spr['Binder']==False).sum()}")
+    print(f"  Binders: {spr['Binder'].sum()}")
+    print(f"  Non-binders: {(~spr['Binder']).sum()}")
 
     rows = []
     for _, row in spr.iterrows():
