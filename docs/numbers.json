@@ -625,9 +625,2077 @@
         "README.md"
       ],
       "tree": "private"
+    },
+    "e1c.mutcount.binders_lo": {
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "select": {
+        "condition": "Absci binders"
+      },
+      "column": "mutcount_lo",
+      "fmt": ".3f",
+      "display": "0.602",
+      "script": "experiments/e1c_label_definition.py",
+      "row_set": "420 binders of 1,266 variants",
+      "basis": "CDR-H3 only",
+      "note": "lo bound of the binders-tier interval. Registered 2026-12-15 so the interval is pinned, not just the point estimate -- an interval is where a non-degradation claim lives.",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e1c.mutcount.binders_hi": {
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "select": {
+        "condition": "Absci binders"
+      },
+      "column": "mutcount_hi",
+      "fmt": ".3f",
+      "display": "0.667",
+      "script": "experiments/e1c_label_definition.py",
+      "row_set": "420 binders of 1,266 variants",
+      "basis": "CDR-H3 only",
+      "note": "hi bound of the binders-tier interval. Registered 2026-12-15 so the interval is pinned, not just the point estimate -- an interval is where a non-degradation claim lives.",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e1c.ablang.binders_lo": {
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "select": {
+        "condition": "Absci binders"
+      },
+      "column": "AbLang_lo",
+      "fmt": ".3f",
+      "display": "0.531",
+      "script": "experiments/e1c_label_definition.py",
+      "row_set": "420 binders of 1,266 variants",
+      "basis": "CDR-H3 only",
+      "note": "lo bound of the binders-tier interval. Registered 2026-12-15 so the interval is pinned, not just the point estimate -- an interval is where a non-degradation claim lives.",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e1c.ablang.binders_hi": {
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "select": {
+        "condition": "Absci binders"
+      },
+      "column": "AbLang_hi",
+      "fmt": ".3f",
+      "display": "0.599",
+      "script": "experiments/e1c_label_definition.py",
+      "row_set": "420 binders of 1,266 variants",
+      "basis": "CDR-H3 only",
+      "note": "hi bound of the binders-tier interval. Registered 2026-12-15 so the interval is pinned, not just the point estimate -- an interval is where a non-degradation claim lives.",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e1c.mutcount.near_lo": {
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "select": {
+        "condition": "Absci near-improvers"
+      },
+      "column": "mutcount_lo",
+      "fmt": ".3f",
+      "display": "0.652",
+      "script": "experiments/e1c_label_definition.py",
+      "row_set": "42 near-improvers of 420 binders",
+      "basis": "CDR-H3 only",
+      "note": "lo bound of the near-tier interval. Registered 2026-12-15 so the interval is pinned, not just the point estimate -- an interval is where a non-degradation claim lives.",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e1c.mutcount.near_hi": {
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "select": {
+        "condition": "Absci near-improvers"
+      },
+      "column": "mutcount_hi",
+      "fmt": ".3f",
+      "display": "0.790",
+      "script": "experiments/e1c_label_definition.py",
+      "row_set": "42 near-improvers of 420 binders",
+      "basis": "CDR-H3 only",
+      "note": "hi bound of the near-tier interval. Registered 2026-12-15 so the interval is pinned, not just the point estimate -- an interval is where a non-degradation claim lives.",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e1c.ablang.near_lo": {
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "select": {
+        "condition": "Absci near-improvers"
+      },
+      "column": "AbLang_lo",
+      "fmt": ".3f",
+      "display": "0.373",
+      "script": "experiments/e1c_label_definition.py",
+      "row_set": "42 near-improvers of 420 binders",
+      "basis": "CDR-H3 only",
+      "note": "lo bound of the near-tier interval. Registered 2026-12-15 so the interval is pinned, not just the point estimate -- an interval is where a non-degradation claim lives.",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e1c.ablang.near_hi": {
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "select": {
+        "condition": "Absci near-improvers"
+      },
+      "column": "AbLang_hi",
+      "fmt": ".3f",
+      "display": "0.529",
+      "script": "experiments/e1c_label_definition.py",
+      "row_set": "42 near-improvers of 420 binders",
+      "basis": "CDR-H3 only",
+      "note": "hi bound of the near-tier interval. Registered 2026-12-15 so the interval is pinned, not just the point estimate -- an interval is where a non-degradation claim lives.",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.lora_vs_mutcount.delta": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "LoRA vs MutCount",
+        "tier": "near_delong"
+      },
+      "column": "auroc",
+      "display": "+0.173",
+      "fmt": "+.3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "note": "On near_delong rows `auroc` holds a difference, not an AUROC.",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e4b.antifold.raw_p": {
+      "artifact": "results/absci/absci_e4b_fullcdr.csv",
+      "select": {
+        "section": "partial_corr",
+        "metric": "antifold_fullcdr_raw_p"
+      },
+      "column": "value",
+      "display": "0.0056",
+      "fmt": ".4f",
+      "script": "experiments/e4b_fullcdr_eval.py",
+      "row_set": "420 binders",
+      "basis": "full-CDR",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e4b.antifold.partial_p_fullcdr": {
+      "artifact": "results/absci/absci_e4b_fullcdr.csv",
+      "select": {
+        "section": "partial_corr",
+        "metric": "antifold_fullcdr_partial_p_ctrl_fullCDR"
+      },
+      "column": "value",
+      "display": "0.13",
+      "fmt": ".2f",
+      "script": "experiments/e4b_fullcdr_eval.py",
+      "row_set": "420 binders",
+      "basis": "full-CDR, controlling full-CDR mutation count",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.lora.near_lo": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "ESM-2 LoRA (cross-fitted)",
+        "tier": "near"
+      },
+      "column": "lo",
+      "display": "0.851",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.lora.near_hi": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "ESM-2 LoRA (cross-fitted)",
+        "tier": "near"
+      },
+      "column": "hi",
+      "display": "0.938",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.lora.strict_auroc": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "ESM-2 LoRA (cross-fitted)",
+        "tier": "strict"
+      },
+      "column": "auroc",
+      "display": "0.904",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.lora.strict_lo": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "ESM-2 LoRA (cross-fitted)",
+        "tier": "strict"
+      },
+      "column": "lo",
+      "display": "0.815",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.lora.strict_hi": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "ESM-2 LoRA (cross-fitted)",
+        "tier": "strict"
+      },
+      "column": "hi",
+      "display": "0.970",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.onehot.near_lo": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "LR one-hot (cross-fitted)",
+        "tier": "near"
+      },
+      "column": "lo",
+      "display": "0.873",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.onehot.near_hi": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "LR one-hot (cross-fitted)",
+        "tier": "near"
+      },
+      "column": "hi",
+      "display": "0.925",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.onehot.strict_auroc": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "LR one-hot (cross-fitted)",
+        "tier": "strict"
+      },
+      "column": "auroc",
+      "display": "0.885",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.onehot.strict_lo": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "LR one-hot (cross-fitted)",
+        "tier": "strict"
+      },
+      "column": "lo",
+      "display": "0.796",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.onehot.strict_hi": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "LR one-hot (cross-fitted)",
+        "tier": "strict"
+      },
+      "column": "hi",
+      "display": "0.959",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.mutcount.near_lo": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "MutCount",
+        "tier": "near"
+      },
+      "column": "lo",
+      "display": "0.651",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.mutcount.near_hi": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "MutCount",
+        "tier": "near"
+      },
+      "column": "hi",
+      "display": "0.797",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.mutcount.strict_auroc": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "MutCount",
+        "tier": "strict"
+      },
+      "column": "auroc",
+      "display": "0.689",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.mutcount.strict_lo": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "MutCount",
+        "tier": "strict"
+      },
+      "column": "lo",
+      "display": "0.470",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.mutcount.strict_hi": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "MutCount",
+        "tier": "strict"
+      },
+      "column": "hi",
+      "display": "0.904",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.esm2_zs.near_auroc": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "ESM-2 zero-shot",
+        "tier": "near"
+      },
+      "column": "auroc",
+      "display": "0.515",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.esm2_zs.near_lo": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "ESM-2 zero-shot",
+        "tier": "near"
+      },
+      "column": "lo",
+      "display": "0.435",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.esm2_zs.near_hi": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "ESM-2 zero-shot",
+        "tier": "near"
+      },
+      "column": "hi",
+      "display": "0.593",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.esm2_zs.strict_auroc": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "ESM-2 zero-shot",
+        "tier": "strict"
+      },
+      "column": "auroc",
+      "display": "0.317",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.esm2_zs.strict_lo": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "ESM-2 zero-shot",
+        "tier": "strict"
+      },
+      "column": "lo",
+      "display": "0.198",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.esm2_zs.strict_hi": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "ESM-2 zero-shot",
+        "tier": "strict"
+      },
+      "column": "hi",
+      "display": "0.452",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.ablang_zs.near_auroc": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "AbLang zero-shot",
+        "tier": "near"
+      },
+      "column": "auroc",
+      "display": "0.453",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.ablang_zs.near_lo": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "AbLang zero-shot",
+        "tier": "near"
+      },
+      "column": "lo",
+      "display": "0.372",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.ablang_zs.near_hi": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "AbLang zero-shot",
+        "tier": "near"
+      },
+      "column": "hi",
+      "display": "0.538",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.ablang_zs.strict_auroc": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "AbLang zero-shot",
+        "tier": "strict"
+      },
+      "column": "auroc",
+      "display": "0.269",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.ablang_zs.strict_lo": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "AbLang zero-shot",
+        "tier": "strict"
+      },
+      "column": "lo",
+      "display": "0.147",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "e5.ablang_zs.strict_hi": {
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "select": {
+        "scorer": "AbLang zero-shot",
+        "tier": "strict"
+      },
+      "column": "hi",
+      "display": "0.415",
+      "fmt": ".3f",
+      "script": "experiments/e5_finetune_improver.py",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.typhi-01.esm_2_lora_cross_fitted.rho": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "ESM-2 LoRA (cross-fitted)"
+      },
+      "column": "rho",
+      "display": "0.175",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.typhi-01.ridge_3_mer_cross_fitted_same_folds.rho": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "Ridge 3-mer (cross-fitted, same folds)"
+      },
+      "column": "rho",
+      "display": "0.348",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.typhi-01.esm2_pll.rho": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "esm2_pll"
+      },
+      "column": "rho",
+      "display": "0.101",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.typhi-01.ablang_pll.rho": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "ablang_pll"
+      },
+      "column": "rho",
+      "display": "-0.154",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.typhi-01.antiberty_pll.rho": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "antiberty_pll"
+      },
+      "column": "rho",
+      "display": "-0.098",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.typhi-01.ablang2_pll.rho": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "ablang2_pll"
+      },
+      "column": "rho",
+      "display": "0.007",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.typhi-01.cdrh3_length.rho": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "cdrh3_length"
+      },
+      "column": "rho",
+      "display": "0.023",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.typhi-01.random.rho": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "random"
+      },
+      "column": "rho",
+      "display": "-0.001",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.typhi-01.lora_vs_ridge_3_mer_cross_fitted_same_folds.delta_vs_lora": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "LoRA vs Ridge 3-mer (cross-fitted, same folds)"
+      },
+      "column": "delta_vs_lora",
+      "display": "-0.173",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.typhi-01.lora_vs_ridge_3_mer_cross_fitted_same_folds.delta_lo": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "LoRA vs Ridge 3-mer (cross-fitted, same folds)"
+      },
+      "column": "delta_lo",
+      "display": "-0.281",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.typhi-01.lora_vs_ridge_3_mer_cross_fitted_same_folds.delta_hi": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "LoRA vs Ridge 3-mer (cross-fitted, same folds)"
+      },
+      "column": "delta_hi",
+      "display": "-0.063",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.typhi-01.lora_vs_esm2_pll.delta_vs_lora": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "LoRA vs esm2_pll"
+      },
+      "column": "delta_vs_lora",
+      "display": "0.074",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.typhi-01.lora_vs_esm2_pll.delta_lo": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "LoRA vs esm2_pll"
+      },
+      "column": "delta_lo",
+      "display": "-0.051",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.typhi-01.lora_vs_cdrh3_length.delta_lo": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "LoRA vs cdrh3_length"
+      },
+      "column": "delta_lo",
+      "display": "0.021",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.pertussis.esm_2_lora_cross_fitted.rho": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "pertussis",
+        "scorer": "ESM-2 LoRA (cross-fitted)"
+      },
+      "column": "rho",
+      "display": "0.233",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.pertussis.ridge_3_mer_cross_fitted_same_folds.rho": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "pertussis",
+        "scorer": "Ridge 3-mer (cross-fitted, same folds)"
+      },
+      "column": "rho",
+      "display": "0.451",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.pertussis.esm2_pll.rho": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "pertussis",
+        "scorer": "esm2_pll"
+      },
+      "column": "rho",
+      "display": "-0.002",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.pertussis.ablang_pll.rho": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "pertussis",
+        "scorer": "ablang_pll"
+      },
+      "column": "rho",
+      "display": "-0.016",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.pertussis.antiberty_pll.rho": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "pertussis",
+        "scorer": "antiberty_pll"
+      },
+      "column": "rho",
+      "display": "-0.066",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.pertussis.ablang2_pll.rho": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "pertussis",
+        "scorer": "ablang2_pll"
+      },
+      "column": "rho",
+      "display": "0.002",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.pertussis.cdrh3_length.rho": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "pertussis",
+        "scorer": "cdrh3_length"
+      },
+      "column": "rho",
+      "display": "-0.076",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.pertussis.random.rho": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "pertussis",
+        "scorer": "random"
+      },
+      "column": "rho",
+      "display": "-0.018",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.pertussis.lora_vs_ridge_3_mer_cross_fitted_same_folds.delta_vs_lora": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "pertussis",
+        "scorer": "LoRA vs Ridge 3-mer (cross-fitted, same folds)"
+      },
+      "column": "delta_vs_lora",
+      "display": "-0.218",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.pertussis.lora_vs_ridge_3_mer_cross_fitted_same_folds.delta_lo": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "pertussis",
+        "scorer": "LoRA vs Ridge 3-mer (cross-fitted, same folds)"
+      },
+      "column": "delta_lo",
+      "display": "-0.345",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.pertussis.lora_vs_ridge_3_mer_cross_fitted_same_folds.delta_hi": {
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "select": {
+        "antigen": "pertussis",
+        "scorer": "LoRA vs Ridge 3-mer (cross-fitted, same folds)"
+      },
+      "column": "delta_hi",
+      "display": "-0.087",
+      "fmt": ".3f",
+      "script": "experiments/e6_kydab_finetune.py",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.malaria-csp-01.vh_length.rho": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "malaria-csp-01",
+        "scorer": "vh_length",
+        "quantity": "collinearity_with_cdrh3_length"
+      },
+      "column": "rho",
+      "display": "1.000",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "malaria-csp-01, n = 22",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.malaria-csp-02.vh_length.rho": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "malaria-csp-02",
+        "scorer": "vh_length",
+        "quantity": "collinearity_with_cdrh3_length"
+      },
+      "column": "rho",
+      "display": "0.944",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "malaria-csp-02, n = 20",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.pertussis.vh_length.rho": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "pertussis",
+        "scorer": "vh_length",
+        "quantity": "collinearity_with_cdrh3_length"
+      },
+      "column": "rho",
+      "display": "0.972",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "pertussis, n = 359",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.malaria-csp-01.esm2_pll.rho": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "malaria-csp-01",
+        "scorer": "esm2_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho",
+      "display": "0.073",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "malaria-csp-01, n = 22",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.malaria-csp-01.ablang_pll.rho": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "malaria-csp-01",
+        "scorer": "ablang_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho",
+      "display": "-0.588",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "malaria-csp-01, n = 22",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.malaria-csp-01.ablang_pll.rho_partial": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "malaria-csp-01",
+        "scorer": "ablang_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho_partial",
+      "display": "-0.587",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "malaria-csp-01, n = 22",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.malaria-csp-01.antiberty_pll.rho": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "malaria-csp-01",
+        "scorer": "antiberty_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho",
+      "display": "-0.240",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "malaria-csp-01, n = 22",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.malaria-csp-01.antiberty_pll.rho_partial": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "malaria-csp-01",
+        "scorer": "antiberty_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho_partial",
+      "display": "-0.058",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "malaria-csp-01, n = 22",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.malaria-csp-01.ablang2_pll.rho": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "malaria-csp-01",
+        "scorer": "ablang2_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho",
+      "display": "0.231",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "malaria-csp-01, n = 22",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.malaria-csp-02.esm2_pll.rho": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "malaria-csp-02",
+        "scorer": "esm2_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho",
+      "display": "0.164",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "malaria-csp-02, n = 20",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.malaria-csp-02.ablang_pll.rho": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "malaria-csp-02",
+        "scorer": "ablang_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho",
+      "display": "0.304",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "malaria-csp-02, n = 20",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.malaria-csp-02.antiberty_pll.rho": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "malaria-csp-02",
+        "scorer": "antiberty_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho",
+      "display": "0.186",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "malaria-csp-02, n = 20",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.malaria-csp-02.ablang2_pll.rho": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "malaria-csp-02",
+        "scorer": "ablang2_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho",
+      "display": "0.083",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "malaria-csp-02, n = 20",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.pertussis.esm2_pll.rho_partial": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "pertussis",
+        "scorer": "esm2_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho_partial",
+      "display": "0.006",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "pertussis, n = 359",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.pertussis.ablang_pll.rho_partial": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "pertussis",
+        "scorer": "ablang_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho_partial",
+      "display": "0.018",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "pertussis, n = 359",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.pertussis.antiberty_pll.rho": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "pertussis",
+        "scorer": "antiberty_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho",
+      "display": "-0.048",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "pertussis, n = 359",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.pertussis.ablang2_pll.rho_partial": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "pertussis",
+        "scorer": "ablang2_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho_partial",
+      "display": "0.002",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "pertussis, n = 359",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.typhi-01.esm2_pll.rho": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "esm2_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho",
+      "display": "0.138",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "typhi-01, n = 436",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.typhi-01.esm2_pll.rho_partial": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "esm2_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho_partial",
+      "display": "0.143",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "typhi-01, n = 436",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.typhi-01.ablang_pll.rho": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "ablang_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho",
+      "display": "-0.198",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "typhi-01, n = 436",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.typhi-01.ablang_pll.rho_partial": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "ablang_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho_partial",
+      "display": "-0.201",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "typhi-01, n = 436",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.typhi-01.antiberty_pll.rho": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "antiberty_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho",
+      "display": "-0.134",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "typhi-01, n = 436",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.typhi-01.antiberty_pll.rho_partial": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "antiberty_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho_partial",
+      "display": "-0.137",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "typhi-01, n = 436",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "kydab.audit.typhi-01.ablang2_pll.rho": {
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "scorer": "ablang2_pll",
+        "quantity": "rho_vs_neg_log_Kd"
+      },
+      "column": "rho",
+      "display": "-0.005",
+      "fmt": ".3f",
+      "script": "experiments/kydab_zeroshot_audit.py",
+      "row_set": "typhi-01, n = 436",
+      "basis": "CDR-H3 length control",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ]
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_spearman_rho_1.mean": {
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "select": {
+        "method": "MutCount",
+        "metric": "spearman_rho",
+        "dist_bin": "1"
+      },
+      "column": "mean",
+      "display": "0.07",
+      "fmt": ".2f",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
+      "row_set": "20 seeds: MutCount, spearman_rho, 1",
+      "basis": "full-CDR",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_spearman_rho_1.ci": {
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "select": {
+        "method": "MutCount",
+        "metric": "spearman_rho",
+        "dist_bin": "1"
+      },
+      "column": "ci",
+      "display": "0.10",
+      "fmt": ".2f",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
+      "row_set": "20 seeds: MutCount, spearman_rho, 1",
+      "basis": "full-CDR",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_spearman_rho_2.mean": {
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "select": {
+        "method": "MutCount",
+        "metric": "spearman_rho",
+        "dist_bin": "2"
+      },
+      "column": "mean",
+      "display": "0.09",
+      "fmt": ".2f",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
+      "row_set": "20 seeds: MutCount, spearman_rho, 2",
+      "basis": "full-CDR",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_spearman_rho_2.ci": {
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "select": {
+        "method": "MutCount",
+        "metric": "spearman_rho",
+        "dist_bin": "2"
+      },
+      "column": "ci",
+      "display": "0.06",
+      "fmt": ".2f",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
+      "row_set": "20 seeds: MutCount, spearman_rho, 2",
+      "basis": "full-CDR",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "absci_e2g_dist_stratified_fullcdr.ridge_compact_spearman_rho_2.ci": {
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "select": {
+        "method": "Ridge(compact)",
+        "metric": "spearman_rho",
+        "dist_bin": "2"
+      },
+      "column": "ci",
+      "display": "0.05",
+      "fmt": ".2f",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
+      "row_set": "20 seeds: Ridge(compact), spearman_rho, 2",
+      "basis": "full-CDR",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_spearman_rho_3.mean": {
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "select": {
+        "method": "MutCount",
+        "metric": "spearman_rho",
+        "dist_bin": "3"
+      },
+      "column": "mean",
+      "display": "0.17",
+      "fmt": ".2f",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
+      "row_set": "20 seeds: MutCount, spearman_rho, 3",
+      "basis": "full-CDR",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "absci_e2g_dist_stratified_fullcdr.ridge_compact_spearman_rho_3.mean": {
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "select": {
+        "method": "Ridge(compact)",
+        "metric": "spearman_rho",
+        "dist_bin": "3"
+      },
+      "column": "mean",
+      "display": "0.61",
+      "fmt": ".2f",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
+      "row_set": "20 seeds: Ridge(compact), spearman_rho, 3",
+      "basis": "full-CDR",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "absci_e2g_dist_stratified_fullcdr.ridge_compact_spearman_rho_3.ci": {
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "select": {
+        "method": "Ridge(compact)",
+        "metric": "spearman_rho",
+        "dist_bin": "3"
+      },
+      "column": "ci",
+      "display": "0.04",
+      "fmt": ".2f",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
+      "row_set": "20 seeds: Ridge(compact), spearman_rho, 3",
+      "basis": "full-CDR",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_spearman_rho_4.mean": {
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "select": {
+        "method": "MutCount",
+        "metric": "spearman_rho",
+        "dist_bin": "4"
+      },
+      "column": "mean",
+      "display": "0.03",
+      "fmt": ".2f",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
+      "row_set": "20 seeds: MutCount, spearman_rho, 4",
+      "basis": "full-CDR",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_spearman_rho_5.mean": {
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "select": {
+        "method": "MutCount",
+        "metric": "spearman_rho",
+        "dist_bin": ">=5"
+      },
+      "column": "mean",
+      "display": "0.08",
+      "fmt": ".2f",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
+      "row_set": "20 seeds: MutCount, spearman_rho, >=5",
+      "basis": "full-CDR",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_improver_auroc_2.mean": {
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "select": {
+        "method": "MutCount",
+        "metric": "improver_auroc",
+        "dist_bin": "2"
+      },
+      "column": "mean",
+      "display": "0.58",
+      "fmt": ".2f",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
+      "row_set": "20 seeds: MutCount, improver_auroc, 2",
+      "basis": "full-CDR",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "absci_e2g_dist_stratified_fullcdr.ridge_compact_improver_auroc_2.mean": {
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "select": {
+        "method": "Ridge(compact)",
+        "metric": "improver_auroc",
+        "dist_bin": "2"
+      },
+      "column": "mean",
+      "display": "0.70",
+      "fmt": ".2f",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
+      "row_set": "20 seeds: Ridge(compact), improver_auroc, 2",
+      "basis": "full-CDR",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_improver_auroc_4.mean": {
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "select": {
+        "method": "MutCount",
+        "metric": "improver_auroc",
+        "dist_bin": "4"
+      },
+      "column": "mean",
+      "display": "0.59",
+      "fmt": ".2f",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
+      "row_set": "20 seeds: MutCount, improver_auroc, 4",
+      "basis": "full-CDR",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "absci_e2g_dist_stratified_fullcdr.ridge_compact_improver_auroc_4.mean": {
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "select": {
+        "method": "Ridge(compact)",
+        "metric": "improver_auroc",
+        "dist_bin": "4"
+      },
+      "column": "mean",
+      "display": "0.64",
+      "fmt": ".2f",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
+      "row_set": "20 seeds: Ridge(compact), improver_auroc, 4",
+      "basis": "full-CDR",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_improver_auroc_5.mean": {
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "select": {
+        "method": "MutCount",
+        "metric": "improver_auroc",
+        "dist_bin": ">=5"
+      },
+      "column": "mean",
+      "display": "0.63",
+      "fmt": ".2f",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
+      "row_set": "20 seeds: MutCount, improver_auroc, >=5",
+      "basis": "full-CDR",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "absci_e2g_dist_stratified_fullcdr.ridge_compact_improver_auroc_5.mean": {
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "select": {
+        "method": "Ridge(compact)",
+        "metric": "improver_auroc",
+        "dist_bin": ">=5"
+      },
+      "column": "mean",
+      "display": "0.73",
+      "fmt": ".2f",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr",
+      "row_set": "20 seeds: Ridge(compact), improver_auroc, >=5",
+      "basis": "full-CDR",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "absci_mason_mechanism.absci_binders.AbLang_vs_mut_delta": {
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "select": {
+        "condition": "Absci binders"
+      },
+      "column": "AbLang_vs_mut_delta",
+      "display": "0.069",
+      "fmt": ".3f",
+      "script": "experiments/e1c_label_definition.py",
+      "row_set": "see condition: Absci binders",
+      "basis": "CDR-H3 only",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "kydab_eval_per_antigen.random_malaria_csp_01.rho": {
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "select": {
+        "scorer": "random",
+        "antigen": "malaria-csp-01"
+      },
+      "column": "rho",
+      "display": "0.133",
+      "fmt": ".3f",
+      "script": "experiments/kydab_eval.py",
+      "row_set": "per antigen: random, malaria-csp-01",
+      "basis": "full heavy chain",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "kydab_eval_per_antigen.random_malaria_csp_02.rho": {
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "select": {
+        "scorer": "random",
+        "antigen": "malaria-csp-02"
+      },
+      "column": "rho",
+      "display": "0.077",
+      "fmt": ".3f",
+      "script": "experiments/kydab_eval.py",
+      "row_set": "per antigen: random, malaria-csp-02",
+      "basis": "full heavy chain",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "kydab_eval_per_antigen.random_pertussis.rho": {
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "select": {
+        "scorer": "random",
+        "antigen": "pertussis"
+      },
+      "column": "rho",
+      "display": "-0.014",
+      "fmt": ".3f",
+      "script": "experiments/kydab_eval.py",
+      "row_set": "per antigen: random, pertussis",
+      "basis": "full heavy chain",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "kydab_eval_per_antigen.cdrh3_length_malaria_csp_01.rho": {
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "select": {
+        "scorer": "cdrh3_length",
+        "antigen": "malaria-csp-01"
+      },
+      "column": "rho",
+      "display": "-0.614",
+      "fmt": ".3f",
+      "script": "experiments/kydab_eval.py",
+      "row_set": "per antigen: cdrh3_length, malaria-csp-01",
+      "basis": "full heavy chain",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "kydab_eval_per_antigen.cdrh3_length_malaria_csp_02.rho": {
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "select": {
+        "scorer": "cdrh3_length",
+        "antigen": "malaria-csp-02"
+      },
+      "column": "rho",
+      "display": "0.340",
+      "fmt": ".3f",
+      "script": "experiments/kydab_eval.py",
+      "row_set": "per antigen: cdrh3_length, malaria-csp-02",
+      "basis": "full heavy chain",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "kydab_eval_per_antigen.cdrh3_length_pertussis.rho": {
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "select": {
+        "scorer": "cdrh3_length",
+        "antigen": "pertussis"
+      },
+      "column": "rho",
+      "display": "-0.031",
+      "fmt": ".3f",
+      "script": "experiments/kydab_eval.py",
+      "row_set": "per antigen: cdrh3_length, pertussis",
+      "basis": "full heavy chain",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "kydab_eval_per_antigen.cdrh3_length_typhi_01.rho": {
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "select": {
+        "scorer": "cdrh3_length",
+        "antigen": "typhi-01"
+      },
+      "column": "rho",
+      "display": "-0.006",
+      "fmt": ".3f",
+      "script": "experiments/kydab_eval.py",
+      "row_set": "per antigen: cdrh3_length, typhi-01",
+      "basis": "full heavy chain",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "kydab_eval_per_antigen.vh_length_malaria_csp_02.rho": {
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "select": {
+        "scorer": "vh_length",
+        "antigen": "malaria-csp-02"
+      },
+      "column": "rho",
+      "display": "0.181",
+      "fmt": ".3f",
+      "script": "experiments/kydab_eval.py",
+      "row_set": "per antigen: vh_length, malaria-csp-02",
+      "basis": "full heavy chain",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "kydab_eval_per_antigen.vh_length_pertussis.rho": {
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "select": {
+        "scorer": "vh_length",
+        "antigen": "pertussis"
+      },
+      "column": "rho",
+      "display": "-0.012",
+      "fmt": ".3f",
+      "script": "experiments/kydab_eval.py",
+      "row_set": "per antigen: vh_length, pertussis",
+      "basis": "full heavy chain",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "kydab_eval_per_antigen.vh_length_pertussis.ci_hi": {
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "select": {
+        "scorer": "vh_length",
+        "antigen": "pertussis"
+      },
+      "column": "ci_hi",
+      "display": "0.087",
+      "fmt": ".3f",
+      "script": "experiments/kydab_eval.py",
+      "row_set": "per antigen: vh_length, pertussis",
+      "basis": "full heavy chain",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "kydab_eval_per_antigen.vh_length_typhi_01.rho": {
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "select": {
+        "scorer": "vh_length",
+        "antigen": "typhi-01"
+      },
+      "column": "rho",
+      "display": "0.001",
+      "fmt": ".3f",
+      "script": "experiments/kydab_eval.py",
+      "row_set": "per antigen: vh_length, typhi-01",
+      "basis": "full heavy chain",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "kydab_eval_per_antigen.esm2_pll_pertussis.ci_hi": {
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "select": {
+        "scorer": "esm2_pll",
+        "antigen": "pertussis"
+      },
+      "column": "ci_hi",
+      "display": "0.115",
+      "fmt": ".3f",
+      "script": "experiments/kydab_eval.py",
+      "row_set": "per antigen: esm2_pll, pertussis",
+      "basis": "full heavy chain",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "kydab_eval_per_antigen.antiberty_pll_pertussis.ci_hi": {
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "select": {
+        "scorer": "antiberty_pll",
+        "antigen": "pertussis"
+      },
+      "column": "ci_hi",
+      "display": "0.051",
+      "fmt": ".3f",
+      "script": "experiments/kydab_eval.py",
+      "row_set": "per antigen: antiberty_pll, pertussis",
+      "basis": "full heavy chain",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+    },
+    "kydab_eval_per_antigen.ablang2_pll_malaria_csp_01.ci_hi": {
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "select": {
+        "scorer": "ablang2_pll",
+        "antigen": "malaria-csp-01"
+      },
+      "column": "ci_hi",
+      "display": "0.658",
+      "fmt": ".3f",
+      "script": "experiments/kydab_eval.py",
+      "row_set": "per antigen: ablang2_pll, malaria-csp-01",
+      "basis": "full heavy chain",
+      "tree": "private",
+      "cited_in": [
+        "README.md"
+      ],
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
     }
   },
   "growth_path": [
+    "A generic registration pass over every results CSV was tried on 2026-12-15 and REVERTED. It keyed entries on whatever non-numeric columns identified a row, which for the per-variant tables meant antibody sequences -- so it wrote two KyDab heavy chains into this published file, the exact redistribution the provenance guard exists to prevent, and it attached per-variant cells as the provenance of README values they matched only by coincidence. Automation that cannot tell a statistic from a row is not registration. Aggregate tables are enumerated by hand-specified selector instead.",
+    "The citation check proves a registered value appears in the cited file, not that a particular sentence is its subject. For the bulk-registered entries that is the honest limit and it is noted on each. Closing it would mean anchoring citations to a line or a table cell, at the cost of brittleness against reflowing.",
     "DONE 2026-12-15: check_se_ranges.py and check_kydab_parity.py are absorbed. derive() grew multi-artifact reads, select_any membership filters, and min/max/ratio_pct/count aggregation to express what they checked. Seven guards became five.",
     "Entries marked tree=private are cited only in the maintainer's README; the published one was cut to key results and does not make those claims. Derivation is checked in both trees, citation only where the claim exists.",
     "Register the KyDab arm (LoRA +0.175 vs ridge 3-mer +0.348 on typhi-01, n=365) once that section is promoted out of Future Work.",
@@ -638,5 +2706,10 @@
     "The citation check is substring-based: it proves `display` occurs somewhere in a cited file, not that a given sentence is correct. 0.900 occurs three times in README.md. Anchoring each citation to a line or a table cell would close this, at the cost of brittleness against reflowing.",
     "Registry v1 reads a single cell. Aggregations (the 26% leakage figure is a count over absci_e2e_leakage_fullcdr.csv) and combinations (the 0.39 correlation gap is Ridge minus MutCount) cannot be expressed, so they are pinned only through their input cells. Either add a `derive` expression, or have the producing scripts emit the aggregate as its own row -- the second is cheaper and keeps the guard dumb.",
     "cited_in cannot cover REPORT.md, which is gitignored and regenerated. Numbers that live only in the generated report are verified by derivation (the report is built from the artifact) but not by citation. That is the right trade, and it means cited_in shrinks as the README shrinks."
-  ]
+  ],
+  "excluded": {
+    "_comment": "Numbers that appear in prose and deliberately have no artifact. Listed so the unregistered notice means 'nobody has looked at this' rather than 'this is fine'. A value here is a decision, not an oversight.",
+    "0.05": "A rhetorical threshold in Limitations -- 'differences below roughly 0.05 AUROC' -- describing what the Absci test set cannot resolve. It is an order-of-magnitude statement, not a measurement.",
+    "0.9008": "A superseded result kept as the record: the 0.9008 -> 0.8963 reproduction gap from the 2026-10-26 entry, when an adapter was not retained and the run could not be paired-tested. No current artifact holds it, by design -- the run it came from was replaced."
+  }
 }

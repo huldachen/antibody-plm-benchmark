@@ -278,6 +278,9 @@ def main() -> int:
     print(f"[derive] {ok}/{len(numbers)} registered numbers match their artifact "
           f"and every file that cites them")
 
+    # Values deliberately not registered, each with a stated reason, so the
+    # notice below means "nobody has looked at this" rather than "this is fine".
+    excluded = {k for k in registry.get("excluded", {}) if not k.startswith("_")}
     unregistered: set[str] = set()
     for rel in SCAN:
         p = os.path.join(root, rel)
@@ -285,12 +288,16 @@ def main() -> int:
             continue
         for m in PROSE_NUMBER.finditer(norm(io.open(p, encoding="utf-8").read())):
             v = m.group(1).lstrip("+")
-            if v not in registered_displays:
+            if v not in registered_displays and v not in excluded:
                 unregistered.add(v)
+    if excluded:
+        print(f"[ok] {len(excluded)} value(s) deliberately unregistered, each "
+              f"with a stated reason in {REGISTRY} -> excluded")
     if unregistered:
         print(f"[notice] {len(unregistered)} number(s) in {', '.join(SCAN)} are "
-              f"registered nowhere. Not a failure yet; see growth_path in "
-              f"{REGISTRY}.")
+              f"neither registered nor explicitly excluded: "
+              f"{', '.join(sorted(unregistered)[:12])}"
+              f"{' ...' if len(unregistered) > 12 else ''}")
 
     if problems:
         print(f"\nFAILED: {problems} problem(s).")
