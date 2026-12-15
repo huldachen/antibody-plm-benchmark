@@ -200,9 +200,14 @@ def main() -> int:
     reg_path = os.path.join(PROJECT_ROOT, "docs", "numbers.json")
     if os.path.exists(reg_path):
         reg = json.load(io.open(reg_path, encoding="utf-8")).get("numbers", {})
+        # An entry points at one artifact or several; a range over two splits is
+        # registered with `artifacts`. Reading only `artifact` raised KeyError the
+        # first time such an entry existed, which CI caught and local runs did
+        # not, because the report had not been regenerated since.
         rows = [{"key": k,
                  "display": e["display"],
-                 "artifact": e["artifact"],
+                 "artifact": ", ".join(e.get("artifacts") or [e.get("artifact", "")]),
+                 "aggregate": e.get("aggregate", "cell"),
                  "basis": e.get("basis", ""),
                  "row_set": e.get("row_set", "")}
                 for k, e in sorted(reg.items())]
@@ -211,7 +216,7 @@ def main() -> int:
             "Every number below is re-derived from its artifact on each commit by "
             "`lab_notebook/tools/check_numbers.py`; the registry stores pointers, "
             "not values.\n\n"
-            + table(rows, ["key", "display", "artifact", "basis", "row_set"])))
+            + table(rows, ["key", "display", "aggregate", "artifact", "basis", "row_set"])))
 
     body = "\n".join(parts)
     io.open(args.out, "w", encoding="utf-8").write(body)
