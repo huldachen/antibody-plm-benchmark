@@ -44,6 +44,12 @@ dependencies = [
     "scikit-learn>=1.3",
 ]
 
+[project.scripts]
+# Entry points, so the two things a user actually runs do not require knowing
+# the repository layout.
+abeval-report = "scripts.make_report:main"
+abeval-check  = "tools.check_numbers:main"
+
 [project.optional-dependencies]
 # Scoring antibody PLMs is NOT required to use the harness. The harness consumes
 # scores; it does not produce them. These extras exist only for reproducing this
@@ -55,7 +61,7 @@ dev = ["pytest>=7.0"]
 Repository = "https://github.com/huldachen/antibody-plm-benchmark"
 
 [tool.setuptools]
-packages = ["evaluation"]
+packages = ["evaluation", "scripts", "tools"]
 
 [tool.setuptools.package-data]
 evaluation = ["py.typed"]

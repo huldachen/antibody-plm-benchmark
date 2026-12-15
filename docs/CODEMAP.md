@@ -43,17 +43,21 @@ choices they make you state.
 
 ## 3. Keeping it honest — the guards 🔒
 
-Seven pre-commit checks. They are **not packaged** and five of seven hardcode
-dataset names, so treat them as patterns rather than dependencies; the two marked
-*portable* are project-agnostic and standard-library only.
+Seven checks. **Three now ship in `tools/` and run in CI on every push**; four
+remain private because they compare the published tree against an unpublished
+record and cannot be reproduced from a clone. All are standard-library only, so
+CI needs nothing but an interpreter.
+
+The three that ship are the ones whose result a reader can reproduce. That is the
+whole selection criterion: a check nobody can run is a claim, not a check.
 
 | Guard | Enforces | Portable |
 |---|---|---|
-| `check_numbers.py` | Every registered number re-derives from its artifact and still appears wherever it is cited. Reads `numbers.json`, which stores selectors rather than values. | yes |
-| `check_data_provenance.py` | Every dataset declares whether its sequences and measurements may be republished; an undeclared `results/` directory fails the commit. | yes |
+| `tools/check_numbers.py` | Every registered number re-derives from its artifact and still appears wherever it is cited. Reads `numbers.json`, which stores selectors rather than values. | **ships + CI** |
+| `tools/check_data_provenance.py` | Every dataset declares whether its sequences and measurements may be republished; an undeclared `results/` directory fails the commit. Classifies a tree as published by the absence of `lab_notebook/`, not by directory name — the old `.github`-suffix test called every clone private and skipped the rules while printing OK. | **ships + CI** |
 | `check_public_safety.py` | No source measurements, no KyDab sequences, no absolute paths, no identity leaks in the public tree. | no |
 | `check_markdown_claims.py` | Numeric consistency across markdown, public/private claim parity, layout counts, and no dangling path references. | no |
-| `check_script_imports.py` | Runnable scripts set `sys.path` before first-party imports, and every first-party import names a module the tree actually contains. | no |
+| `tools/check_script_imports.py` | Runnable scripts set `sys.path` before first-party imports, and every first-party import names a module the tree actually contains. | **ships + CI** |
 | `check_se_ranges.py` | One prose range is the artifact's own. | no |
 | `check_kydab_parity.py` | The KyDab pool-parity paragraph is the artifact's own. | no |
 

@@ -1,0 +1,39 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  claims:
+    # Standard library only, by design: these checks exist to be runnable by
+    # anyone who clones the repository, so they must not need the project env.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Every registered number re-derives from its artifact
+        run: python tools/check_numbers.py .
+
+      - name: No dataset publishes what it declared it would not
+        run: python tools/check_data_provenance.py .
+
+      - name: Every first-party import names a module in this tree
+        run: python tools/check_script_imports.py .
+
+      - name: The harness imports with no model dependencies
+        run: |
+          pip install -e . --quiet
+          python -c "import evaluation; assert len(evaluation.__all__) == 29, evaluation.__all__"
+
+      - name: The full report regenerates from committed artifacts
+        run: |
+          python scripts/make_report.py --out /tmp/REPORT.md
+          test -s /tmp/REPORT.md
+          echo "report lines: $(wc -l < /tmp/REPORT.md)"

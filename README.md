@@ -34,13 +34,24 @@ The report is built from the committed CSVs in `results/`, so a clean clone
 reproduces exactly what the maintainer sees. No raw data, model weights, GPU or
 scorer dependencies required.
 
-**→ I want to see how it is kept honest.** [`docs/numbers.json`](docs/numbers.json)
-maps each published number to the CSV and row it came from, and
-[`data/provenance.json`](data/provenance.json) records what may be republished per
-dataset — both are in this clone and both are machine-readable. The seven
-pre-commit checks that *enforce* them are not: they run from a private working
-tree, and publishing them with CI is the next piece of work. Until then, treat
-the enforcement as a claim and the two registries as the evidence.
+**→ I want to see how it is kept honest.** Run the checks yourself:
+
+```bash
+python tools/check_numbers.py .          # every registered number re-derives from its artifact
+python tools/check_data_provenance.py .  # no dataset publishes what it declared it would not
+python tools/check_script_imports.py .   # every first-party import resolves in this tree
+```
+
+These three run in CI on every push and are standard-library only, so they need
+no environment. [`docs/numbers.json`](docs/numbers.json) maps each published
+number to the CSV and row it came from; [`data/provenance.json`](data/provenance.json)
+records what may be republished per dataset.
+
+Four further checks run from the maintainer's private tree, because they compare
+this repository against an unpublished record — claim parity, promotion-time
+safety, and two prose-to-artifact pins. They are described in
+[`docs/CODEMAP.md`](docs/CODEMAP.md) §3 and you cannot reproduce them from a
+clone; the three above are the three whose results you can.
 [`docs/corrections.md`](docs/corrections.md) is the unabridged log of everything
 this project got wrong and fixed.
 
@@ -142,6 +153,13 @@ antibody-plm-benchmark/
 │   ├── absci/                 HER2 SPR combinatorial CDR-H3 library
 │   ├── mason/                 trastuzumab FACS binder/non-binder library
 │   └── kydab/                 four-antigen natural-repertoire panel
+│
+├── tools/                   CHECKS THAT RUN IN CI — stdlib only, run them yourself
+│   ├── check_numbers.py       every registered number re-derives from its artifact
+│   ├── check_data_provenance.py  no dataset publishes what it declared it would not
+│   └── check_script_imports.py   every first-party import resolves in this tree
+│
+├── .github/workflows/       CI: the three checks above, on every push
 │
 ├── docs/                    DOCUMENTATION
 │   ├── USING_THE_HARNESS.md   how to run it on your own model  ← start here
