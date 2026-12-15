@@ -204,6 +204,7 @@ run_benchmark.py             score a dataset with every zero-shot model
 reevaluate.py                recompute the metric suite on committed scores
 pyproject.toml               packages evaluation/ only
 environment.yml              analysis env · environment_antifold.yml  structure env
+ruff.toml                    lint rules · see the file for the two local choices
 CITATION.cff                 cite the archived release, not the branch
 LICENSE                      MIT — code and computed outputs
 ```

@@ -183,3 +183,26 @@ project environment.
   the choice of measurement visible.
 - It will not fix a small test set. The improver tiers here are 5 and 42
   variants; the functions return intervals, and you should print them.
+
+## Quoting these numbers somewhere else
+
+A CV, a slide, a profile page or a talk should not hold its own copy of a number
+from this study. `docs/numbers.lock.json` is the contract: a resolved snapshot of
+every registered value, regenerated and re-verified on each push, so anything
+downstream can read it instead of remembering.
+
+```bash
+# from a clone
+python tools/check_numbers.py . --get e5.lora_vs_onehot.delta --lock
+# +0.0015
+
+# or with nothing but the snapshot
+curl -sO https://raw.githubusercontent.com/huldachen/antibody-plm-benchmark/main/docs/numbers.lock.json
+python -c "import json;print(json.load(open('numbers.lock.json'))['numbers']['e5.lora_vs_onehot.delta']['value'])"
+```
+
+Each entry carries `value`, `basis`, `row_set` and `artifact`, so a generator can
+print the number *and* the control basis it was computed on -- which is the part
+that gets dropped when a figure is copied by hand. Keys are stable; a value that
+moves is updated in place and its old reading is kept in the registry's
+`superseded` history, so a consumer reading by key always gets the current one.

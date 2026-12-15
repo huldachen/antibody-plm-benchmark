@@ -262,7 +262,24 @@ def main() -> int:
                       (f"; did you mean: {', '.join(near[:5])}" if near else ""))
                 return 1
             e = numbers[key]
-            got, err = derive(root, e)
+            # --lock resolves from the published snapshot instead of the CSVs, so
+            # a consumer outside this repository -- a CV or slide generator that
+            # has fetched numbers.lock.json and nothing else -- can read a value
+            # without the artifacts, and so cannot drift by holding its own copy.
+            lock = flag("--lock")
+            if lock is not None:
+                src = lock or os.path.join(root, "docs", "numbers.lock.json")
+                if not os.path.exists(src):
+                    print(f"[error] no lock file at {src}")
+                    return 1
+                snap = json.load(io.open(src, encoding="utf-8"))["numbers"]
+                if key not in snap:
+                    print(f"[error] {key} is registered but absent from {src}; "
+                          f"regenerate it with --export")
+                    return 1
+                got, err = snap[key]["value"], None
+            else:
+                got, err = derive(root, e)
             if err:
                 print(f"[error] {key}: {err}")
                 return 1
