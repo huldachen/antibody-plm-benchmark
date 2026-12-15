@@ -21,6 +21,9 @@ jobs:
       - name: Every registered number re-derives from its artifact
         run: python tools/check_numbers.py .
 
+      - name: The locked snapshot still matches derivation
+        run: python tools/check_numbers.py . --verify-export docs/numbers.lock.json
+
       - name: No dataset publishes what it declared it would not
         run: python tools/check_data_provenance.py .
 

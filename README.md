@@ -42,8 +42,23 @@ python tools/check_data_provenance.py .  # no dataset publishes what it declared
 python tools/check_script_imports.py .   # every first-party import resolves in this tree
 ```
 
-These three run in CI on every push and are standard-library only, so they need
-no environment. [`docs/numbers.json`](docs/numbers.json) maps each published
+These run in CI on every push and are standard-library only, so they need no
+environment.
+
+**Reading a number, rather than checking one.** The point of the registry is to
+be the place numbers come *from*, so nothing downstream has to copy them:
+
+```bash
+python tools/check_numbers.py . --list                  # every key
+python tools/check_numbers.py . --get e5.lora_vs_onehot.delta
+```
+
+which answers with the value, the basis it was computed on, the row set, the
+artifact, and — when a number has moved — what it used to be and why. Anything
+outside this repository should read
+[`docs/numbers.lock.json`](docs/numbers.lock.json), a resolved snapshot of all of
+them, instead of hardcoding a value. CI re-derives it on every push, so the
+snapshot cannot drift from the artifacts. [`docs/numbers.json`](docs/numbers.json) maps each published
 number to the CSV and row it came from; [`data/provenance.json`](data/provenance.json)
 records what may be republished per dataset.
 
@@ -165,6 +180,7 @@ antibody-plm-benchmark/
 │   ├── USING_THE_HARNESS.md   how to run it on your own model  ← start here
 │   ├── CODEMAP.md             every file, tool first then study
 │   ├── numbers.json           each published number → its artifact and row
+│   ├── numbers.lock.json      resolved snapshot — read this, don't hardcode
 │   ├── corrections.md         everything this project got wrong, unabridged
 │   ├── GLOSSARY.md            terms, and the traps behind them
 │   └── validation_checklist.md  one skeptical question per robustness check

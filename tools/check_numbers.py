@@ -36,7 +36,23 @@ evaluated. One missing abstraction, five symptoms.
 Standard library only -- the hook runs guards with bare `python3`, which has no
 pandas. That is also why the registry is JSON.
 
-Run:  python lab_notebook/tools/check_numbers.py [repo-root]
+This file is also the way to *read* a number, which matters more than the
+checking. A registry that only verifies is a registry you still look numbers up
+in by hand -- and hand-copied numbers are how seven downstream documents went
+stale on one p-value. So:
+
+    check_numbers.py .                      verify (default)
+    check_numbers.py . --get KEY            one number, with its basis and row set
+    check_numbers.py . --list               every key, for discovery
+    check_numbers.py . --export FILE        resolved snapshot, for other tools
+    check_numbers.py . --verify-export FILE the snapshot still matches derivation
+
+`--export` writes the locked copy that anything outside this repository should
+read instead of hardcoding: a resume generator, a slide deck, a profile page.
+`--verify-export` is what keeps that copy honest, and CI runs it, so the snapshot
+cannot drift from the artifacts it claims to summarise.
+
+Run:  python lab_notebook/tools/check_numbers.py [repo-root] [--get KEY | --export FILE]
 Exit: 0 clean, 1 if a registered number drifted or a citation vanished.
 """
 
@@ -190,9 +206,117 @@ def derive(root: str, entry: dict) -> tuple[str, str]:
     return "", f"unknown aggregate {how!r}"
 
 
+def _resolve_all(root: str, numbers: dict) -> tuple[dict, list[str]]:
+    """Derive every registered number. Returns (resolved, errors)."""
+    out, errs = {}, []
+    for key, entry in sorted(numbers.items()):
+        got, err = derive(root, entry)
+        if err:
+            errs.append(f"{key}: {err}")
+            continue
+        out[key] = {"value": got,
+                    "basis": entry.get("basis", ""),
+                    "row_set": entry.get("row_set", ""),
+                    "artifact": ", ".join(entry.get("artifacts")
+                                          or [entry.get("artifact", "")]),
+                    "aggregate": entry.get("aggregate", "cell"),
+                    "script": entry.get("script", "")}
+    return out, errs
+
+
 def main() -> int:
     """Check every registered number against its artifact and its citations."""
-    root = sys.argv[1] if len(sys.argv) > 1 else PROJECT_ROOT
+    argv = [a for a in sys.argv[1:] if not a.startswith("--")]
+    root = argv[0] if argv else PROJECT_ROOT
+
+    def flag(name: str) -> str | None:
+        if name not in sys.argv:
+            return None
+        i = sys.argv.index(name)
+        return sys.argv[i + 1] if i + 1 < len(sys.argv) else ""
+
+    reg_early = os.path.join(root, REGISTRY)
+    if any(f in sys.argv for f in ("--get", "--list", "--export", "--verify-export")):
+        if not os.path.exists(reg_early):
+            print(f"[error] no {REGISTRY}")
+            return 1
+        numbers = json.load(io.open(reg_early, encoding="utf-8"))["numbers"]
+
+        if "--list" in sys.argv:
+            for k in sorted(numbers):
+                print(f"  {k:46s} {numbers[k]['display']:>10s}  {numbers[k].get('basis','')}")
+            return 0
+
+        key = flag("--get")
+        if key is not None:
+            if key not in numbers:
+                near = [k for k in sorted(numbers) if key in k]
+                print(f"[error] no entry {key!r}" +
+                      (f"; did you mean: {', '.join(near[:5])}" if near else ""))
+                return 1
+            e = numbers[key]
+            got, err = derive(root, e)
+            if err:
+                print(f"[error] {key}: {err}")
+                return 1
+            print(f"{got}")
+            print(f"  basis    : {e.get('basis','-')}")
+            print(f"  row set  : {e.get('row_set','-')}")
+            print(f"  artifact : {', '.join(e.get('artifacts') or [e.get('artifact','')])}")
+            print(f"  produced : {e.get('script','-')}")
+            if e.get("note"):
+                print(f"  note     : {e['note']}")
+            if e.get("superseded"):
+                sup = e["superseded"]
+                print(f"  WAS      : {sup.get('display')} until {sup.get('until')} "
+                      f"-- {sup.get('why','')}")
+            return 0
+
+        dest = flag("--export")
+        if dest:
+            resolved, errs = _resolve_all(root, numbers)
+            for e in errs:
+                print(f"[error] {e}")
+            if errs:
+                return 1
+            io.open(dest, "w", encoding="utf-8").write(json.dumps(
+                {"_comment": ["Resolved snapshot of docs/numbers.json. Generated -- do not "
+                              "edit. Anything outside this repository should read this file "
+                              "rather than hardcoding a value: a resume generator, a slide "
+                              "deck, a profile page. check_numbers.py --verify-export keeps "
+                              "it honest and CI runs that, so it cannot drift from the "
+                              "artifacts it summarises."],
+                 "numbers": resolved}, indent=2, ensure_ascii=False) + "\n")
+            print(f"wrote {dest}: {len(resolved)} resolved numbers")
+            return 0
+
+        src = flag("--verify-export")
+        if src:
+            if not os.path.exists(src):
+                print(f"[error] no snapshot at {src}; run --export")
+                return 1
+            committed = json.load(io.open(src, encoding="utf-8"))["numbers"]
+            resolved, errs = _resolve_all(root, numbers)
+            for e in errs:
+                print(f"[error] {e}")
+            bad = errs[:]
+            for k in sorted(set(committed) | set(resolved)):
+                a, b = committed.get(k), resolved.get(k)
+                if a is None:
+                    bad.append(f"{k}: in the registry, missing from the snapshot")
+                elif b is None:
+                    bad.append(f"{k}: in the snapshot, missing from the registry")
+                elif a.get("value") != b.get("value"):
+                    bad.append(f"{k}: snapshot says {a.get('value')}, "
+                               f"derivation gives {b.get('value')}")
+            for m in bad[len(errs):]:
+                print(f"[error] {m}")
+            if bad:
+                print(f"\nFAILED: snapshot is stale -- re-run --export ({len(bad)} problem(s)).")
+                return 1
+            print(f"OK: snapshot matches derivation, {len(resolved)} numbers.")
+            return 0
+
     reg_path = os.path.join(root, REGISTRY)
     if not os.path.exists(reg_path):
         print(f"[skip] no {REGISTRY} in this tree")

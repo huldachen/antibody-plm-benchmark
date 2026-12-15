@@ -1,0 +1,1199 @@
+{
+  "_comment": [
+    "Resolved snapshot of docs/numbers.json. Generated -- do not edit. Anything outside this repository should read this file rather than hardcoding a value: a resume generator, a slide deck, a profile page. check_numbers.py --verify-export keeps it honest and CI runs that, so it cannot drift from the artifacts it summarises."
+  ],
+  "numbers": {
+    "absci.delong.se_max": {
+      "value": "0.027",
+      "basis": "absci test split",
+      "row_set": "the two cheap-encoding comparisons, random and distance splits",
+      "artifact": "results/absci/absci_finetune_delong.csv, results/absci/absci_finetune_delong_distance.csv",
+      "aggregate": "max",
+      "script": "training/finetune_cv.py + the arm's DeLong comparison"
+    },
+    "absci.delong.se_min": {
+      "value": "0.011",
+      "basis": "absci test split",
+      "row_set": "the two cheap-encoding comparisons, random and distance splits",
+      "artifact": "results/absci/absci_finetune_delong.csv, results/absci/absci_finetune_delong_distance.csv",
+      "aggregate": "min",
+      "script": "training/finetune_cv.py + the arm's DeLong comparison"
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_improver_auroc_2.mean": {
+      "value": "0.58",
+      "basis": "full-CDR",
+      "row_set": "20 seeds: MutCount, improver_auroc, 2",
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr"
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_improver_auroc_4.mean": {
+      "value": "0.59",
+      "basis": "full-CDR",
+      "row_set": "20 seeds: MutCount, improver_auroc, 4",
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr"
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_improver_auroc_5.mean": {
+      "value": "0.63",
+      "basis": "full-CDR",
+      "row_set": "20 seeds: MutCount, improver_auroc, >=5",
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr"
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_spearman_rho_1.ci": {
+      "value": "0.10",
+      "basis": "full-CDR",
+      "row_set": "20 seeds: MutCount, spearman_rho, 1",
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr"
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_spearman_rho_1.mean": {
+      "value": "0.07",
+      "basis": "full-CDR",
+      "row_set": "20 seeds: MutCount, spearman_rho, 1",
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr"
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_spearman_rho_2.ci": {
+      "value": "0.06",
+      "basis": "full-CDR",
+      "row_set": "20 seeds: MutCount, spearman_rho, 2",
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr"
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_spearman_rho_2.mean": {
+      "value": "0.09",
+      "basis": "full-CDR",
+      "row_set": "20 seeds: MutCount, spearman_rho, 2",
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr"
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_spearman_rho_3.mean": {
+      "value": "0.17",
+      "basis": "full-CDR",
+      "row_set": "20 seeds: MutCount, spearman_rho, 3",
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr"
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_spearman_rho_4.mean": {
+      "value": "0.03",
+      "basis": "full-CDR",
+      "row_set": "20 seeds: MutCount, spearman_rho, 4",
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr"
+    },
+    "absci_e2g_dist_stratified_fullcdr.mutcount_spearman_rho_5.mean": {
+      "value": "0.08",
+      "basis": "full-CDR",
+      "row_set": "20 seeds: MutCount, spearman_rho, >=5",
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr"
+    },
+    "absci_e2g_dist_stratified_fullcdr.ridge_compact_improver_auroc_2.mean": {
+      "value": "0.70",
+      "basis": "full-CDR",
+      "row_set": "20 seeds: Ridge(compact), improver_auroc, 2",
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr"
+    },
+    "absci_e2g_dist_stratified_fullcdr.ridge_compact_improver_auroc_4.mean": {
+      "value": "0.64",
+      "basis": "full-CDR",
+      "row_set": "20 seeds: Ridge(compact), improver_auroc, 4",
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr"
+    },
+    "absci_e2g_dist_stratified_fullcdr.ridge_compact_improver_auroc_5.mean": {
+      "value": "0.73",
+      "basis": "full-CDR",
+      "row_set": "20 seeds: Ridge(compact), improver_auroc, >=5",
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr"
+    },
+    "absci_e2g_dist_stratified_fullcdr.ridge_compact_spearman_rho_2.ci": {
+      "value": "0.05",
+      "basis": "full-CDR",
+      "row_set": "20 seeds: Ridge(compact), spearman_rho, 2",
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr"
+    },
+    "absci_e2g_dist_stratified_fullcdr.ridge_compact_spearman_rho_3.ci": {
+      "value": "0.04",
+      "basis": "full-CDR",
+      "row_set": "20 seeds: Ridge(compact), spearman_rho, 3",
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr"
+    },
+    "absci_e2g_dist_stratified_fullcdr.ridge_compact_spearman_rho_3.mean": {
+      "value": "0.61",
+      "basis": "full-CDR",
+      "row_set": "20 seeds: Ridge(compact), spearman_rho, 3",
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr"
+    },
+    "absci_mason_mechanism.absci_binders.AbLang_vs_mut_delta": {
+      "value": "0.069",
+      "basis": "CDR-H3 only",
+      "row_set": "see condition: Absci binders",
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "aggregate": "cell",
+      "script": "experiments/e1c_label_definition.py"
+    },
+    "e1c.ablang.binders_auroc": {
+      "value": "0.565",
+      "basis": "CDR-H3 only",
+      "row_set": "420 binders of 1,266 variants",
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "aggregate": "cell",
+      "script": "experiments/e1c_label_definition.py"
+    },
+    "e1c.ablang.binders_hi": {
+      "value": "0.599",
+      "basis": "CDR-H3 only",
+      "row_set": "420 binders of 1,266 variants",
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "aggregate": "cell",
+      "script": "experiments/e1c_label_definition.py"
+    },
+    "e1c.ablang.binders_lo": {
+      "value": "0.531",
+      "basis": "CDR-H3 only",
+      "row_set": "420 binders of 1,266 variants",
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "aggregate": "cell",
+      "script": "experiments/e1c_label_definition.py"
+    },
+    "e1c.ablang.near_auroc": {
+      "value": "0.449",
+      "basis": "CDR-H3 only",
+      "row_set": "42 near-improvers of 420 binders",
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "aggregate": "cell",
+      "script": "experiments/e1c_label_definition.py"
+    },
+    "e1c.ablang.near_hi": {
+      "value": "0.529",
+      "basis": "CDR-H3 only",
+      "row_set": "42 near-improvers of 420 binders",
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "aggregate": "cell",
+      "script": "experiments/e1c_label_definition.py"
+    },
+    "e1c.ablang.near_lo": {
+      "value": "0.373",
+      "basis": "CDR-H3 only",
+      "row_set": "42 near-improvers of 420 binders",
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "aggregate": "cell",
+      "script": "experiments/e1c_label_definition.py"
+    },
+    "e1c.ablang_vs_mut.near_delta": {
+      "value": "0.274",
+      "basis": "CDR-H3 only",
+      "row_set": "42 near-improvers of 420 binders",
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "aggregate": "cell",
+      "script": "experiments/e1c_label_definition.py"
+    },
+    "e1c.mason.esm2_auroc": {
+      "value": "0.523",
+      "basis": "Mason 10-position CDR-H3",
+      "row_set": "154 binders of a 500-variant subsample",
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "aggregate": "cell",
+      "script": "experiments/e1c_label_definition.py"
+    },
+    "e1c.mason.mutcount_auroc": {
+      "value": "0.750",
+      "basis": "Mason 10-position CDR-H3",
+      "row_set": "154 binders of a 500-variant subsample",
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "aggregate": "cell",
+      "script": "experiments/e1c_label_definition.py"
+    },
+    "e1c.mutcount.binders_auroc": {
+      "value": "0.634",
+      "basis": "CDR-H3 only",
+      "row_set": "420 binders of 1,266 variants",
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "aggregate": "cell",
+      "script": "experiments/e1c_label_definition.py"
+    },
+    "e1c.mutcount.binders_hi": {
+      "value": "0.667",
+      "basis": "CDR-H3 only",
+      "row_set": "420 binders of 1,266 variants",
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "aggregate": "cell",
+      "script": "experiments/e1c_label_definition.py"
+    },
+    "e1c.mutcount.binders_lo": {
+      "value": "0.602",
+      "basis": "CDR-H3 only",
+      "row_set": "420 binders of 1,266 variants",
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "aggregate": "cell",
+      "script": "experiments/e1c_label_definition.py"
+    },
+    "e1c.mutcount.near_auroc": {
+      "value": "0.723",
+      "basis": "CDR-H3 only",
+      "row_set": "42 near-improvers of 420 binders",
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "aggregate": "cell",
+      "script": "experiments/e1c_label_definition.py"
+    },
+    "e1c.mutcount.near_hi": {
+      "value": "0.790",
+      "basis": "CDR-H3 only",
+      "row_set": "42 near-improvers of 420 binders",
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "aggregate": "cell",
+      "script": "experiments/e1c_label_definition.py"
+    },
+    "e1c.mutcount.near_lo": {
+      "value": "0.652",
+      "basis": "CDR-H3 only",
+      "row_set": "42 near-improvers of 420 binders",
+      "artifact": "results/absci/absci_mason_mechanism.csv",
+      "aggregate": "cell",
+      "script": "experiments/e1c_label_definition.py"
+    },
+    "e2g.mutcount.rho_d5": {
+      "value": "0.079",
+      "basis": "full-CDR",
+      "row_set": "20 seeds, Hamming >=5 bin",
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr"
+    },
+    "e2g.ridge.rho_d1": {
+      "value": "0.68",
+      "basis": "full-CDR",
+      "row_set": "20 seeds, Hamming-1 bin",
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr"
+    },
+    "e2g.ridge.rho_d5": {
+      "value": "0.46",
+      "basis": "full-CDR",
+      "row_set": "20 seeds, Hamming >=5 bin",
+      "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e2g_distance_stratified.py --basis fullcdr"
+    },
+    "e4b.antifold.partial_p_fullcdr": {
+      "value": "0.13",
+      "basis": "full-CDR, controlling full-CDR mutation count",
+      "row_set": "420 binders",
+      "artifact": "results/absci/absci_e4b_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e4b_fullcdr_eval.py"
+    },
+    "e4b.antifold.partial_rho_fullcdr": {
+      "value": "-0.074",
+      "basis": "full-CDR, controlling full-CDR mutation count",
+      "row_set": "420 binders",
+      "artifact": "results/absci/absci_e4b_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e4b_fullcdr_eval.py"
+    },
+    "e4b.antifold.raw_p": {
+      "value": "0.0056",
+      "basis": "full-CDR",
+      "row_set": "420 binders",
+      "artifact": "results/absci/absci_e4b_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e4b_fullcdr_eval.py"
+    },
+    "e4b.antifold.raw_rho": {
+      "value": "+0.135",
+      "basis": "full-CDR (29 varying positions)",
+      "row_set": "420 binders",
+      "artifact": "results/absci/absci_e4b_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e4b_fullcdr_eval.py"
+    },
+    "e4b.antifold.rho_vs_mutcount": {
+      "value": "-0.708",
+      "basis": "full-CDR mutation count",
+      "row_set": "420 binders",
+      "artifact": "results/absci/absci_e4b_fullcdr.csv",
+      "aggregate": "cell",
+      "script": "experiments/e4b_fullcdr_eval.py"
+    },
+    "e5.ablang_zs.near_auroc": {
+      "value": "0.453",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.ablang_zs.near_hi": {
+      "value": "0.538",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.ablang_zs.near_lo": {
+      "value": "0.372",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.ablang_zs.strict_auroc": {
+      "value": "0.269",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.ablang_zs.strict_hi": {
+      "value": "0.415",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.ablang_zs.strict_lo": {
+      "value": "0.147",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.esm2_zs.near_auroc": {
+      "value": "0.515",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.esm2_zs.near_hi": {
+      "value": "0.593",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.esm2_zs.near_lo": {
+      "value": "0.435",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.esm2_zs.strict_auroc": {
+      "value": "0.317",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.esm2_zs.strict_hi": {
+      "value": "0.452",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.esm2_zs.strict_lo": {
+      "value": "0.198",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.lora.near_auroc": {
+      "value": "0.900",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.lora.near_hi": {
+      "value": "0.938",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.lora.near_lo": {
+      "value": "0.851",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.lora.strict_auroc": {
+      "value": "0.904",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.lora.strict_hi": {
+      "value": "0.970",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.lora.strict_lo": {
+      "value": "0.815",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.lora_vs_mutcount.delta": {
+      "value": "+0.173",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.lora_vs_onehot.delta": {
+      "value": "+0.0015",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.lora_vs_onehot.p": {
+      "value": "0.932",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.lora_vs_onehot.se": {
+      "value": "0.017",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.mutcount.near_auroc": {
+      "value": "0.727",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.mutcount.near_hi": {
+      "value": "0.797",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.mutcount.near_lo": {
+      "value": "0.651",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.mutcount.strict_auroc": {
+      "value": "0.689",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.mutcount.strict_hi": {
+      "value": "0.904",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.mutcount.strict_lo": {
+      "value": "0.470",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.onehot.near_auroc": {
+      "value": "0.898",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.onehot.near_hi": {
+      "value": "0.925",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.onehot.near_lo": {
+      "value": "0.873",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.onehot.strict_auroc": {
+      "value": "0.885",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.onehot.strict_hi": {
+      "value": "0.959",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "e5.onehot.strict_lo": {
+      "value": "0.796",
+      "basis": "CDR-H3 only",
+      "row_set": "1,238 unique CDR-H3, collapsed",
+      "artifact": "results/absci/absci_finetune_improver.csv",
+      "aggregate": "cell",
+      "script": "experiments/e5_finetune_improver.py"
+    },
+    "kydab.affinity_median_dropped": {
+      "value": "9.02",
+      "basis": "group median",
+      "row_set": "dropped antibodies, all antigens",
+      "artifact": "results/kydab/kydab_pool_parity.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_pool_parity.py"
+    },
+    "kydab.affinity_median_kept": {
+      "value": "9.02",
+      "basis": "group median",
+      "row_set": "kept antibodies, all antigens",
+      "artifact": "results/kydab/kydab_pool_parity.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_pool_parity.py"
+    },
+    "kydab.audit.malaria-csp-01.ablang2_pll.rho": {
+      "value": "0.231",
+      "basis": "CDR-H3 length control",
+      "row_set": "malaria-csp-01, n = 22",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.malaria-csp-01.ablang_pll.rho": {
+      "value": "-0.588",
+      "basis": "CDR-H3 length control",
+      "row_set": "malaria-csp-01, n = 22",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.malaria-csp-01.ablang_pll.rho_partial": {
+      "value": "-0.587",
+      "basis": "CDR-H3 length control",
+      "row_set": "malaria-csp-01, n = 22",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.malaria-csp-01.antiberty_pll.rho": {
+      "value": "-0.240",
+      "basis": "CDR-H3 length control",
+      "row_set": "malaria-csp-01, n = 22",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.malaria-csp-01.antiberty_pll.rho_partial": {
+      "value": "-0.058",
+      "basis": "CDR-H3 length control",
+      "row_set": "malaria-csp-01, n = 22",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.malaria-csp-01.esm2_pll.rho": {
+      "value": "0.073",
+      "basis": "CDR-H3 length control",
+      "row_set": "malaria-csp-01, n = 22",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.malaria-csp-01.vh_length.rho": {
+      "value": "1.000",
+      "basis": "CDR-H3 length control",
+      "row_set": "malaria-csp-01, n = 22",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.malaria-csp-02.ablang2_pll.rho": {
+      "value": "0.083",
+      "basis": "CDR-H3 length control",
+      "row_set": "malaria-csp-02, n = 20",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.malaria-csp-02.ablang_pll.rho": {
+      "value": "0.304",
+      "basis": "CDR-H3 length control",
+      "row_set": "malaria-csp-02, n = 20",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.malaria-csp-02.antiberty_pll.rho": {
+      "value": "0.186",
+      "basis": "CDR-H3 length control",
+      "row_set": "malaria-csp-02, n = 20",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.malaria-csp-02.esm2_pll.rho": {
+      "value": "0.164",
+      "basis": "CDR-H3 length control",
+      "row_set": "malaria-csp-02, n = 20",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.malaria-csp-02.vh_length.rho": {
+      "value": "0.944",
+      "basis": "CDR-H3 length control",
+      "row_set": "malaria-csp-02, n = 20",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.pertussis.ablang2_pll.rho_partial": {
+      "value": "0.002",
+      "basis": "CDR-H3 length control",
+      "row_set": "pertussis, n = 359",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.pertussis.ablang_pll.rho_partial": {
+      "value": "0.018",
+      "basis": "CDR-H3 length control",
+      "row_set": "pertussis, n = 359",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.pertussis.antiberty_pll.rho": {
+      "value": "-0.048",
+      "basis": "CDR-H3 length control",
+      "row_set": "pertussis, n = 359",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.pertussis.esm2_pll.rho_partial": {
+      "value": "0.006",
+      "basis": "CDR-H3 length control",
+      "row_set": "pertussis, n = 359",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.pertussis.vh_length.rho": {
+      "value": "0.972",
+      "basis": "CDR-H3 length control",
+      "row_set": "pertussis, n = 359",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.typhi-01.ablang2_pll.rho": {
+      "value": "-0.005",
+      "basis": "CDR-H3 length control",
+      "row_set": "typhi-01, n = 436",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.typhi-01.ablang_pll.rho": {
+      "value": "-0.198",
+      "basis": "CDR-H3 length control",
+      "row_set": "typhi-01, n = 436",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.typhi-01.ablang_pll.rho_partial": {
+      "value": "-0.201",
+      "basis": "CDR-H3 length control",
+      "row_set": "typhi-01, n = 436",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.typhi-01.antiberty_pll.rho": {
+      "value": "-0.134",
+      "basis": "CDR-H3 length control",
+      "row_set": "typhi-01, n = 436",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.typhi-01.antiberty_pll.rho_partial": {
+      "value": "-0.137",
+      "basis": "CDR-H3 length control",
+      "row_set": "typhi-01, n = 436",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.typhi-01.esm2_pll.rho": {
+      "value": "0.138",
+      "basis": "CDR-H3 length control",
+      "row_set": "typhi-01, n = 436",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.audit.typhi-01.esm2_pll.rho_partial": {
+      "value": "0.143",
+      "basis": "CDR-H3 length control",
+      "row_set": "typhi-01, n = 436",
+      "artifact": "results/kydab/kydab_zeroshot_audit.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_zeroshot_audit.py"
+    },
+    "kydab.pertussis.ablang2_pll.rho": {
+      "value": "0.002",
+      "basis": "CDR-H3 only",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.pertussis.ablang_pll.rho": {
+      "value": "-0.016",
+      "basis": "CDR-H3 only",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.pertussis.antiberty_pll.rho": {
+      "value": "-0.066",
+      "basis": "CDR-H3 only",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.pertussis.cdrh3_length.rho": {
+      "value": "-0.076",
+      "basis": "CDR-H3 only",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.pertussis.esm2_pll.rho": {
+      "value": "-0.002",
+      "basis": "CDR-H3 only",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.pertussis.esm_2_lora_cross_fitted.rho": {
+      "value": "0.233",
+      "basis": "CDR-H3 only",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.pertussis.labels_differ_pct": {
+      "value": "18.2",
+      "basis": "CDR-H3",
+      "row_set": "pertussis training pool vs evaluation pool",
+      "artifact": "results/kydab/kydab_pool_parity.csv",
+      "aggregate": "ratio_pct",
+      "script": "experiments/kydab_pool_parity.py"
+    },
+    "kydab.pertussis.lora_vs_ridge_3_mer_cross_fitted_same_folds.delta_hi": {
+      "value": "-0.087",
+      "basis": "CDR-H3 only",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.pertussis.lora_vs_ridge_3_mer_cross_fitted_same_folds.delta_lo": {
+      "value": "-0.345",
+      "basis": "CDR-H3 only",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.pertussis.lora_vs_ridge_3_mer_cross_fitted_same_folds.delta_vs_lora": {
+      "value": "-0.218",
+      "basis": "CDR-H3 only",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.pertussis.max_label_diff": {
+      "value": "0.906",
+      "basis": "CDR-H3",
+      "row_set": "pertussis training pool vs evaluation pool",
+      "artifact": "results/kydab/kydab_pool_parity.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_pool_parity.py"
+    },
+    "kydab.pertussis.random.rho": {
+      "value": "-0.018",
+      "basis": "CDR-H3 only",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.pertussis.ridge_3_mer_cross_fitted_same_folds.rho": {
+      "value": "0.451",
+      "basis": "CDR-H3 only",
+      "row_set": "pertussis, n = 258 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.pertussis.train_only": {
+      "value": "1",
+      "basis": "CDR-H3",
+      "row_set": "pertussis training pool vs evaluation pool",
+      "artifact": "results/kydab/kydab_pool_parity.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_pool_parity.py"
+    },
+    "kydab.typhi-01.ablang2_pll.rho": {
+      "value": "0.007",
+      "basis": "CDR-H3 only",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.typhi-01.ablang_pll.rho": {
+      "value": "-0.154",
+      "basis": "CDR-H3 only",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.typhi-01.antiberty_pll.rho": {
+      "value": "-0.098",
+      "basis": "CDR-H3 only",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.typhi-01.cdrh3_length.rho": {
+      "value": "0.023",
+      "basis": "CDR-H3 only",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.typhi-01.esm2_pll.rho": {
+      "value": "0.101",
+      "basis": "CDR-H3 only",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.typhi-01.esm_2_lora_cross_fitted.rho": {
+      "value": "0.175",
+      "basis": "CDR-H3 only",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.typhi-01.labels_differ_pct": {
+      "value": "6.0",
+      "basis": "CDR-H3",
+      "row_set": "typhi-01 training pool vs evaluation pool",
+      "artifact": "results/kydab/kydab_pool_parity.csv",
+      "aggregate": "ratio_pct",
+      "script": "experiments/kydab_pool_parity.py"
+    },
+    "kydab.typhi-01.lora_vs_cdrh3_length.delta_lo": {
+      "value": "0.021",
+      "basis": "CDR-H3 only",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.typhi-01.lora_vs_esm2_pll.delta_lo": {
+      "value": "-0.051",
+      "basis": "CDR-H3 only",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.typhi-01.lora_vs_esm2_pll.delta_vs_lora": {
+      "value": "0.074",
+      "basis": "CDR-H3 only",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.typhi-01.lora_vs_ridge_3_mer_cross_fitted_same_folds.delta_hi": {
+      "value": "-0.063",
+      "basis": "CDR-H3 only",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.typhi-01.lora_vs_ridge_3_mer_cross_fitted_same_folds.delta_lo": {
+      "value": "-0.281",
+      "basis": "CDR-H3 only",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.typhi-01.lora_vs_ridge_3_mer_cross_fitted_same_folds.delta_vs_lora": {
+      "value": "-0.173",
+      "basis": "CDR-H3 only",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.typhi-01.max_label_diff": {
+      "value": "0.301",
+      "basis": "CDR-H3",
+      "row_set": "typhi-01 training pool vs evaluation pool",
+      "artifact": "results/kydab/kydab_pool_parity.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_pool_parity.py"
+    },
+    "kydab.typhi-01.random.rho": {
+      "value": "-0.001",
+      "basis": "CDR-H3 only",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.typhi-01.ridge_3_mer_cross_fitted_same_folds.rho": {
+      "value": "0.348",
+      "basis": "CDR-H3 only",
+      "row_set": "typhi-01, n = 365 unique CDR-H3",
+      "artifact": "results/kydab/kydab_finetune_eval.csv",
+      "aggregate": "cell",
+      "script": "experiments/e6_kydab_finetune.py"
+    },
+    "kydab.typhi-01.train_only": {
+      "value": "9",
+      "basis": "CDR-H3",
+      "row_set": "typhi-01 training pool vs evaluation pool",
+      "artifact": "results/kydab/kydab_pool_parity.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_pool_parity.py"
+    },
+    "kydab_eval_per_antigen.ablang2_pll_malaria_csp_01.ci_hi": {
+      "value": "0.658",
+      "basis": "full heavy chain",
+      "row_set": "per antigen: ablang2_pll, malaria-csp-01",
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_eval.py"
+    },
+    "kydab_eval_per_antigen.antiberty_pll_pertussis.ci_hi": {
+      "value": "0.051",
+      "basis": "full heavy chain",
+      "row_set": "per antigen: antiberty_pll, pertussis",
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_eval.py"
+    },
+    "kydab_eval_per_antigen.cdrh3_length_malaria_csp_01.rho": {
+      "value": "-0.614",
+      "basis": "full heavy chain",
+      "row_set": "per antigen: cdrh3_length, malaria-csp-01",
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_eval.py"
+    },
+    "kydab_eval_per_antigen.cdrh3_length_malaria_csp_02.rho": {
+      "value": "0.340",
+      "basis": "full heavy chain",
+      "row_set": "per antigen: cdrh3_length, malaria-csp-02",
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_eval.py"
+    },
+    "kydab_eval_per_antigen.cdrh3_length_pertussis.rho": {
+      "value": "-0.031",
+      "basis": "full heavy chain",
+      "row_set": "per antigen: cdrh3_length, pertussis",
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_eval.py"
+    },
+    "kydab_eval_per_antigen.cdrh3_length_typhi_01.rho": {
+      "value": "-0.006",
+      "basis": "full heavy chain",
+      "row_set": "per antigen: cdrh3_length, typhi-01",
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_eval.py"
+    },
+    "kydab_eval_per_antigen.esm2_pll_pertussis.ci_hi": {
+      "value": "0.115",
+      "basis": "full heavy chain",
+      "row_set": "per antigen: esm2_pll, pertussis",
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_eval.py"
+    },
+    "kydab_eval_per_antigen.random_malaria_csp_01.rho": {
+      "value": "0.133",
+      "basis": "full heavy chain",
+      "row_set": "per antigen: random, malaria-csp-01",
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_eval.py"
+    },
+    "kydab_eval_per_antigen.random_malaria_csp_02.rho": {
+      "value": "0.077",
+      "basis": "full heavy chain",
+      "row_set": "per antigen: random, malaria-csp-02",
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_eval.py"
+    },
+    "kydab_eval_per_antigen.random_pertussis.rho": {
+      "value": "-0.014",
+      "basis": "full heavy chain",
+      "row_set": "per antigen: random, pertussis",
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_eval.py"
+    },
+    "kydab_eval_per_antigen.vh_length_malaria_csp_02.rho": {
+      "value": "0.181",
+      "basis": "full heavy chain",
+      "row_set": "per antigen: vh_length, malaria-csp-02",
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_eval.py"
+    },
+    "kydab_eval_per_antigen.vh_length_pertussis.ci_hi": {
+      "value": "0.087",
+      "basis": "full heavy chain",
+      "row_set": "per antigen: vh_length, pertussis",
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_eval.py"
+    },
+    "kydab_eval_per_antigen.vh_length_pertussis.rho": {
+      "value": "-0.012",
+      "basis": "full heavy chain",
+      "row_set": "per antigen: vh_length, pertussis",
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_eval.py"
+    },
+    "kydab_eval_per_antigen.vh_length_typhi_01.rho": {
+      "value": "0.001",
+      "basis": "full heavy chain",
+      "row_set": "per antigen: vh_length, typhi-01",
+      "artifact": "results/kydab/kydab_eval_per_antigen.csv",
+      "aggregate": "cell",
+      "script": "experiments/kydab_eval.py"
+    },
+    "mason.delong.se_max": {
+      "value": "0.008",
+      "basis": "mason test split",
+      "row_set": "the two cheap-encoding comparisons, random and distance splits",
+      "artifact": "results/mason/mason_finetune_delong.csv, results/mason/mason_finetune_delong_distance.csv",
+      "aggregate": "max",
+      "script": "training/finetune_cv.py + the arm's DeLong comparison"
+    },
+    "mason.delong.se_min": {
+      "value": "0.004",
+      "basis": "mason test split",
+      "row_set": "the two cheap-encoding comparisons, random and distance splits",
+      "artifact": "results/mason/mason_finetune_delong.csv, results/mason/mason_finetune_delong_distance.csv",
+      "aggregate": "min",
+      "script": "training/finetune_cv.py + the arm's DeLong comparison"
+    }
+  }
+}
