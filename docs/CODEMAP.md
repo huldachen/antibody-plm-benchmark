@@ -43,9 +43,15 @@ choices they make you state.
 
 ## 3. Keeping it honest — the guards 🔒
 
-Seven checks. **Three now ship in `tools/` and run in CI on every push**; four
-remain private because they compare the published tree against an unpublished
-record and cannot be reproduced from a clone. All are standard-library only, so
+Five checks. **Three ship in `tools/` and run in CI on every push**; two remain
+private because they compare the published tree against an unpublished record
+and cannot be reproduced from a clone.
+
+It was seven until 2026-12-15, when `check_se_ranges.py` and
+`check_kydab_parity.py` were absorbed into the number registry. Each pinned one
+prose sentence to its artifact, which is what `docs/numbers.json` does
+generically; folding them cost nothing and the registry gained multi-artifact
+reads, membership filters, min/max/ratio aggregation and `cited_context`. All are standard-library only, so
 CI needs nothing but an interpreter.
 
 The three that ship are the ones whose result a reader can reproduce. That is the
@@ -58,8 +64,6 @@ whole selection criterion: a check nobody can run is a claim, not a check.
 | `check_public_safety.py` | No source measurements, no KyDab sequences, no absolute paths, no identity leaks in the public tree. | no |
 | `check_markdown_claims.py` | Numeric consistency across markdown, public/private claim parity, layout counts, and no dangling path references. | no |
 | `tools/check_script_imports.py` | Runnable scripts set `sys.path` before first-party imports, and every first-party import names a module the tree actually contains. | **ships + CI** |
-| `check_se_ranges.py` | One prose range is the artifact's own. | no |
-| `check_kydab_parity.py` | The KyDab pool-parity paragraph is the artifact's own. | no |
 
 ---
 

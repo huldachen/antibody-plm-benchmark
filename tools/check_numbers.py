@@ -15,11 +15,17 @@ three things:
 3. **Notice.** Report numbers that appear in prose but are registered nowhere.
    A notice, not a failure -- see the registry's own comment on why.
 
-Known limit of check 2: it asks whether `display` occurs anywhere in the cited
-file, not whether a particular sentence is right. `0.900` occurs three times in
-README.md, so editing one table cell is not caught. It catches a value being
-retired across a file, which is the p = 0.995 failure; it does not catch a typo
-in one of several identical-looking cells.
+Check 2 asks whether `display` occurs anywhere in the cited file, which is
+sufficient for a distinctive value and vacuous for a common one. `0.011` occurs
+three times in the README -- once in the claim and twice by coincidence -- and a
+one-digit display like `9` occurs sixty times. For those, `cited_context` pins the
+surrounding phrase instead, which is what the two sentence-pin guards absorbed
+here used to do. The guard refuses a context that does not itself contain the
+derived value, so a context cannot drift away from the number it frames.
+
+An entry whose display is shorter than four characters and which has no
+`cited_context` is reported as an unverifiable citation rather than silently
+passing.
 
 Why this exists, in one line each: p = 0.995 survived in three places after the
 value changed; three different ratios were all written "1.4x" or "1.5x"; a
@@ -46,6 +52,11 @@ import sys
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REGISTRY = os.path.join("docs", "numbers.json")
 
+
+def _is_public_tree(root: str) -> bool:
+    """Is this the published tree? Decided by the absence of `lab_notebook/`."""
+    return not os.path.isdir(os.path.join(root, "lab_notebook"))
+
 #: Prose uses a typographic minus (U+2212); artifacts and this registry use
 #: ASCII. Normalise before any comparison -- the first run of this guard reported
 #: three false failures for exactly this reason.
@@ -53,8 +64,15 @@ MINUS = "\u2212"
 
 
 def norm(text: str) -> str:
-    """Normalise typographic minus to ASCII so prose and artifacts compare."""
-    return text.replace(MINUS, "-")
+    """Normalise prose for comparison: ASCII minus, and whitespace collapsed.
+
+    Collapsing whitespace matters more than it looks. Markdown wraps, so a
+    claim like "standard errors are 0.011-0.027" sits across a line break in the
+    source. Without this, a `cited_context` spanning a wrap never matches and
+    the guard reports a correct sentence as missing -- which it did, on the first
+    run after contexts were introduced.
+    """
+    return re.sub(r"\s+", " ", text.replace(MINUS, "-"))
 
 
 #: Prose numbers worth noticing: 3+ significant digits, or a p-value.
@@ -63,39 +81,113 @@ PROSE_NUMBER = re.compile(r"(?<![\w.])([+-]?\d+\.\d{2,})(?![\w])")
 SCAN = ("README.md",)
 
 
-def derive(root: str, entry: dict) -> tuple[str, str]:
-    """Read one registered number out of its artifact.
+def _rows(root: str, entry: dict) -> tuple[list[dict], str]:
+    """Load and filter the rows an entry points at.
+
+    Supports one artifact or several. `select` matches a column exactly;
+    `select_any` matches membership in a list, which is how a range over several
+    named comparisons is expressed.
 
     Parameters
     ----------
     root : str
         Repository root.
     entry : dict
-        Registry entry with `artifact`, `select`, `column` and `fmt`.
+        Registry entry.
+
+    Returns
+    -------
+    tuple of (list of dict, str)
+        (matching rows, error message). Exactly one is non-empty.
+    """
+    paths = entry.get("artifacts") or [entry["artifact"]]
+    rows: list[dict] = []
+    for rel in paths:
+        path = os.path.join(root, rel)
+        if not os.path.exists(path):
+            return [], f"artifact missing: {rel}"
+        with io.open(path, encoding="utf-8", newline="") as fh:
+            rows += list(csv.DictReader(fh))
+    for k, v in entry.get("select", {}).items():
+        rows = [r for r in rows if str(r.get(k, "")) == v]
+    for k, allowed in entry.get("select_any", {}).items():
+        rows = [r for r in rows if str(r.get(k, "")) in allowed]
+    if not rows:
+        return [], f"selector matched no rows: {entry.get('select', {})} " \
+                   f"{entry.get('select_any', {})} in {', '.join(paths)}"
+    return rows, ""
+
+
+def derive(root: str, entry: dict) -> tuple[str, str]:
+    """Read one registered number out of its artifact.
+
+    Five aggregations, which between them cover everything this project quotes:
+
+    * ``cell`` (default) -- one row, one column. The selector must match exactly
+      one row, so a fan-out is an error rather than a silent first-match.
+    * ``min`` / ``max`` -- over every matching row, which is how a quoted range
+      over several named comparisons is checked.
+    * ``ratio_pct`` -- ``100 * a / b`` from two columns of one row, for the
+      "6.0% of labels differ" class of claim.
+    * ``count`` -- how many rows matched.
+
+    Parameters
+    ----------
+    root : str
+        Repository root.
+    entry : dict
+        Registry entry with `artifact`/`artifacts`, a selector, `column`,
+        `fmt`, and optionally `aggregate`.
 
     Returns
     -------
     tuple of (str, str)
         (formatted value, error message). Exactly one is non-empty.
     """
-    path = os.path.join(root, entry["artifact"])
-    if not os.path.exists(path):
-        return "", f"artifact missing: {entry['artifact']}"
-    with io.open(path, encoding="utf-8", newline="") as fh:
-        rows = list(csv.DictReader(fh))
-    sel = entry["select"]
-    hits = [r for r in rows if all(str(r.get(k, "")) == v for k, v in sel.items())]
-    if len(hits) != 1:
-        return "", (f"selector matched {len(hits)} rows, expected exactly 1: "
-                    f"{sel} in {entry['artifact']}")
-    raw = hits[0].get(entry["column"], "")
-    if raw in ("", None):
-        return "", f"column {entry['column']!r} is empty in the selected row"
-    try:
-        val = float(raw)
-    except ValueError:
-        return "", f"column {entry['column']!r} is not numeric: {raw!r}"
-    return format(val, entry["fmt"]), ""
+    rows, err = _rows(root, entry)
+    if err:
+        return "", err
+    how = entry.get("aggregate", "cell")
+
+    if how == "count":
+        return format(float(len(rows)), entry["fmt"]), ""
+
+    if how == "ratio_pct":
+        num, den = entry["column"]
+        if len(rows) != 1:
+            return "", f"ratio_pct needs exactly 1 row, selector matched {len(rows)}"
+        try:
+            a, b = float(rows[0][num]), float(rows[0][den])
+        except (ValueError, KeyError) as exc:
+            return "", f"ratio_pct could not read {num}/{den}: {exc}"
+        if b == 0:
+            return "", f"ratio_pct denominator {den} is zero"
+        return format(100.0 * a / b, entry["fmt"]), ""
+
+    col = entry["column"]
+    vals: list[float] = []
+    for r in rows:
+        raw = r.get(col, "")
+        if raw in ("", None):
+            continue
+        try:
+            vals.append(float(raw))
+        except ValueError:
+            return "", f"column {col!r} is not numeric: {raw!r}"
+    if not vals:
+        return "", f"column {col!r} is empty in every matching row"
+
+    if how == "cell":
+        if len(rows) != 1:
+            return "", (f"selector matched {len(rows)} rows, expected exactly 1: "
+                        f"{entry.get('select', {})} in "
+                        f"{', '.join(entry.get('artifacts') or [entry['artifact']])}")
+        return format(vals[0], entry["fmt"]), ""
+    if how == "min":
+        return format(min(vals), entry["fmt"]), ""
+    if how == "max":
+        return format(max(vals), entry["fmt"]), ""
+    return "", f"unknown aggregate {how!r}"
 
 
 def main() -> int:
@@ -109,6 +201,7 @@ def main() -> int:
         registry = json.load(fh)
     numbers = registry.get("numbers", {})
 
+    is_public = _is_public_tree(root)
     problems = 0
     registered_displays: set[str] = set()
     for key, entry in sorted(numbers.items()):
@@ -143,13 +236,38 @@ def main() -> int:
         if bad_alt:
             continue
 
+        context = entry.get("cited_context")
+        # A count the prose spells out ("nine") cannot contain its own digit, so
+        # the entry names the word form and the context is checked against that.
+        in_prose = entry.get("display_in_prose", want)
+        if context and norm(str(in_prose).lstrip("+")) not in norm(context):
+            print(f"[error] {key}: cited_context does not contain {want} -- a "
+                  f"context that omits its own number pins nothing")
+            problems += 1
+            continue
+        if not context and len(want.lstrip("+-")) < 4 and entry.get("cited_in"):
+            print(f"[error] {key}: display {want!r} is too short for a substring "
+                  f"check; add cited_context or drop cited_in")
+            problems += 1
+            continue
+
+        # Some claims live only in the maintainer's record: the published README
+        # was cut to key results, so it does not state the KyDab pool-parity
+        # paragraph or the standard-error range at all. Their derivation is still
+        # checked in both trees; only the citation is private.
+        if entry.get("tree") == "private" and is_public:
+            continue
+
         missing = []
         for rel in entry.get("cited_in", []):
             p = os.path.join(root, rel)
             if not os.path.exists(p):
                 continue
             body = norm(io.open(p, encoding="utf-8").read())
-            if not any(norm(a.lstrip("+")) in body for a in accept):
+            if context:
+                if norm(context) not in body:
+                    missing.append(f"{rel} (context)")
+            elif not any(norm(a.lstrip("+")) in body for a in accept):
                 missing.append(rel)
         if missing:
             print(f"[error] {key}: {want} no longer appears in "

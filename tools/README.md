@@ -11,11 +11,13 @@ python tools/check_script_imports.py .    # every first-party import names a mod
 They are standard-library only — no project environment, no pandas — so CI needs
 nothing but a Python interpreter.
 
-**What they do not cover.** Four further checks run from the maintainer's private
+**What they do not cover.** Two further checks run from the maintainer's private
 working tree because they compare the published tree against an unpublished
-record: public/private claim parity, source-measurement and identity safety at
-promotion time, and two prose-to-artifact pins. Those are described in
-`docs/CODEMAP.md` §3. The three here are the ones whose result a reader can
+record: public/private claim parity, and source-measurement and identity safety
+at promotion time. Those are described in `docs/CODEMAP.md` §3. There were four
+until 2026-12-15, when two single-sentence pins were absorbed into
+`check_numbers.py` — `docs/numbers.json` now expresses what they checked, via
+`cited_context` and min/max aggregation over several artifacts. The three here are the ones whose result a reader can
 reproduce, which is why these are the three that ship.
 
 **Tree classification.** `check_data_provenance.py` and the private safety check

@@ -367,10 +367,269 @@
       "cited_in": [
         "paper/discussion.md"
       ]
+    },
+    "absci.delong.se_min": {
+      "artifacts": [
+        "results/absci/absci_finetune_delong.csv",
+        "results/absci/absci_finetune_delong_distance.csv"
+      ],
+      "select_any": {
+        "comparison": [
+          "LoRA vs LR(one-hot)",
+          "LoRA vs MLP(128) one-hot"
+        ]
+      },
+      "column": "se_delta",
+      "aggregate": "min",
+      "display": "0.011",
+      "fmt": ".3f",
+      "script": "training/finetune_cv.py + the arm's DeLong comparison",
+      "row_set": "the two cheap-encoding comparisons, random and distance splits",
+      "basis": "absci test split",
+      "note": "Half of the quoted standard-error range. MutCount is excluded deliberately: the sentence is about resolving the gap to a cheap-encoding baseline, and MutCount's much larger SE would swamp the range. Absorbed from check_se_ranges.py on 2026-12-15.",
+      "cited_in": [
+        "README.md"
+      ],
+      "cited_context": "standard errors are 0.011–0.027 rather than 0.004–0.008",
+      "tree": "private"
+    },
+    "absci.delong.se_max": {
+      "artifacts": [
+        "results/absci/absci_finetune_delong.csv",
+        "results/absci/absci_finetune_delong_distance.csv"
+      ],
+      "select_any": {
+        "comparison": [
+          "LoRA vs LR(one-hot)",
+          "LoRA vs MLP(128) one-hot"
+        ]
+      },
+      "column": "se_delta",
+      "aggregate": "max",
+      "display": "0.027",
+      "fmt": ".3f",
+      "script": "training/finetune_cv.py + the arm's DeLong comparison",
+      "row_set": "the two cheap-encoding comparisons, random and distance splits",
+      "basis": "absci test split",
+      "note": "Half of the quoted standard-error range. MutCount is excluded deliberately: the sentence is about resolving the gap to a cheap-encoding baseline, and MutCount's much larger SE would swamp the range. Absorbed from check_se_ranges.py on 2026-12-15.",
+      "cited_in": [
+        "README.md"
+      ],
+      "cited_context": "standard errors are 0.011–0.027 rather than 0.004–0.008",
+      "tree": "private"
+    },
+    "mason.delong.se_min": {
+      "artifacts": [
+        "results/mason/mason_finetune_delong.csv",
+        "results/mason/mason_finetune_delong_distance.csv"
+      ],
+      "select_any": {
+        "comparison": [
+          "LoRA vs LR(one-hot)",
+          "LoRA vs MLP(128) one-hot"
+        ]
+      },
+      "column": "se_delta",
+      "aggregate": "min",
+      "display": "0.004",
+      "fmt": ".3f",
+      "script": "training/finetune_cv.py + the arm's DeLong comparison",
+      "row_set": "the two cheap-encoding comparisons, random and distance splits",
+      "basis": "mason test split",
+      "note": "Half of the quoted standard-error range. MutCount is excluded deliberately: the sentence is about resolving the gap to a cheap-encoding baseline, and MutCount's much larger SE would swamp the range. Absorbed from check_se_ranges.py on 2026-12-15.",
+      "cited_in": [
+        "README.md"
+      ],
+      "cited_context": "standard errors are 0.011–0.027 rather than 0.004–0.008",
+      "tree": "private"
+    },
+    "mason.delong.se_max": {
+      "artifacts": [
+        "results/mason/mason_finetune_delong.csv",
+        "results/mason/mason_finetune_delong_distance.csv"
+      ],
+      "select_any": {
+        "comparison": [
+          "LoRA vs LR(one-hot)",
+          "LoRA vs MLP(128) one-hot"
+        ]
+      },
+      "column": "se_delta",
+      "aggregate": "max",
+      "display": "0.008",
+      "fmt": ".3f",
+      "script": "training/finetune_cv.py + the arm's DeLong comparison",
+      "row_set": "the two cheap-encoding comparisons, random and distance splits",
+      "basis": "mason test split",
+      "note": "Half of the quoted standard-error range. MutCount is excluded deliberately: the sentence is about resolving the gap to a cheap-encoding baseline, and MutCount's much larger SE would swamp the range. Absorbed from check_se_ranges.py on 2026-12-15.",
+      "cited_in": [
+        "README.md"
+      ],
+      "cited_context": "standard errors are 0.011–0.027 rather than 0.004–0.008",
+      "tree": "private"
+    },
+    "kydab.typhi-01.train_only": {
+      "artifact": "results/kydab/kydab_pool_parity.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "quantity": "pool_sizes"
+      },
+      "script": "experiments/kydab_pool_parity.py",
+      "row_set": "typhi-01 training pool vs evaluation pool",
+      "basis": "CDR-H3",
+      "note": "Absorbed from check_kydab_parity.py on 2026-12-15. The prose writes the count as a word, so cited_context pins the phrase and the derivation checks the digit; a one-character display cannot be substring-checked.",
+      "cited_in": [
+        "README.md"
+      ],
+      "column": "n_train_only",
+      "display": "9",
+      "fmt": ".0f",
+      "cited_context": "so nine typhi-01 antibodies",
+      "display_in_prose": "nine",
+      "tree": "private"
+    },
+    "kydab.typhi-01.labels_differ_pct": {
+      "artifact": "results/kydab/kydab_pool_parity.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "quantity": "pool_sizes"
+      },
+      "script": "experiments/kydab_pool_parity.py",
+      "row_set": "typhi-01 training pool vs evaluation pool",
+      "basis": "CDR-H3",
+      "note": "Absorbed from check_kydab_parity.py on 2026-12-15.",
+      "cited_in": [
+        "README.md"
+      ],
+      "column": [
+        "n_labels_differ",
+        "n_eval"
+      ],
+      "aggregate": "ratio_pct",
+      "display": "6.0",
+      "fmt": ".1f",
+      "cited_context": "so 6.0% of typhi-01 and 18.2% of pertussis labels differ",
+      "tree": "private"
+    },
+    "kydab.typhi-01.max_label_diff": {
+      "artifact": "results/kydab/kydab_pool_parity.csv",
+      "select": {
+        "antigen": "typhi-01",
+        "quantity": "pool_sizes"
+      },
+      "script": "experiments/kydab_pool_parity.py",
+      "row_set": "typhi-01 training pool vs evaluation pool",
+      "basis": "CDR-H3",
+      "note": "Absorbed from check_kydab_parity.py on 2026-12-15.",
+      "cited_in": [
+        "README.md"
+      ],
+      "column": "max_abs_label_diff",
+      "display": "0.301",
+      "fmt": ".3f",
+      "tree": "private"
+    },
+    "kydab.pertussis.train_only": {
+      "artifact": "results/kydab/kydab_pool_parity.csv",
+      "select": {
+        "antigen": "pertussis",
+        "quantity": "pool_sizes"
+      },
+      "script": "experiments/kydab_pool_parity.py",
+      "row_set": "pertussis training pool vs evaluation pool",
+      "basis": "CDR-H3",
+      "note": "Absorbed from check_kydab_parity.py on 2026-12-15. The prose writes the count as a word, so cited_context pins the phrase and the derivation checks the digit; a one-character display cannot be substring-checked.",
+      "cited_in": [
+        "README.md"
+      ],
+      "column": "n_train_only",
+      "display": "1",
+      "fmt": ".0f",
+      "cited_context": "and one pertussis antibody were trained on and never scored",
+      "display_in_prose": "one",
+      "tree": "private"
+    },
+    "kydab.pertussis.labels_differ_pct": {
+      "artifact": "results/kydab/kydab_pool_parity.csv",
+      "select": {
+        "antigen": "pertussis",
+        "quantity": "pool_sizes"
+      },
+      "script": "experiments/kydab_pool_parity.py",
+      "row_set": "pertussis training pool vs evaluation pool",
+      "basis": "CDR-H3",
+      "note": "Absorbed from check_kydab_parity.py on 2026-12-15.",
+      "cited_in": [
+        "README.md"
+      ],
+      "column": [
+        "n_labels_differ",
+        "n_eval"
+      ],
+      "aggregate": "ratio_pct",
+      "display": "18.2",
+      "fmt": ".1f",
+      "cited_context": "so 6.0% of typhi-01 and 18.2% of pertussis labels differ",
+      "tree": "private"
+    },
+    "kydab.pertussis.max_label_diff": {
+      "artifact": "results/kydab/kydab_pool_parity.csv",
+      "select": {
+        "antigen": "pertussis",
+        "quantity": "pool_sizes"
+      },
+      "script": "experiments/kydab_pool_parity.py",
+      "row_set": "pertussis training pool vs evaluation pool",
+      "basis": "CDR-H3",
+      "note": "Absorbed from check_kydab_parity.py on 2026-12-15.",
+      "cited_in": [
+        "README.md"
+      ],
+      "column": "max_abs_label_diff",
+      "display": "0.906",
+      "fmt": ".3f",
+      "tree": "private"
+    },
+    "kydab.affinity_median_dropped": {
+      "artifact": "results/kydab/kydab_pool_parity.csv",
+      "select": {
+        "antigen": "ALL",
+        "quantity": "affinity_median_dropped"
+      },
+      "column": "median_affinity",
+      "display": "9.02",
+      "fmt": ".2f",
+      "script": "experiments/kydab_pool_parity.py",
+      "row_set": "dropped antibodies, all antigens",
+      "basis": "group median",
+      "note": "The two medians are equal, which is the point: the dropped antibodies are not affinity-biased. Absorbed from check_kydab_parity.py on 2026-12-15.",
+      "cited_in": [
+        "README.md"
+      ],
+      "tree": "private"
+    },
+    "kydab.affinity_median_kept": {
+      "artifact": "results/kydab/kydab_pool_parity.csv",
+      "select": {
+        "antigen": "ALL",
+        "quantity": "affinity_median_kept"
+      },
+      "column": "median_affinity",
+      "display": "9.02",
+      "fmt": ".2f",
+      "script": "experiments/kydab_pool_parity.py",
+      "row_set": "kept antibodies, all antigens",
+      "basis": "group median",
+      "note": "The two medians are equal, which is the point: the dropped antibodies are not affinity-biased. Absorbed from check_kydab_parity.py on 2026-12-15.",
+      "cited_in": [
+        "README.md"
+      ],
+      "tree": "private"
     }
   },
   "growth_path": [
-    "Subsume check_se_ranges.py and check_kydab_parity.py: each is this idea hard-coded for one sentence. Both currently pass, so they are left alone until the registry has proven itself; folding them in takes the guard count from six to five while covering more.",
+    "DONE 2026-12-15: check_se_ranges.py and check_kydab_parity.py are absorbed. derive() grew multi-artifact reads, select_any membership filters, and min/max/ratio_pct/count aggregation to express what they checked. Seven guards became five.",
+    "Entries marked tree=private are cited only in the maintainer's README; the published one was cut to key results and does not make those claims. Derivation is checked in both trees, citation only where the claim exists.",
     "Register the KyDab arm (LoRA +0.175 vs ridge 3-mer +0.348 on typhi-01, n=365) once that section is promoted out of Future Work.",
     "Register figure and talk numbers, which is where p = 0.995 survived longest. Those live outside the repo, so cited_in cannot reach them; the registry can at best print them for manual sweep.",
     "Turn the unregistered-number notice into a failure, once coverage is high enough that the list is short.",

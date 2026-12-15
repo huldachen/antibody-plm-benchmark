@@ -151,10 +151,10 @@ believe something happened.
 
 ## Adopting the guards
 
-`lab_notebook/tools/` holds seven pre-commit checks. They are **not packaged**
-and are coupled to this repository's layout — five of seven hardcode dataset
-names — so treat them as patterns rather than dependencies. Two are already
-generic and worth lifting directly:
+Three checks ship in `tools/` and run in CI on every push; you can run them on a
+clone with no environment at all. Two more stay in the maintainer's private tree
+because they compare this repository against an unpublished record. The two worth
+lifting into your own project are both standard-library only:
 
 | guard | what it enforces |
 |---|---|

@@ -47,7 +47,7 @@ no environment. [`docs/numbers.json`](docs/numbers.json) maps each published
 number to the CSV and row it came from; [`data/provenance.json`](data/provenance.json)
 records what may be republished per dataset.
 
-Four further checks run from the maintainer's private tree, because they compare
+Two further checks run from the maintainer's private tree, because they compare
 this repository against an unpublished record — claim parity, promotion-time
 safety, and two prose-to-artifact pins. They are described in
 [`docs/CODEMAP.md`](docs/CODEMAP.md) §3 and you cannot reproduce them from a
