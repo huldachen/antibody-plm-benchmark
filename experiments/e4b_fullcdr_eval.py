@@ -18,7 +18,7 @@ import sys
 
 import numpy as np
 import pandas as pd
-from scipy.stats import rankdata, pearsonr, spearmanr
+from scipy.stats import spearmanr
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components
 

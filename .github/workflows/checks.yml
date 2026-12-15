@@ -18,6 +18,11 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Lint (rules that catch mistakes, not style)
+        run: |
+          pip install ruff==0.17.7 --quiet
+          ruff check .
+
       - name: Every registered number re-derives from its artifact
         run: python tools/check_numbers.py .
 

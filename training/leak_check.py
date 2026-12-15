@@ -283,7 +283,7 @@ def main() -> int:
     print(f"       {res_oh}")
 
     # ---- 5. MLP on one-hot CDR-H3 (non-linear baseline) ----
-    print(f"\n[check 5] MLP(128) on one-hot CDR-H3 (non-linear baseline)")
+    print("\n[check 5] MLP(128) on one-hot CDR-H3 (non-linear baseline)")
     mlp = MLPClassifier(
         hidden_layer_sizes=(128,),
         activation="relu",

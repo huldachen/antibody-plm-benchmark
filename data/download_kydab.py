@@ -248,12 +248,12 @@ def process_kydab() -> pd.DataFrame:
 
     print(f"\n  Combined dataset saved: {out_path}")
     print(f"  Total rows: {len(df)}")
-    print(f"\n  Per-project counts:")
+    print("\n  Per-project counts:")
     print(df["project"].value_counts().to_string())
-    print(f"\n  KD (nM) summary:")
+    print("\n  KD (nM) summary:")
     print(df["KD_nM"].describe().to_string())
     if "heavy_cdr3" in df.columns:
-        print(f"\n  Heavy CDR-H3 length distribution (top 10):")
+        print("\n  Heavy CDR-H3 length distribution (top 10):")
         print(df["heavy_cdr3"].str.len().value_counts().sort_index().head(10).to_string())
     return df
 

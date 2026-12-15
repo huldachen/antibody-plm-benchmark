@@ -8,12 +8,12 @@ Secondary metrics: AUC-ROC (for binary classification), calibration.
 
 from __future__ import annotations
 
-from typing import Iterable, Sequence
+from typing import Sequence
 
 import numpy as np
 import pandas as pd
 from scipy import stats
-from sklearn.metrics import roc_auc_score, average_precision_score, f1_score
+from sklearn.metrics import roc_auc_score, average_precision_score
 
 
 def spearman_correlation(predicted: Sequence[float],
@@ -443,5 +443,5 @@ if __name__ == "__main__":
         df, "score", position_col="region",
         fitness_col="fitness", label_col="label"
     )
-    print(f"\nStratified results:")
+    print("\nStratified results:")
     print(stratified.to_string(index=False))

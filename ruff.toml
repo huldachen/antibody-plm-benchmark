@@ -14,7 +14,26 @@ select = ["E4", "E7", "E9", "F", "B", "PLE"]
 # differ, and the scored CSVs carry a SameLength column for exactly that reason.
 # strict=True would be unreachable, and 24 findings that are all fine teach
 # people to skim the output.
-ignore = ["B905"]
+ignore = [
+  "B905",
+  # Still outstanding. These are in `ignore` rather than left failing so that
+  # `ruff check .` is a gate that currently passes and can only get stricter:
+  # clearing a category means deleting its line here, which is a small reviewable
+  # commit. Counts are from 2026-12-15.
+  "E702",   # 26x  a = 1; b = 2  in plotting and summary code
+  "E701",   #  2x  one-line if
+  "B007",   # 12x  loop variable not used in the body
+  "B028",   #  4x  warnings.warn without stacklevel
+  "E712",   #  2x  == True on a pandas boolean column, where it is not redundant
+  "E731",   #  1x  a named lambda
+  "B904",   #  1x  raise inside except without `from`
+  "B023",   #  4x  closure over a loop variable -- all four verified safe: each
+            #      lambda is consumed inside the iteration that binds it, and the
+            #      one in e2i_fullcdr_recheck.py was checked by recomputing
+            #      full_cdr_mutation_count against a closure-free version over all
+            #      1,855 rows (identical). Kept listed because the rule is worth
+            #      re-running whenever those loops are edited.
+]
 
 [lint.per-file-ignores]
 # Runnable scripts set sys.path before importing first-party modules. That is the

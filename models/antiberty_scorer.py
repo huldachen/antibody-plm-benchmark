@@ -26,13 +26,13 @@ except ImportError:
     TORCH_AVAILABLE = False
 
 try:
-    from antiberty import AntiBERTyRunner
+    from antiberty import AntiBERTyRunner  # noqa: F401  availability probe
     ANTIBERTY_AVAILABLE = True
 except ImportError:
     ANTIBERTY_AVAILABLE = False
 
 try:
-    from transformers import AutoTokenizer, AutoModelForMaskedLM
+    from transformers import AutoTokenizer, AutoModelForMaskedLM  # noqa: F401  probe
     TRANSFORMERS_AVAILABLE = True
 except ImportError:
     TRANSFORMERS_AVAILABLE = False

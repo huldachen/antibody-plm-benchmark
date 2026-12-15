@@ -153,7 +153,7 @@ def score_esm2(df, cfg):
         try:
             score = scorer.score_variant(row[seq_col], wt_cdr_h3=wt_seq)
             scores.append(score)
-        except Exception as e:
+        except Exception:
             scores.append(np.nan)
         if (i + 1) % 10 == 0 or (i + 1) == n:
             elapsed = time.time() - t0
@@ -230,7 +230,7 @@ def score_antiberty(df, cfg):
         try:
             score = scorer.score_variant(row[seq_col], wt_cdr_h3=wt_seq)
             scores.append(score)
-        except Exception as e:
+        except Exception:
             scores.append(np.nan)
         if (i + 1) % 10 == 0 or (i + 1) == n:
             elapsed = time.time() - t0

@@ -29,7 +29,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from scipy.stats import spearmanr, rankdata, pearsonr
+from scipy.stats import spearmanr
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import StratifiedShuffleSplit
 
@@ -73,7 +73,7 @@ from evaluation.metrics import partial_spearman  # noqa: E402
 
 from experiments.absci_fewshot_common import one_hot, ridge_scorer  # noqa: E402
 from evaluation.improver_metrics import (  # noqa: E402
-    improver_mask, near_improver_mask, beat_parent_enrichment,
+    near_improver_mask, beat_parent_enrichment,
 )
 
 SCORED = result_path("absci_all_scored.csv")

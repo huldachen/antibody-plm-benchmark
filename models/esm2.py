@@ -13,7 +13,7 @@ Masked Marginal Scoring (the standard for fitness prediction):
 
 import pandas as pd
 import numpy as np
-from typing import Optional, Union, Dict
+from typing import Optional
 import warnings
 
 try:

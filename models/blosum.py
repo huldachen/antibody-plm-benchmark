@@ -17,7 +17,6 @@ Key distinction (per briefing):
 """
 
 import numpy as np
-import pandas as pd
 
 # ---------------------------------------------------------------------------
 # BLOSUM62 matrix (standard 20 amino acids)

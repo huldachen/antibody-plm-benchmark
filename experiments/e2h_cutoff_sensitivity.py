@@ -27,7 +27,7 @@ from evaluation.improver_metrics import (  # noqa: E402
     beat_parent_enrichment, near_improver_mask,
 )
 from evaluation.lowN_protocol import (  # noqa: E402
-    fixed_eval_split, run_learning_curve_fixed, summarize,
+    run_learning_curve_fixed, summarize,
 )
 
 OUT_CSV = result_path("absci_sensitivity.csv")

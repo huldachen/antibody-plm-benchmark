@@ -264,7 +264,7 @@ def scorer_ablang_pll(df: pd.DataFrame, device: str = "auto") -> pd.Series:
     import ablang as ab
     import torch
 
-    print(f"[ablang_pll] loading ablang heavy")
+    print("[ablang_pll] loading ablang heavy")
     model = ab.pretrained("heavy")
     model.freeze()
 

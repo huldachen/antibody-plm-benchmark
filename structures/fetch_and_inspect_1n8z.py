@@ -15,7 +15,6 @@ Outputs:
 """
 
 import os
-import sys
 import urllib.request
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -50,7 +49,7 @@ def main() -> None:
     parser = PDBParser(QUIET=True)
     model = parser.get_structure("1n8z", PDB_PATH)[0]
 
-    print(f"\n1N8Z chains (model 0):")
+    print("\n1N8Z chains (model 0):")
     chain_seqs = {}
     for chain in model:
         residues = [r for r in chain if is_aa(r, standard=True)]
@@ -68,7 +67,7 @@ def main() -> None:
                   f"PDB residues {first.id[1]}-{last.id[1]} "
                   f"({first.resname}{first.id[1]} .. {last.resname}{last.id[1]})")
     # Heuristic chain roles.
-    print(f"\nChain-role heuristic (by length):")
+    print("\nChain-role heuristic (by length):")
     for cid, (residues, seq) in sorted(chain_seqs.items(),
                                        key=lambda kv: -len(kv[1][0])):
         role = ("HER2 antigen (long)" if len(residues) > 300

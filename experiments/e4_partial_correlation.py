@@ -16,9 +16,8 @@ Output: results/absci_e4_partial_corr.csv, stdout.
 import os
 import sys
 
-import numpy as np
 import pandas as pd
-from scipy.stats import rankdata, pearsonr, spearmanr
+from scipy.stats import spearmanr
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT_ROOT)

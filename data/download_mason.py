@@ -148,7 +148,7 @@ def process_mason():
           f"{((df['CountPos']>0) & (df['CountNeg']>0)).sum()}")
 
     # Summary stats
-    print(f"\n  Mutation distance distribution:")
+    print("\n  Mutation distance distribution:")
     print(df["NumMutations"].value_counts().sort_index().to_string())
 
     return df

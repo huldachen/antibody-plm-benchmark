@@ -133,7 +133,7 @@ def process_absci():
     print(f"  Kd range: {binders['Kd_nM'].min():.2f} - {binders['Kd_nM'].max():.2f} nM")
     print(f"  WT Kd: {df.loc[df['HCDR3']==WT_HCDR3, 'Kd_nM'].values[0]:.2f} nM")
 
-    print(f"\n  HCDR3 length distribution:")
+    print("\n  HCDR3 length distribution:")
     print(df["HCDR3_len"].value_counts().sort_index().to_string())
 
     return df
