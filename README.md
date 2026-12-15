@@ -40,9 +40,9 @@ maps each published number to the CSV and row it came from, and
 dataset — both are in this clone and both are machine-readable. The seven
 pre-commit checks that *enforce* them are not: they run from a private working
 tree, and publishing them with CI is the next piece of work. Until then, treat
-the enforcement as a claim and the two registries as the evidence. `docs/numbers.json` maps each published number to the CSV and row it came
-from; `docs/corrections.md` is the unabridged log of everything this project got
-wrong and fixed.
+the enforcement as a claim and the two registries as the evidence.
+[`docs/corrections.md`](docs/corrections.md) is the unabridged log of everything
+this project got wrong and fixed.
 
 ## What you can do with this repository
 
