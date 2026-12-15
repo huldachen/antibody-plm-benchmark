@@ -79,8 +79,15 @@ def _is_public_tree(root: str) -> bool:
 MINUS = "\u2212"
 
 
+#: Injection markers (see inject_numbers.py). They are invisible in rendered
+#: markdown and must be invisible to every prose comparison too -- otherwise a
+#: cited_context stops matching the moment its numbers become managed, which is
+#: exactly backwards.
+MARKER = re.compile(r"<!--/?n:?[A-Za-z0-9_.\-]*-->")
+
+
 def norm(text: str) -> str:
-    """Normalise prose for comparison: ASCII minus, and whitespace collapsed.
+    """Normalise prose for comparison: markers dropped, ASCII minus, whitespace collapsed.
 
     Collapsing whitespace matters more than it looks. Markdown wraps, so a
     claim like "standard errors are 0.011-0.027" sits across a line break in the
@@ -88,7 +95,7 @@ def norm(text: str) -> str:
     the guard reports a correct sentence as missing -- which it did, on the first
     run after contexts were introduced.
     """
-    return re.sub(r"\s+", " ", text.replace(MINUS, "-"))
+    return re.sub(r"\s+", " ", MARKER.sub("", text).replace(MINUS, "-"))
 
 
 #: Prose numbers worth noticing: 3+ significant digits, or a p-value.

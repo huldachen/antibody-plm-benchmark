@@ -38,6 +38,33 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check_numbers import REGISTRY, derive  # noqa: E402
 
 SPAN = re.compile(r"<!--n:([A-Za-z0-9_.\-]+)-->(.*?)<!--/n-->", re.S)
+
+#: Small counts that prose spells out. A marker whose text is a word still has to
+#: be derivable, or it is a hardcoded number wearing a marker: the word is
+#: generated from the derived digit and checked against it, not trusted.
+WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
+         "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
+         "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
+
+
+def prose_form(value: str, wanted: str | None) -> str:
+    """The form prose should carry for a derived value.
+
+    Handles the typographic minus and counts spelled as words; anything else is
+    returned unchanged. `wanted` is the entry's `display_in_prose`, and it is
+    honoured only when it genuinely denotes the same number.
+    """
+    if wanted is None:
+        return value
+    if wanted.replace("\u2212", "-") == value:
+        return wanted
+    try:
+        i = int(float(value))
+    except ValueError:
+        return value
+    if 0 <= i < len(WORDS) and wanted.lower() == WORDS[i]:
+        return wanted
+    return value
 #: Files whose spans are managed. Markdown only: a marker in code would be a
 #: comment in the wrong language.
 MANAGED = ("README.md", os.path.join("docs", "USING_THE_HARNESS.md"))
@@ -80,13 +107,7 @@ def process(root: str, rel: str, numbers: dict, write: bool) -> tuple[int, int, 
         if err:
             problems.append(f"{rel}: {key}: {err}")
             return m.group(0)
-        # Prose may legitimately render a value differently: a typographic minus
-        # rather than a hyphen, or a count spelled as a word. `display_in_prose`
-        # carries that form, and the registry's own check already refuses one
-        # that is not the same number.
-        prose_form = numbers[key].get("display_in_prose")
-        if prose_form is not None and prose_form.replace("\u2212", "-") == got:
-            got = prose_form
+        got = prose_form(got, numbers[key].get("display_in_prose"))
         if shown != got:
             changed += 1
             if not write:

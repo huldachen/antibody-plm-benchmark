@@ -121,7 +121,7 @@ folds). Against mutation count: Δ = <!--n:e5.lora_vs_mutcount.delta-->+0.173<!-
 
 **And a published structural correlation does not survive its own control.**
 AntiFold on the trastuzumab–HER2 crystal correlates with measured affinity at
-ρ = <!--n:e4b.antifold.raw_rho-->+0.135<!--/n--> (p = <!--n:e4b.antifold.raw_p-->0.0056<!--/n-->) — and at partial ρ = <!--n:e4b.antifold.partial_rho_fullcdr-->−0.074<!--/n--> (p = 0.13, n.s.) once
+ρ = <!--n:e4b.antifold.raw_rho-->+0.135<!--/n--> (p = <!--n:e4b.antifold.raw_p-->0.0056<!--/n-->) — and at partial ρ = <!--n:e4b.antifold.partial_rho_fullcdr-->−0.074<!--/n--> (p = <!--n:e4b.antifold.partial_p_fullcdr-->0.13<!--/n-->, n.s.) once
 full-CDR mutation count is controlled, on a basis where the score itself tracks
 mutation count at ρ = −0.708.
 
