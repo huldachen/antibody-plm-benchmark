@@ -34,9 +34,13 @@ The report is built from the committed CSVs in `results/`, so a clean clone
 reproduces exactly what the maintainer sees. No raw data, model weights, GPU or
 scorer dependencies required.
 
-**→ I want to see how it is kept honest.** Seven pre-commit guards re-derive every
-quoted number from its artifact and pin every dataset to its redistribution
-terms. `docs/numbers.json` maps each published number to the CSV and row it came
+**→ I want to see how it is kept honest.** [`docs/numbers.json`](docs/numbers.json)
+maps each published number to the CSV and row it came from, and
+[`data/provenance.json`](data/provenance.json) records what may be republished per
+dataset — both are in this clone and both are machine-readable. The seven
+pre-commit checks that *enforce* them are not: they run from a private working
+tree, and publishing them with CI is the next piece of work. Until then, treat
+the enforcement as a claim and the two registries as the evidence. `docs/numbers.json` maps each published number to the CSV and row it came
 from; `docs/corrections.md` is the unabridged log of everything this project got
 wrong and fixed.
 
