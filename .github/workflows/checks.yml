@@ -24,6 +24,9 @@ jobs:
       - name: The locked snapshot still matches derivation
         run: python tools/check_numbers.py . --verify-export docs/numbers.lock.json
 
+      - name: Prose matches the registry (no hardcoded numbers)
+        run: python tools/inject_numbers.py . --check
+
       - name: No dataset publishes what it declared it would not
         run: python tools/check_data_provenance.py .
 

@@ -288,7 +288,8 @@
         "README.md",
         "paper/results.md",
         "paper/abstract_intro.md"
-      ]
+      ],
+      "display_in_prose": "−0.074"
     },
     "e4b.antifold.rho_vs_mutcount": {
       "artifact": "results/absci/absci_e4b_fullcdr.csv",
@@ -312,7 +313,8 @@
           "display": "-0.71",
           "fmt": "+.2f"
         }
-      ]
+      ],
+      "display_in_prose": "−0.708"
     },
     "e2g.ridge.rho_d1": {
       "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
@@ -1328,7 +1330,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.154"
     },
     "kydab.typhi-01.antiberty_pll.rho": {
       "artifact": "results/kydab/kydab_finetune_eval.csv",
@@ -1345,7 +1348,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.098"
     },
     "kydab.typhi-01.ablang2_pll.rho": {
       "artifact": "results/kydab/kydab_finetune_eval.csv",
@@ -1396,7 +1400,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.001"
     },
     "kydab.typhi-01.lora_vs_ridge_3_mer_cross_fitted_same_folds.delta_vs_lora": {
       "artifact": "results/kydab/kydab_finetune_eval.csv",
@@ -1413,7 +1418,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.173"
     },
     "kydab.typhi-01.lora_vs_ridge_3_mer_cross_fitted_same_folds.delta_lo": {
       "artifact": "results/kydab/kydab_finetune_eval.csv",
@@ -1430,7 +1436,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.281"
     },
     "kydab.typhi-01.lora_vs_ridge_3_mer_cross_fitted_same_folds.delta_hi": {
       "artifact": "results/kydab/kydab_finetune_eval.csv",
@@ -1447,7 +1454,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.063"
     },
     "kydab.typhi-01.lora_vs_esm2_pll.delta_vs_lora": {
       "artifact": "results/kydab/kydab_finetune_eval.csv",
@@ -1481,7 +1489,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.051"
     },
     "kydab.typhi-01.lora_vs_cdrh3_length.delta_lo": {
       "artifact": "results/kydab/kydab_finetune_eval.csv",
@@ -1549,7 +1558,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.002"
     },
     "kydab.pertussis.ablang_pll.rho": {
       "artifact": "results/kydab/kydab_finetune_eval.csv",
@@ -1566,7 +1576,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.016"
     },
     "kydab.pertussis.antiberty_pll.rho": {
       "artifact": "results/kydab/kydab_finetune_eval.csv",
@@ -1583,7 +1594,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.066"
     },
     "kydab.pertussis.ablang2_pll.rho": {
       "artifact": "results/kydab/kydab_finetune_eval.csv",
@@ -1617,7 +1629,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.076"
     },
     "kydab.pertussis.random.rho": {
       "artifact": "results/kydab/kydab_finetune_eval.csv",
@@ -1634,7 +1647,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.018"
     },
     "kydab.pertussis.lora_vs_ridge_3_mer_cross_fitted_same_folds.delta_vs_lora": {
       "artifact": "results/kydab/kydab_finetune_eval.csv",
@@ -1651,7 +1665,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.218"
     },
     "kydab.pertussis.lora_vs_ridge_3_mer_cross_fitted_same_folds.delta_lo": {
       "artifact": "results/kydab/kydab_finetune_eval.csv",
@@ -1668,7 +1683,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.345"
     },
     "kydab.pertussis.lora_vs_ridge_3_mer_cross_fitted_same_folds.delta_hi": {
       "artifact": "results/kydab/kydab_finetune_eval.csv",
@@ -1685,7 +1701,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.087"
     },
     "kydab.audit.malaria-csp-01.vh_length.rho": {
       "artifact": "results/kydab/kydab_zeroshot_audit.csv",
@@ -1775,7 +1792,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.588"
     },
     "kydab.audit.malaria-csp-01.ablang_pll.rho_partial": {
       "artifact": "results/kydab/kydab_zeroshot_audit.csv",
@@ -1793,7 +1811,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.587"
     },
     "kydab.audit.malaria-csp-01.antiberty_pll.rho": {
       "artifact": "results/kydab/kydab_zeroshot_audit.csv",
@@ -1811,7 +1830,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.240"
     },
     "kydab.audit.malaria-csp-01.antiberty_pll.rho_partial": {
       "artifact": "results/kydab/kydab_zeroshot_audit.csv",
@@ -1829,7 +1849,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.058"
     },
     "kydab.audit.malaria-csp-01.ablang2_pll.rho": {
       "artifact": "results/kydab/kydab_zeroshot_audit.csv",
@@ -1973,7 +1994,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.048"
     },
     "kydab.audit.pertussis.ablang2_pll.rho_partial": {
       "artifact": "results/kydab/kydab_zeroshot_audit.csv",
@@ -2045,7 +2067,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.198"
     },
     "kydab.audit.typhi-01.ablang_pll.rho_partial": {
       "artifact": "results/kydab/kydab_zeroshot_audit.csv",
@@ -2063,7 +2086,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.201"
     },
     "kydab.audit.typhi-01.antiberty_pll.rho": {
       "artifact": "results/kydab/kydab_zeroshot_audit.csv",
@@ -2081,7 +2105,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.134"
     },
     "kydab.audit.typhi-01.antiberty_pll.rho_partial": {
       "artifact": "results/kydab/kydab_zeroshot_audit.csv",
@@ -2099,7 +2124,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.137"
     },
     "kydab.audit.typhi-01.ablang2_pll.rho": {
       "artifact": "results/kydab/kydab_zeroshot_audit.csv",
@@ -2117,7 +2143,8 @@
       "tree": "private",
       "cited_in": [
         "README.md"
-      ]
+      ],
+      "display_in_prose": "−0.005"
     },
     "absci_e2g_dist_stratified_fullcdr.mutcount_spearman_rho_1.mean": {
       "artifact": "results/absci/absci_e2g_dist_stratified_fullcdr.csv",
@@ -2492,7 +2519,8 @@
       "cited_in": [
         "README.md"
       ],
-      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject.",
+      "display_in_prose": "−0.014"
     },
     "kydab_eval_per_antigen.cdrh3_length_malaria_csp_01.rho": {
       "artifact": "results/kydab/kydab_eval_per_antigen.csv",
@@ -2510,7 +2538,8 @@
       "cited_in": [
         "README.md"
       ],
-      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject.",
+      "display_in_prose": "−0.614"
     },
     "kydab_eval_per_antigen.cdrh3_length_malaria_csp_02.rho": {
       "artifact": "results/kydab/kydab_eval_per_antigen.csv",
@@ -2546,7 +2575,8 @@
       "cited_in": [
         "README.md"
       ],
-      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject.",
+      "display_in_prose": "−0.031"
     },
     "kydab_eval_per_antigen.cdrh3_length_typhi_01.rho": {
       "artifact": "results/kydab/kydab_eval_per_antigen.csv",
@@ -2564,7 +2594,8 @@
       "cited_in": [
         "README.md"
       ],
-      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject.",
+      "display_in_prose": "−0.006"
     },
     "kydab_eval_per_antigen.vh_length_malaria_csp_02.rho": {
       "artifact": "results/kydab/kydab_eval_per_antigen.csv",
@@ -2600,7 +2631,8 @@
       "cited_in": [
         "README.md"
       ],
-      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject."
+      "note": "Registered 2026-12-15 by enumerating artifact cells and keeping those whose value the README quotes. The derivation is exact; the citation check only proves the value appears in the file, not that this cell is the sentence's subject.",
+      "display_in_prose": "−0.012"
     },
     "kydab_eval_per_antigen.vh_length_pertussis.ci_hi": {
       "artifact": "results/kydab/kydab_eval_per_antigen.csv",

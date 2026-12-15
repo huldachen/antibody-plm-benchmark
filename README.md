@@ -54,7 +54,13 @@ python tools/check_numbers.py . --get e5.lora_vs_onehot.delta
 ```
 
 which answers with the value, the basis it was computed on, the row set, the
-artifact, and — when a number has moved — what it used to be and why. Anything
+artifact, and — when a number has moved — what it used to be and why.
+
+The key results below go one step further and are **not hardcoded**: each is
+wrapped in an invisible marker naming its registry key, and
+`python tools/inject_numbers.py . --write` rewrites them from the artifacts. CI
+runs `--check`, so a stale figure in a sentence fails the build instead of being
+found by a reader. The markers are HTML comments, so what you read is unchanged. Anything
 outside this repository should read
 [`docs/numbers.lock.json`](docs/numbers.lock.json), a resolved snapshot of all of
 them, instead of hardcoding a value. CI re-derives it on every push, so the
@@ -93,8 +99,8 @@ scores on disk, same metric. Only the definition of a positive changes.
 
 | scorer | binders (n = 420) | near-improvers (n = 42) |
 |---|---|---|
-| mutation count | 0.634 [0.602–0.667] | 0.723 [0.652–0.790] |
-| AbLang | 0.565 [0.531–0.599] | 0.449 [0.373–0.529] |
+| mutation count | <!--n:e1c.mutcount.binders_auroc-->0.634<!--/n--> [<!--n:e1c.mutcount.binders_lo-->0.602<!--/n-->–<!--n:e1c.mutcount.binders_hi-->0.667<!--/n-->] | <!--n:e1c.mutcount.near_auroc-->0.723<!--/n--> [<!--n:e1c.mutcount.near_lo-->0.652<!--/n-->–<!--n:e1c.mutcount.near_hi-->0.790<!--/n-->] |
+| AbLang | <!--n:e1c.ablang.binders_auroc-->0.565<!--/n--> [<!--n:e1c.ablang.binders_lo-->0.531<!--/n-->–<!--n:e1c.ablang.binders_hi-->0.599<!--/n-->] | <!--n:e1c.ablang.near_auroc-->0.449<!--/n--> [<!--n:e1c.ablang.near_lo-->0.373<!--/n-->–<!--n:e1c.ablang.near_hi-->0.529<!--/n-->] |
 
 The counter holds — its intervals overlap, so the claim is that it does not
 degrade. Every protein language model falls; AbLang lands at or below chance.
@@ -106,16 +112,16 @@ of it.** Cross-fitted on 1,238 unique CDR-H3, near-improver tier:
 
 | scorer | near-improver AUROC |
 |---|---|
-| ESM-2-650M + LoRA | 0.900 |
-| logistic regression, 260 one-hot features | 0.898 |
-| mutation count | 0.727 |
+| ESM-2-650M + LoRA | <!--n:e5.lora.near_auroc-->0.900<!--/n--> |
+| logistic regression, 260 one-hot features | <!--n:e5.onehot.near_auroc-->0.898<!--/n--> |
+| mutation count | <!--n:e5.mutcount.near_auroc-->0.727<!--/n--> |
 
-LoRA vs one-hot: **Δ = +0.0015, se = 0.017, p = 0.932** (paired DeLong, identical
-folds). Against mutation count: Δ = +0.173, p = 1.1×10⁻⁶.
+LoRA vs one-hot: **Δ = <!--n:e5.lora_vs_onehot.delta-->+0.0015<!--/n-->, se = <!--n:e5.lora_vs_onehot.se-->0.017<!--/n-->, p = <!--n:e5.lora_vs_onehot.p-->0.932<!--/n-->** (paired DeLong, identical
+folds). Against mutation count: Δ = <!--n:e5.lora_vs_mutcount.delta-->+0.173<!--/n-->, p = 1.1×10⁻⁶.
 
 **And a published structural correlation does not survive its own control.**
 AntiFold on the trastuzumab–HER2 crystal correlates with measured affinity at
-ρ = +0.135 (p = 0.0056) — and at partial ρ = −0.074 (p = 0.13, n.s.) once
+ρ = <!--n:e4b.antifold.raw_rho-->+0.135<!--/n--> (p = <!--n:e4b.antifold.raw_p-->0.0056<!--/n-->) — and at partial ρ = <!--n:e4b.antifold.partial_rho_fullcdr-->−0.074<!--/n--> (p = 0.13, n.s.) once
 full-CDR mutation count is controlled, on a basis where the score itself tracks
 mutation count at ρ = −0.708.
 
