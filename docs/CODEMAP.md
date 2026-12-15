@@ -43,7 +43,7 @@ choices they make you state.
 
 ## 3. Keeping it honest — the guards 🔒
 
-Five checks. **Three ship in `tools/` and run in CI on every push**; two remain
+Seven checks. **Four ship in `tools/` and run in CI on every push**; three remain
 private because they compare the published tree against an unpublished record
 and cannot be reproduced from a clone.
 

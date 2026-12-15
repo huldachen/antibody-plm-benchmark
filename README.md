@@ -91,8 +91,11 @@ checking routine.
 
 ## Key results
 
-Both come from `results/`, and both are re-derived from their artifacts on every
-commit by the repository's number guard, which re-derives each one from the CSV and row recorded in [`docs/numbers.json`](docs/numbers.json). The guards themselves run from a private working tree and are described in [`docs/CODEMAP.md`](docs/CODEMAP.md) §3.
+Both come from `results/`, and both are re-derived on every commit from the CSV
+and row recorded in [`docs/numbers.json`](docs/numbers.json). Four of the seven
+checks ship in [`tools/`](tools/) and run here in CI, so you can reproduce that
+yourself from a clone; the other three compare this tree against an unpublished
+record and are described in [`docs/CODEMAP.md`](docs/CODEMAP.md) §3.
 
 **1 — The positive-set definition reverses the ranking.** Same dataset, same
 scores on disk, same metric. Only the definition of a positive changes.
