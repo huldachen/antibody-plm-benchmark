@@ -92,7 +92,7 @@ checking routine.
 ## Key results
 
 Both come from `results/`, and both are re-derived on every commit from the CSV
-and row recorded in [`docs/numbers.json`](docs/numbers.json). Four of the seven
+and row recorded in [`docs/numbers.json`](docs/numbers.json). Five of the seven
 checks ship in [`tools/`](tools/) and run here in CI, so you can reproduce that
 yourself from a clone; the other three compare this tree against an unpublished
 record and are described in [`docs/CODEMAP.md`](docs/CODEMAP.md) §3.

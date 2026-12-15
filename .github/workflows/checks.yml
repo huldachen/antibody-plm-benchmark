@@ -32,6 +32,11 @@ jobs:
       - name: Prose matches the registry (no hardcoded numbers)
         run: python tools/inject_numbers.py . --check
 
+      - name: Nothing in the tree leaks data, identity or an agent tell
+        # --all, not the staged default: CI stages nothing, so without it the
+        # guard would report "nothing staged" and pass having looked at no files.
+        run: python tools/check_public_safety.py . --all
+
       - name: No dataset publishes what it declared it would not
         run: python tools/check_data_provenance.py .
 
